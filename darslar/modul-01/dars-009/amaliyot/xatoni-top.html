@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Xato ovchisi — 9-dars</title>
+  <style>
+    body { font-family: sans-serif; background: #1e293b; color: #f8fafc; padding: 32px; line-height: 1.5; }
+    .box { background: #0f172a; padding: 20px; border-radius: 12px; margin-top: 16px; border: 1px solid #334155; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #475569; padding: 8px 12px; text-align: left; }
+    th { background: #1e293b; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <h1>Xato ovchisi: 3 ta jadval xatosini top va tuzat!</h1>
+
+  <!-- 1-XATO: Birinchi qator (<tr>) yopilmagan (</tr> yetishmayapti) -->
+  <div class="box">
+    <h2>1-topshiriq: Yopilmagan qator</h2>
+    <table>
+      <tr>
+        <th>Fan</th>
+        <th>Xona</th>
+      <tr>
+        <td>Matematika</td>
+        <td>204-xona</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 2-XATO: Jadval qatori </table> yopilgandan keyin tashqarida qolib ketgan -->
+  <div class="box">
+    <h2>2-topshiriq: Jadvaldan qochib ketgan qator</h2>
+    <table>
+      <tr>
+        <th>Ism</th>
+        <th>Ball</th>
+      </tr>
+      <tr>
+        <td>Ali</td>
+        <td>95</td>
+      </tr>
+    </table>
+    <tr>
+      <td>Vali</td>
+      <td>88</td>
+    </tr>
+  </div>
+
+  <!-- 3-XATO: Sarlavhada 3 ta ustun bor, lekin 2-qatorda faqat 2 ta <td> yozilgan va biri noto'g'ri <th> qilingan -->
+  <div class="box">
+    <h2>3-topshiriq: Ustunlar soni mos emas</h2>
+    <table>
+      <tr>
+        <th>Kun</th>
+        <th>1-dars</th>
+        <th>2-dars</th>
+      </tr>
+      <tr>
+        <th>Dushanba</th>
+        <td>Ingliz tili</td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

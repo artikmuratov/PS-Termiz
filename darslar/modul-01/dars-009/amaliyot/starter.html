@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misol va Sening Varianting — Mustahkamlash (9-dars)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      max-width: 840px;
+      margin: 36px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    h1 { color: #38bdf8; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    h2 { color: #a78bfa; margin-bottom: 10px; }
+    .example {
+      background: #020617;
+      border-left: 4px solid #34d399;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .todo {
+      background: rgba(56, 189, 248, 0.08);
+      border: 2px dashed #38bdf8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: #0f172a;
+    }
+    th, td {
+      border: 1px solid #334155;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th {
+      background: #1e293b;
+      color: #38bdf8;
+    }
+    code {
+      color: #34d399;
+    }
+  </style>
+</head>
+<body>
+  <h1>Jadvallar Ustasi (Misol → Sening varianting)</h1>
+  <p>Har bir bo'limda avval <strong>tayyor misolni</strong> ko'r, keyin kod ichida <strong>o'zingning variantingni</strong> yasa!</p>
+
+  <!-- 1-DARAJA (OSON) -->
+  <div class="card">
+    <h2>1-daraja (Oson): 3 kunlik dars jadvali</h2>
+
+    <div class="example">
+      <strong>Tayyor misol (Namuna):</strong>
+      <table>
+        <tr>
+          <th>Soat</th>
+          <th>Dushanba</th>
+          <th>Seshanba</th>
+          <th>Chorshanba</th>
+        </tr>
+        <tr>
+          <td>1-dars</td>
+          <td>Matematika</td>
+          <td>Ona tili</td>
+          <td>Ingliz tili</td>
+        </tr>
+        <tr>
+          <td>2-dars</td>
+          <td>Informatika</td>
+          <td>Tarix</td>
+          <td>Geografiya</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> Payshanba, Juma va Shanba kunlari uchun o'zingning 3 kunlik dars jadvalingni yasa (kamida 3 ta qator bo'lsin):
+      <!-- SENING VARIANTING 1: Pastga <table>, <tr>, <th>, <td> teglari bilan 3 kunlik jadval yoz -->
+
+    </div>
+  </div>
+
+  <!-- 2-DARAJA (O'RTA) -->
+  <div class="card">
+    <h2>2-daraja (O'rta): Sevimli o'yinlar / filmlar jadvali</h2>
+
+    <div class="example">
+      <strong>Tayyor misol (Namuna): Sevimli o'yinlarim</strong>
+      <table>
+        <tr>
+          <th>O'yin nomi</th>
+          <th>Janri</th>
+          <th>Bahom (10 dan)</th>
+        </tr>
+        <tr>
+          <td>Minecraft</td>
+          <td>Qumdon (Sandbox)</td>
+          <td>10 / 10</td>
+        </tr>
+        <tr>
+          <td>Roblox</td>
+          <td>Onlayn o'yinlar</td>
+          <td>9 / 10</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> O'zing yoqtirgan 3 ta film, multfilm yoki o'yin haqida 3 ustunli jadval tuz (Nomi, Janri/Turi, Bahosi):
+      <!-- SENING VARIANTING 2: Pastga sevimli filmlar yoki o'yinlar jadvalini yoz -->
+
+    </div>
+  </div>
+
+  <!-- 3-DARAJA (YULDUZCHA) -->
+  <div class="card">
+    <h2>3-daraja (Yulduzcha): Haftalik reja (colspan bilan)</h2>
+
+    <div class="example">
+      <strong>Tayyor misol (Namuna): Kataklarni birlashtirish (<code>colspan</code>)</strong>
+      <table>
+        <tr>
+          <th>Kun</th>
+          <th>Ertalab</th>
+          <th>Kechqurun</th>
+        </tr>
+        <tr>
+          <td>Shanba</td>
+          <td>Robototexnika</td>
+          <td>Kitob o'qish</td>
+        </tr>
+        <tr>
+          <td>Yakshanba</td>
+          <!-- colspan="2" ikkita ustunni bitta katakka birlashtiradi -->
+          <td colspan="2">Dam olish va oilaviy sayr (butun kun)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> O'zingning hafta oxiri rejang yoki dars jadvalingni tuz va kamida bitta joyda <code>colspan="2"</code> (yoki <code>rowspan="2"</code>) ishlat:
+      <!-- SENING VARIANTING 3: Pastga colspan yoki rowspan ishlatilgan jadval yoz -->
+
+    </div>
+  </div>
+</body>
+</html>
