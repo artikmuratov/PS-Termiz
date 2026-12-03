@@ -17,7 +17,7 @@
 - [Uyga vazifa](./uyga-vazifa.md)
 
 ## Git / GitHub holati
-- **Commit:** `24e1946` (`dars-010: Audio va video`) — 10-dars materiallarining avvalgi namuna yangilanishi.
+- **Commit:** `8b41549` (`dars-010: Audio va video`)
 - **Branch:** `main`
 - **GitHub holati:** `origin` remote ulangan; commit push qilindi.
 
