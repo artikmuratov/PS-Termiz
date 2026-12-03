@@ -91,6 +91,38 @@
     }
     .media-video { display: block; width: 180px; max-height: 320px; margin: 8px auto 14px; }
     .media-link { display: block; text-align: center; font-size: 17px; }
+    .live-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .live-panel { min-width: 0; }
+    .live-panel h3 { font-size: 20px; color: var(--ok); margin-bottom: 12px; }
+    .live-code { min-height: 285px; font-size: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .live-code code { background: transparent; color: inherit; padding: 0; }
+    .live-preview {
+      min-height: 285px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--code-bg);
+      border: 1px dashed #475569;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .live-preview p { font-size: 17px; }
+    .live-demo-video { width: 180px; height: 255px; object-fit: contain; background: #000; border-radius: 10px; }
+    .demo-status { min-height: 28px; font-size: 16px; color: var(--muted); }
+    .demo-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--muted); font-size: 15px; }
+    @media (max-width: 900px) {
+      .slide { padding: 28px; }
+      .live-layout { gap: 12px; }
+      .live-code { font-size: 15px; }
+    }
     code {
       background: rgba(56, 189, 248, 0.15);
       color: #7dd3fc;
@@ -164,31 +196,53 @@
     </section>
 
     <section class="slide">
-      <span class="badge">Nazariya • Kod namunasi</span>
-      <h2>&lt;audio&gt; qanday yoziladi?</h2>
-      <pre>&lt;audio controls&gt;
-  &lt;source src="media/namuna-ohang.wav" type="audio/wav"&gt;
-  Brauzeringiz audio tegini qo'llab-quvvatlamaydi.
+      <span class="badge">4-sahifa • Audio kodi va natijasi</span>
+      <h2>&lt;audio&gt; kodini yozamiz</h2>
+      <div class="live-layout">
+        <div class="box live-panel">
+          <h3>HTML kodi · amaliyot/index.html</h3>
+          <pre class="live-code">&lt;audio controls&gt;
+  &lt;source src="media/namuna-ohang.wav"
+          type="audio/wav"&gt;
+  Brauzer audio faylni ocholmasa,
+  shu matn ko'rinadi.
 &lt;/audio&gt;</pre>
-      <ul>
-        <li><code>controls</code> — ijro tugmalarini chiqaradi.</li>
-        <li><code>src</code> — ovoz faylining manzili (yo'li).</li>
-        <li><code>type</code> — fayl turi; bu namuna <code>audio/wav</code> formatida.</li>
-      </ul>
+          <p><code>src</code> — fayl manzili. <code>type</code> — audio fayl turi.</p>
+        </div>
+        <div class="box live-panel">
+          <h3>Brauzerdagi natija</h3>
+          <p>Play tugmasini bosib namuna ohangini eshiting.</p>
+          <div class="live-preview">
+            <audio controls>
+              <source src="amaliyot/media/namuna-ohang.wav" type="audio/wav">
+              Brauzeringiz audio faylni ocholmadi.
+            </audio>
+            <p><code>controls</code> tufayli Play va ovoz tugmalari ko'rinadi.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="slide">
-      <span class="badge">Nazariya • Video</span>
-      <h2>&lt;video&gt; qanday yoziladi?</h2>
-      <pre>&lt;video controls width="320" poster="media/avatar-salomlashuv.png"&gt;
-  &lt;source src="media/salomlashuv-10-soniya.mp4" type="video/mp4"&gt;
-  Brauzeringiz videoni ocholmadi.
-&lt;/video&gt;</pre>
-      <ul>
-        <li><code>width</code> — video oynasining kengligi (pikselda).</li>
-        <li><code>poster</code> — video boshlanishidan oldin ko'rinadigan rasm (muqova).</li>
-        <li><code>loop</code> — tugagach qayta-qayta ijro etish; <code>muted</code> — ovozsiz boshlash.</li>
-      </ul>
+      <span class="badge">5-sahifa • Koddan jonli natijaga</span>
+      <h2>Video kodi yoziladi — natija ham yangilanadi</h2>
+      <div class="live-layout">
+        <div class="box live-panel">
+          <div class="demo-toolbar">
+            <span>HTML · amaliyot/index.html</span>
+            <span><button type="button" onclick="startVideoCodeDemo()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
+          </div>
+          <pre class="live-code"><code id="animatedVideoCode" aria-live="polite"></code></pre>
+        </div>
+        <div class="box live-panel">
+          <h3>Brauzer oynasi</h3>
+          <div class="live-preview" id="animatedVideoPreview" aria-live="polite">
+            <p>Kod yozilishi bilan video namunasi shu yerda paydo bo'ladi.</p>
+          </div>
+          <p class="demo-status" id="videoDemoStatus">Kod yozilishini kuzating, so'ng Play tugmasini bosing.</p>
+        </div>
+      </div>
+      <div class="tip">Kod chap tomonda qator-qator yoziladi; o'ng tomonda video oynasi shu kodga mos ravishda yig'iladi.</div>
     </section>
 
     <section class="slide">
@@ -257,11 +311,85 @@
   <script>
     const slides = [...document.querySelectorAll('.slide')];
     let idx = 0;
+    let videoCodeTimer = null;
+    const videoCodeLines = [
+      '<video',
+      '  controls',
+      '  width="320"',
+      '  poster="media/avatar-salomlashuv.png">',
+      '  <source',
+      '    src="media/salomlashuv-10-soniya.mp4"',
+      '    type="video/mp4">',
+      '</video>'
+    ];
+
+    function startVideoCodeDemo() {
+      const codeBox = document.getElementById('animatedVideoCode');
+      const preview = document.getElementById('animatedVideoPreview');
+      const status = document.getElementById('videoDemoStatus');
+      if (!codeBox || !preview || !status) return;
+
+      clearTimeout(videoCodeTimer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p>Kod yozilishini kutyapti...</p>';
+      status.textContent = 'Har bir tayyor qator o‘ng tomondagi oynaga qo‘shiladi.';
+
+      let lineIndex = 0;
+      let charIndex = 0;
+      let video = null;
+      let source = null;
+
+      function updatePreview(line) {
+        if (line === 0) {
+          preview.replaceChildren();
+          video = document.createElement('video');
+          video.className = 'live-demo-video';
+          preview.append(video);
+          preview.insertAdjacentHTML('beforeend', '<p>Video oynasi yaratildi.</p>');
+        }
+        if (line === 1) video.controls = true;
+        if (line === 2) video.setAttribute('width', '320');
+        if (line === 3) video.poster = 'amaliyot/media/avatar-salomlashuv.png';
+        if (line === 4) {
+          source = document.createElement('source');
+          video.append(source);
+        }
+        if (line === 5) source.src = 'amaliyot/media/salomlashuv-10-soniya.mp4';
+        if (line === 6) {
+          source.type = 'video/mp4';
+          video.load();
+          status.textContent = 'Rasm va video fayl ulandi. Play tugmasi bilan ko‘ring.';
+        }
+        if (line === 7) status.textContent = 'Tayyor! Kod va video namunasi bir-biriga mos.';
+      }
+
+      function typeNextCharacter() {
+        if (lineIndex >= videoCodeLines.length) return;
+        const line = videoCodeLines[lineIndex];
+        if (charIndex < line.length) {
+          codeBox.textContent += line[charIndex];
+          charIndex += 1;
+          videoCodeTimer = setTimeout(typeNextCharacter, 22);
+          return;
+        }
+
+        updatePreview(lineIndex);
+        codeBox.textContent += '\n';
+        lineIndex += 1;
+        charIndex = 0;
+        videoCodeTimer = setTimeout(typeNextCharacter, 180);
+      }
+
+      typeNextCharacter();
+    }
+
     function show(n) {
+      clearTimeout(videoCodeTimer);
       slides[idx].classList.remove('active');
       idx = (n + slides.length) % slides.length;
       slides[idx].classList.add('active');
       document.getElementById('counter').textContent = `${idx + 1} / ${slides.length}`;
+      if (idx === 4) startVideoCodeDemo();
     }
     const next = () => show(idx + 1);
     const prev = () => show(idx - 1);

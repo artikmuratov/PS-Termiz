@@ -26,7 +26,7 @@ O'tgan 9-dars ("Jadvallar") bo'yicha 3 ta tezkor savol:
   - `<source src="media/namuna-ohang.wav" type="audio/wav">` yoki `<source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">` — fayl yo'li va turini ko'rsatadi. `src` manzil, `type` esa fayl turi.
   - `loop` — tugagach boshidan qayta qo'yadi; `muted` — ovozni o'chiradi. Bugungi namuna videoda ovoz yo'q, shuning uchun `muted`ni kodda ko'rsatib, ma'nosini og'zaki tushuntiring.
 - **Xavfsizlik va mualliflik huquqi:** Boshqa saytlardan musiqa yoki video olayotganda ruxsat etilgan (bepul/ochiq litsenziyali) fayllardan foydalanish kerak.
-- **Jonli namoyish:** O'qituvchi [tayyor amaliy sahifani](./amaliyot/index.html) ochadi: namuna ohangini eshittiradi, avatar rasmini ko'rsatadi va 10 soniyalik videoni ishga tushiradi. Videoning o'zi ovozsiz, salomlashuv matni ekranda yozuv bo'lib chiqadi.
+- **Jonli namoyish:** Slaydning 4-sahifasida audio kodi va uning brauzerdagi pleyerini yonma-yon ko'rsating. 5-sahifada video kodi qatorma-qator yozilib, o'ng tomonda natija yig'ilishini kuzating. Keyin [tayyor amaliy sahifani](./amaliyot/index.html) ochib, namuna ohangi va 10 soniyalik videoni sinang. Video ovozsiz; salomlashuv matni ekranda yozuv bo'lib chiqadi.
 
 ### 3. Amaliyot (15–37 daqiqa — 22 daqiqa)
 - **"Men yozaman" (5 daqiqa):** O'qituvchi [amaliyot/index.html](./amaliyot/index.html) faylini Live Server'da ochadi. Audio tugmasini bosib namuna ohangini eshittiradi, rasmni va videoni ko'rsatadi. O'quvchilar `controls`, `src`, `type` va `poster`ni topadi.
