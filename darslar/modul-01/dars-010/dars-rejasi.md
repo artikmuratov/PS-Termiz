@@ -2,8 +2,8 @@
 
 - **Modul:** 01-modul — HTML asoslari (1–18-darslar)
 - **Davomiyligi:** 45 daqiqa
-- **Maqsad:** Veb-sahifaga `<audio>` va `<video>` teglari yordamida ovoz hamda video joylashtirishni, `controls`, `loop`, `muted`, `poster` atributlaridan to'g'ri foydalanishni o'rganish.
-- **Kerakli vositalar:** VS Code, Live Server, Google Chrome, [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html), [amaliyot/xatoni-top.html](./amaliyot/xatoni-top.html)
+- **Maqsad:** `<audio>` va `<video>` orqali media qo'shishni hamda `controls`, `loop`, `muted`, `poster` va `<source>` vazifalarini tushunish.
+- **Kerakli vositalar:** VS Code, Live Server, brauzer, [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html), [multfilm avatar rasmi](./amaliyot/media/avatar-salomlashuv.png), [10 soniyalik video](./amaliyot/media/salomlashuv-10-soniya.mp4), [xatoni top mashqi](./amaliyot/xatoni-top.html)
 
 ---
 
@@ -18,26 +18,29 @@ O'tgan 9-dars ("Jadvallar") bo'yicha 3 ta tezkor savol:
 ### 2. Nazariya (5–15 daqiqa — maksimum 10 daqiqa)
 - **Hayotiy o'xshatish:**
   - `<audio>` — bu cho'ntagingizdagi **musiqa pleyeri**.
-  - `<video>` — bu sahifadagi **kichik televizor (yoki YouTube oynasi)**.
-  - `controls` atributi — bu **pult va tugmalar** (Play, Pause, ovoz balandligi). Agar `controls` yozilmasa, pleyer ko'rinmaydi — xuddi tugmalarsiz televizordek!
+  - `<video>` — bu sahifadagi **kichik televizor**.
+  - `controls` atributi — bu **pult va tugmalar** (Play, Pause, ovoz balandligi). Uni qo'shganda brauzer media boshqaruv tugmalarini ko'rsatadi; tegsiz esa o'quvchi odatda ijroni boshqara olmaydi.
 - **Asosiy teglar va atributlar:**
-  - `<audio controls>` va ichida `<source src="musiqa.mp3" type="audio/mpeg">`
-  - `<video controls width="400" poster="muqova.jpg">` va ichida `<source src="video.mp4" type="video/mp4">`
-  - Qo'shimcha atributlar: `loop` (qayta-qayta ijro), `muted` (ovozsiz boshlash), `autoplay` (avto-ijro — odatda `muted` bilan ishlaydi).
+  - `<audio controls>` — ovoz pleyerini va boshqaruv tugmalarini chiqaradi.
+  - `<video controls width="320" poster="media/avatar-salomlashuv.png">` — video oynasini, uning kengligini va boshlanishidan oldin ko'rinadigan muqova rasmini belgilaydi.
+  - `<source src="media/namuna-ohang.wav" type="audio/wav">` yoki `<source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">` — fayl yo'li va turini ko'rsatadi. `src` manzil, `type` esa fayl turi.
+  - `loop` — tugagach boshidan qayta qo'yadi; `muted` — ovozni o'chiradi. Bugungi namuna videoda ovoz yo'q, shuning uchun `muted`ni kodda ko'rsatib, ma'nosini og'zaki tushuntiring.
 - **Xavfsizlik va mualliflik huquqi:** Boshqa saytlardan musiqa yoki video olayotganda ruxsat etilgan (bepul/ochiq litsenziyali) fayllardan foydalanish kerak.
-- **Jonli namoyish:** O'qituvchi ekranda `<audio controls>` kodini yozib, brauzerda pleyer paydo bo'lishini ko'rsatadi.
+- **Jonli namoyish:** O'qituvchi [tayyor amaliy sahifani](./amaliyot/index.html) ochadi: namuna ohangini eshittiradi, avatar rasmini ko'rsatadi va 10 soniyalik videoni ishga tushiradi. Videoning o'zi ovozsiz, salomlashuv matni ekranda yozuv bo'lib chiqadi.
 
 ### 3. Amaliyot (15–37 daqiqa — 22 daqiqa)
-- **"Men yozaman" (5 daqiqa):** O'qituvchi [amaliyot/index.html](./amaliyot/index.html) faylini Live Server'da ochib, sahifada audio pleyer va video oynasi qanday ishlashini ko'rsatadi.
-- **"Biz yozamiz" (7 daqiqa):** O'quvchilar bilan birgalikda pleyerga `loop` atributi qo'shiladi, video kengligi (`width`) o'zgartiriladi va `<audio>` ostiga qo'shiq nomi yoziladi.
+- **"Men yozaman" (5 daqiqa):** O'qituvchi [amaliyot/index.html](./amaliyot/index.html) faylini Live Server'da ochadi. Audio tugmasini bosib namuna ohangini eshittiradi, rasmni va videoni ko'rsatadi. O'quvchilar `controls`, `src`, `type` va `poster`ni topadi.
+- **"Biz yozamiz" (7 daqiqa):** O'quvchilar bilan audio tegiga `loop` qo'shib ohangni qayta ijro qildiring; video `width`ini o'zgartiring; `poster` manzilini avatar rasmi bilan bog'lang. Har o'zgarishdan keyin brauzerda natijani ko'ring.
 - **"Sen yozasan" (10 daqiqa):** Har bir o'quvchi o'z sahifasiga:
-  1. Sevimli qo'shig'i yoki ovoz effekti uchun `<audio controls>` qo'shadi.
-  2. Video bloki uchun `<video controls width="360">` yozadi va unga qisqa tavsif (`<p>`) qo'shadi.
+  1. Sarlavha va tavsif qo'shadi.
+  2. Tayyor namunadagi `<audio>` blokini ko'chirib, sarlavhasini o'zi yoqtirgan mavzuga moslaydi.
+  3. `<video>` blokining `width` qiymatini 280–360 piksel orasida o'zgartiradi va `poster`ga avatar rasmining manzilini yozadi.
+  4. Fayllar `amaliyot/media/` papkasida turadi; fayl nomi o'zgarsa, `src` yoki `poster` manzilini ham moslaydi.
   *(Juftlikda ishlash: "haydovchi" kod yozadi, "navigator" teglarning yopilishini tekshiradi; 5 daqiqadan so'ng rollar almashadi.)*
 
 ### 4. Mini-ish / "Xatoni top" o'yini (37–42 daqiqa)
 - O'quvchilar [amaliyot/xatoni-top.html](./amaliyot/xatoni-top.html) faylidagi **3 ta ataylab qilingan xatoni** topishadi:
-  1. `controls` atributi tushib qolgan (`<audio>` ko'rinmayapti).
+  1. `controls` atributi tushib qolgan (audio boshqaruv tugmalari ko'rinmayapti).
   2. `<source>` ichida `src` o'rniga `scr` deb xato yozilgan.
   3. `<video>` tegi yopilmagan (`</video>` yo'q).
 - Birinchi bo'lib 3 ta xatoni tuzatgan o'quvchiga **"Xato ovchisi"** nishoni (yulduzcha) beriladi.
@@ -45,7 +48,7 @@ O'tgan 9-dars ("Jadvallar") bo'yicha 3 ta tezkor savol:
 ### 5. Yakun (42–45 daqiqa)
 - **3 ta asosiy fikr:**
   1. Ovoz uchun `<audio>`, video uchun `<video>` tegi ishlatiladi.
-  2. Boshqaruv tugmalari ko'rinishi uchun albatta `controls` yozish shart.
-  3. Fayl manzili `<source src="..." type="...">` ichida ko'rsatiladi.
+  2. `controls` tugmalarni chiqaradi; `loop` qayta qo'yadi, `muted` esa ovozni o'chiradi.
+  3. `<source>` media fayl manzili va turini beradi; `poster` videoga muqova rasmi qo'shadi.
 - **Ixtiyoriy uyga vazifa:** O'zingizning "Men haqimda" sahifangizga sevimli tabiat ovozi yoki qisqa video bloki qo'shib keling.
 - **Keyingi darsda (11-dars):** Saytga foydalanuvchi o'z ismini va parolini kiritadigan **Formalar** (`<form>`, `<input>`) yasashni o'rganamiz!

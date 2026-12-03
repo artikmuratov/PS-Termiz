@@ -81,6 +81,16 @@
     }
     .box h3 { font-size: 22px; color: var(--ok); margin-bottom: 10px; }
     .warn { border-left: 4px solid var(--warn); }
+    .media-preview {
+      display: block;
+      width: 180px;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 8px auto 14px;
+    }
+    .media-video { display: block; width: 180px; max-height: 320px; margin: 8px auto 14px; }
+    .media-link { display: block; text-align: center; font-size: 17px; }
     code {
       background: rgba(56, 189, 248, 0.15);
       color: #7dd3fc;
@@ -108,6 +118,12 @@
       font-size: 15px;
     }
     button:hover { border-color: var(--accent); }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    a:hover { color: var(--ok); }
   </style>
 </head>
 <body>
@@ -151,21 +167,21 @@
       <span class="badge">Nazariya • Kod namunasi</span>
       <h2>&lt;audio&gt; qanday yoziladi?</h2>
       <pre>&lt;audio controls&gt;
-  &lt;source src="musiqa.mp3" type="audio/mpeg"&gt;
+  &lt;source src="media/namuna-ohang.wav" type="audio/wav"&gt;
   Brauzeringiz audio tegini qo'llab-quvvatlamaydi.
 &lt;/audio&gt;</pre>
       <ul>
         <li><code>controls</code> — ijro tugmalarini chiqaradi.</li>
         <li><code>src</code> — ovoz faylining manzili (yo'li).</li>
-        <li><code>type</code> — fayl turi (masalan, <code>audio/mpeg</code> yoki <code>audio/wav</code>).</li>
+        <li><code>type</code> — fayl turi; bu namuna <code>audio/wav</code> formatida.</li>
       </ul>
     </section>
 
     <section class="slide">
       <span class="badge">Nazariya • Video</span>
       <h2>&lt;video&gt; qanday yoziladi?</h2>
-      <pre>&lt;video controls width="400" poster="muqova.jpg"&gt;
-  &lt;source src="video.mp4" type="video/mp4"&gt;
+      <pre>&lt;video controls width="320" poster="media/avatar-salomlashuv.png"&gt;
+  &lt;source src="media/salomlashuv-10-soniya.mp4" type="video/mp4"&gt;
   Brauzeringiz videoni ocholmadi.
 &lt;/video&gt;</pre>
       <ul>
@@ -176,12 +192,33 @@
     </section>
 
     <section class="slide">
+      <span class="badge">Namuna • Rasm va video</span>
+      <h2>Multfilm avatarining salomlashuvi</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Poster uchun rasm</h3>
+          <img class="media-preview" src="amaliyot/media/avatar-salomlashuv.png" alt="Salom berayotgan multfilm avatari">
+          <a class="media-link" href="amaliyot/media/avatar-salomlashuv.png" target="_blank">Rasmni alohida ochish</a>
+        </div>
+        <div class="box">
+          <h3>10 soniyalik video</h3>
+          <video class="media-video" controls poster="amaliyot/media/avatar-salomlashuv.png">
+            <source src="amaliyot/media/salomlashuv-10-soniya.mp4" type="video/mp4">
+            Brauzeringiz video faylni ocholmadi.
+          </video>
+          <a class="media-link" href="amaliyot/media/salomlashuv-10-soniya.mp4" target="_blank">Videoni alohida ochish</a>
+          <p>Namuna ovozsiz; salomlashuv matni videoda yozuv sifatida ko'rinadi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
       <span class="badge">15–37 daqiqa • Amaliyot</span>
-      <h2>Bugungi topshiriq: "Mening Media Markazim"</h2>
+      <h2>Bugungi topshiriq: "Mening media sahifam"</h2>
       <ul>
-        <li><strong>Men yozaman:</strong> <code>amaliyot/index.html</code> da tayyor pleyerni ko'ramiz.</li>
-        <li><strong>Biz yozamiz:</strong> Pleyerga <code>loop</code> qo'shamiz va video o'lchamini o'zgartiramiz.</li>
-        <li><strong>Sen yozasan:</strong> Sahifaga o'zingning <code>&lt;audio controls&gt;</code> va <code>&lt;video controls&gt;</code> bloklaringni qo'sh!</li>
+        <li><strong>Men yozaman:</strong> <a href="amaliyot/index.html" target="_blank"><code>amaliyot/index.html</code></a> dagi audio va video namunalarini ko'ramiz.</li>
+        <li><strong>Biz yozamiz:</strong> Audio pleyerga <code>loop</code> qo'shamiz, video kengligini va <code>poster</code> rasmini almashtiramiz.</li>
+        <li><strong>Sen yozasan:</strong> Shu papkadagi media fayllaridan foydalanib o'z sarlavha va tavsifingni qo'sh.</li>
       </ul>
       <div class="tip">Eslatma: Internetdan musiqa/video olayotganda mualliflik huquqiga e'tibor bering!</div>
     </section>
@@ -189,7 +226,7 @@
     <section class="slide">
       <span class="badge">37–42 daqiqa • O'yin</span>
       <h2>"Xato ovchisi" mashqi</h2>
-      <p><code>amaliyot/xatoni-top.html</code> faylida <strong>3 ta xato</strong> yashiringan:</p>
+      <p><a href="amaliyot/xatoni-top.html" target="_blank"><code>amaliyot/xatoni-top.html</code></a> faylida <strong>3 ta xato</strong> yashiringan:</p>
       <ul>
         <li>Nega audio pleyer ekranda ko'rinmayapti?</li>
         <li>Nega ikkinchi pleyer faylni topolmayapti?</li>
@@ -202,15 +239,15 @@
       <h2>Bugun nimalarni o'rgandik?</h2>
       <ul>
         <li>Ovoz uchun <code>&lt;audio&gt;</code>, video uchun <code>&lt;video&gt;</code> ishlatiladi.</li>
-        <li>Tugmalar chiqishi uchun <code>controls</code> atributi shart.</li>
-        <li>Fayl manzili <code>&lt;source src="..."&gt;</code> orqali ulanadi.</li>
+        <li><code>controls</code> boshqaruv tugmalarini chiqaradi; <code>loop</code> qayta qo'yadi, <code>muted</code> ovozni o'chiradi.</li>
+        <li><code>source</code> faylni ulaydi, <code>poster</code> videoga muqova rasmi qo'shadi.</li>
       </ul>
       <div class="tip">Keyingi darsda: Foydalanuvchi ism-familiyasini kiritadigan <strong>Formalar</strong> yasaymiz!</div>
     </section>
   </div>
 
   <div class="controls">
-    <span id="counter">1 / 8</span>
+      <span id="counter">1 / 9</span>
     <div>
       <button onclick="prev()">← Oldingi</button>
       <button onclick="next()">Keyingi →</button>
@@ -229,6 +266,8 @@
     const next = () => show(idx + 1);
     const prev = () => show(idx - 1);
     document.addEventListener('keydown', (e) => {
+      if (e.target.closest('button, a, audio, video')) return;
+      if (e.key === ' ') e.preventDefault();
       if (e.key === 'ArrowRight' || e.key === ' ') next();
       if (e.key === 'ArrowLeft') prev();
     });

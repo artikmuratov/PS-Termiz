@@ -9,20 +9,21 @@
   <h1>Mening media sahifam</h1>
   <p>Bu sahifada audio va videoni boshqarib ko‘r!</p>
 
-  <h2>Mening qo‘shig‘im</h2>
-  <!-- audio.mp3 faylini shu index.html turgan papkaga joyla -->
+  <h2>Mening ohangim</h2>
   <audio controls>
-    <source src="audio.mp3" type="audio/mpeg">
+    <source src="media/namuna-ohang.wav" type="audio/wav">
     Brauzeringiz audio faylni ocholmadi.
   </audio>
 
-  <h2>Mening videom</h2>
-  <!-- video.mp4 faylini shu index.html turgan papkaga joyla -->
-  <video controls width="320">
-    <source src="video.mp4" type="video/mp4">
+  <h2>Multfilm avatarining salomlashuvi</h2>
+  <figure>
+    <img src="media/avatar-salomlashuv.png" alt="Salom berayotgan multfilm avatari" width="240">
+    <figcaption>Namuna uchun yaratilgan multfilm rasmi.</figcaption>
+  </figure>
+  <video controls width="320" poster="media/avatar-salomlashuv.png">
+    <source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">
     Brauzeringiz video faylni ocholmadi.
   </video>
-
-  <p>Maslahat: o‘z fayllaringni tanla va nomlarini <code>audio.mp3</code> hamda <code>video.mp4</code> deb qo‘y.</p>
+  <p>Bu 10 soniyalik namuna video ovozsiz; salomlashuv matni videoda ko‘rinadi.</p>
 </body>
 </html>

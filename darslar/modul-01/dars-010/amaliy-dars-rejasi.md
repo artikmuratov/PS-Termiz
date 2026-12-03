@@ -3,8 +3,8 @@
 - **Modul:** 01-modul — HTML asoslari
 - **Turi:** To'liq amaliy mustahkamlash darsi (yangi nazariya yo'q)
 - **Davomiyligi:** 45 daqiqa
-- **Maqsad:** 10-darsda o'tilgan `<audio>`, `<video>`, `controls`, `loop`, `muted`, `poster` hamda `<source>` teglarini **tayyor misollarga qarab o'z variantini yasash** orqali mustahkamlash.
-- **Kerakli fayllar:** [amaliyot/starter.html](./amaliyot/starter.html), [amaliyot/xatoni-top.html](./amaliyot/xatoni-top.html), [amaliyot/index.html](./amaliyot/index.html) (namuna)
+- **Maqsad:** `<audio>`, `<video>`, `controls`, `loop`, `poster` va `<source>`ni tayyor namunalardan foydalanib mashq qilish.
+- **Kerakli fayllar:** [amaliyot/starter.html](./amaliyot/starter.html), [amaliyot/xatoni-top.html](./amaliyot/xatoni-top.html), [amaliyot/index.html](./amaliyot/index.html), `amaliyot/media/` ichidagi ohang, rasm va video.
 
 ---
 
@@ -21,14 +21,14 @@
 *(O'quvchilar yakka yoki juftlikda ishlaydi; o'qituvchi zal bo'ylab yordam beradi.)*
 
 - **1-daraja (Oson — 10 daqiqa):**
-  - *Tayyor misol (Namuna):* `starter.html` da ishlayotgan **"Kosmik ohang"** (`<audio controls>` + `<p>` tavsifi).
+  - *Tayyor misol (Namuna):* `starter.html` dagi **"Namuna ohangi"** audio (`<audio controls>` + `<p>` tavsifi).
   - *Sening varianting:* O'quvchi namunaga qarab **"Sevimli o'yin/tabiat ovozi"** uchun o'z `<audio controls>` blokini va sarlavhasini yasaydi.
 - **2-daraja (O'rta — 12 daqiqa):**
-  - *Tayyor misol (Namuna):* `poster` rasmli va `width="420"` o'lchamli **"Robot haqida video"** oynasi.
-  - *Sening varianting:* O'quvchi o'zining sevimli multfilmi, sporti yoki hayvoni haqida boshqa o'lcham (`width="380"`) va boshqa muqova matni bilan `<video>` variantini yasaydi.
+  - *Tayyor misol (Namuna):* avatar rasmi `poster` bo'lgan, `width="320"` o'lchamli 10 soniyalik salomlashuv videosi.
+  - *Sening varianting:* O'quvchi video oynasining kengligini (`width="360"`) va sarlavhasini o'zgartiradi. O'z videosi bo'lsa, `src` va `poster` manzillarini unga moslaydi.
 - **3-daraja ("Yulduzcha" — 8 daqiqa, tez bitirganlar uchun):**
-  - *Tayyor misol (Namuna):* `loop` va `muted` atributli mini-pleylist (`<ul>` ro'yxati bilan).
-  - *Sening varianting:* O'quvchi o'zining 3 ta qo'shiq/ovozdan iborat shaxsiy mini-pleylistini tuzadi.
+  - *Tayyor misol (Namuna):* `loop` atributi bilan qayta boshlanadigan audio va uning ostidagi treklar ro'yxati.
+  - *Sening varianting:* O'quvchi `loop`ni sinaydi va o'zi yoqtirgan uchta qo'shiq yoki ovozning nomini ro'yxatga kiritadi.
 
 ### 3. "Xato ovchisi" va juftlik tekshiruvi (35–42 daqiqa)
 - O'quvchilar [amaliyot/xatoni-top.html](./amaliyot/xatoni-top.html) dagi 3 ta xatoni tuzatadi va yonidagi do'stining `starter.html` da yasagan variantini brauzerda tekshiradi.

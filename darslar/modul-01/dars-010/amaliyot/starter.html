@@ -49,9 +49,10 @@
     <h2>1-daraja (Oson): Audio pleyer</h2>
 
     <div class="example">
-      <strong>Tayyor misol (Namuna): Kosmik ohang</strong>
+      <strong>Tayyor misol (Namuna): Namuna ohangi</strong>
       <p>Bu oddiy <code>&lt;audio controls&gt;</code> pleyeri:</p>
       <audio id="namunaAudio" controls>
+        <source src="media/namuna-ohang.wav" type="audio/wav">
         Brauzeringiz audio tegini qo'llab-quvvatlamaydi.
       </audio>
     </div>
@@ -68,12 +69,12 @@
     <h2>2-daraja (O'rta): Video oynasi</h2>
 
     <div class="example">
-      <strong>Tayyor misol (Namuna): Robot haqida video</strong>
-      <video controls width="420" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='100%25' height='100%25' fill='%230f172a'/%3E%3Ctext x='50%25' y='50%25' fill='%2334d399' font-family='sans-serif' font-size='26' text-anchor='middle'%3ENamuna: Robot Videosi%3C/text%3E%3C/svg%3E">
-        <source src="robot.mp4" type="video/mp4">
+      <strong>Tayyor misol (Namuna): Multfilm avatarining salomlashuvi</strong>
+      <video controls width="320" poster="media/avatar-salomlashuv.png">
+        <source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">
         Brauzeringiz videoni ocholmadi.
       </video>
-      <p>Izoh: Bu 420px kenglikdagi namuna video oynasi.</p>
+      <p>Izoh: Bu 10 soniyalik, ovozsiz namuna. Ovozli matn videoda yozuv sifatida ko'rinadi.</p>
     </div>
 
     <div class="todo">
@@ -85,43 +86,26 @@
 
   <!-- 3-DARAJA -->
   <div class="card">
-    <h2>3-daraja (Yulduzcha): Mini-pleylist</h2>
+    <h2>3-daraja (Yulduzcha): Qayta aylanuvchi audio</h2>
 
     <div class="example">
-      <strong>Tayyor misol (Namuna): Qayta aylanuvchi pleyer + ro'yxat</strong>
-      <audio id="namunaLoop" controls loop muted>
+      <strong>Tayyor misol (Namuna): Ohang qayta boshlanadi</strong>
+      <audio id="namunaLoop" controls loop>
+        <source src="media/namuna-ohang.wav" type="audio/wav">
         Brauzeringiz audio tegini qo'llab-quvvatlamaydi.
       </audio>
       <ul>
-        <li>1. Kosmik musiqa (0:30)</li>
-        <li>2. Yomg'ir ovozi (1:00)</li>
+        <li>1. Birinchi ohang</li>
+        <li>2. Ikkinchi ohang</li>
       </ul>
     </div>
 
     <div class="todo">
-      <strong>Endi sening navbating!</strong> O'zingning 3 ta sevimli qo'shiq yoki ovozingdan iborat mini-pleylist variantingni yasa:
+      <strong>Endi sening navbating!</strong> O'zingning 3 ta sevimli qo'shiq yoki ovozing ro'yxatini yoz va namunadagi audioni o'z fayling bilan almashtir:
       <!-- SENING VARIANTING 3: Pastga <audio controls loop> va 3 ta bandli <ul> ro'yxat yoz -->
 
     </div>
   </div>
 
-  <script>
-    // Namuna pleyerlar offline ham ovoz chiqarishi uchun kichik ohang yaratamiz
-    (function () {
-      const rate = 8000, notes = [330, 392, 440, 523], len = 2400, total = notes.length * len;
-      const buf = new ArrayBuffer(44 + total), v = new DataView(buf);
-      const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
-      w(0, 'RIFF'); v.setUint32(4, 36 + total, true); w(8, 'WAVEfmt ');
-      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-      v.setUint32(24, rate, true); v.setUint32(28, rate, true);
-      v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, total, true);
-      notes.forEach((f, n) => {
-        for (let i = 0; i < len; i++) v.setUint8(44 + n * len + i, 128 + Math.round(45 * Math.sin(2 * Math.PI * f * i / rate)));
-      });
-      const url = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
-      document.getElementById('namunaAudio').src = url;
-      document.getElementById('namunaLoop').src = url;
-    })();
-  </script>
 </body>
 </html>
