@@ -22,4 +22,4 @@
 - **GitHub holati:** `origin` remote ulangan; commit push qilindi.
 
 ## Qisqa xulosa
-Slaydning 4-sahifasida audio kodi va ishlaydigan pleyer yonma-yon ko'rsatiladi. 5-sahifada video kodi qatorma-qator yozilib, o'ngdagi preview har qatordan keyin yangilanadi. Animatsiyani qayta boshlash tugmasi qo'shildi. Audio, rasm va video fayllarining manzillari dars materiallari bo'ylab bir xil qilindi.
+4-sahifada audio, 5-sahifada video kodi qatorma-qator yoziladi; o'ng tomondagi pleyer va preview birga yangilanadi. Har ikkala namunani qayta boshlash tugmasi bor. Audio, rasm va ovozli video fayllarining manzillari dars materiallari bo'ylab bir xil qilindi.

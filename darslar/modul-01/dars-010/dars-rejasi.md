@@ -24,9 +24,9 @@ O'tgan 9-dars ("Jadvallar") bo'yicha 3 ta tezkor savol:
   - `<audio controls>` — ovoz pleyerini va boshqaruv tugmalarini chiqaradi.
   - `<video controls width="320" poster="media/avatar-salomlashuv.png">` — video oynasini, uning kengligini va boshlanishidan oldin ko'rinadigan muqova rasmini belgilaydi.
   - `<source src="media/namuna-ohang.wav" type="audio/wav">` yoki `<source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">` — fayl yo'li va turini ko'rsatadi. `src` manzil, `type` esa fayl turi.
-  - `loop` — tugagach boshidan qayta qo'yadi; `muted` — ovozni o'chiradi. Bugungi namuna videoda ovoz yo'q, shuning uchun `muted`ni kodda ko'rsatib, ma'nosini og'zaki tushuntiring.
+  - `loop` — tugagach boshidan qayta qo'yadi; `muted` — ovozni o'chiradi. Video namunasida ovoz bor: `muted`ni vaqtincha qo'shib, farqini eshittiring.
 - **Xavfsizlik va mualliflik huquqi:** Boshqa saytlardan musiqa yoki video olayotganda ruxsat etilgan (bepul/ochiq litsenziyali) fayllardan foydalanish kerak.
-- **Jonli namoyish:** Slaydning 4-sahifasida audio kodi va uning brauzerdagi pleyerini yonma-yon ko'rsating. 5-sahifada video kodi qatorma-qator yozilib, o'ng tomonda natija yig'ilishini kuzating. Keyin [tayyor amaliy sahifani](./amaliyot/index.html) ochib, namuna ohangi va 10 soniyalik videoni sinang. Video ovozsiz; salomlashuv matni ekranda yozuv bo'lib chiqadi.
+- **Jonli namoyish:** 4-sahifada audio kodi qatorma-qator yozilib, o'ng tomonda pleyer ham yangilanishini ko'rsating. 5-sahifada video kodi ham shu tarzda yozilib, preview yangilanadi. Har ikki slaydda animatsiyani qayta boshlash tugmasi bor. Keyin [tayyor amaliy sahifani](./amaliyot/index.html) ochib, ohang va 10 soniyalik videoni ko'ring hamda eshiting.
 
 ### 3. Amaliyot (15–37 daqiqa — 22 daqiqa)
 - **"Men yozaman" (5 daqiqa):** O'qituvchi [amaliyot/index.html](./amaliyot/index.html) faylini Live Server'da ochadi. Audio tugmasini bosib namuna ohangini eshittiradi, rasmni va videoni ko'rsatadi. O'quvchilar `controls`, `src`, `type` va `poster`ni topadi.

@@ -115,6 +115,7 @@
       text-align: center;
     }
     .live-preview p { font-size: 17px; }
+    .live-demo-audio { width: min(100%, 440px); }
     .live-demo-video { width: 180px; height: 255px; object-fit: contain; background: #000; border-radius: 10px; }
     .demo-status { min-height: 28px; font-size: 16px; color: var(--muted); }
     .demo-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--muted); font-size: 15px; }
@@ -196,31 +197,25 @@
     </section>
 
     <section class="slide">
-      <span class="badge">4-sahifa • Audio kodi va natijasi</span>
-      <h2>&lt;audio&gt; kodini yozamiz</h2>
+      <span class="badge">4-sahifa • Audio kodi va jonli natija</span>
+      <h2>Audio kodi yoziladi — pleyer ham yangilanadi</h2>
       <div class="live-layout">
         <div class="box live-panel">
-          <h3>HTML kodi · amaliyot/index.html</h3>
-          <pre class="live-code">&lt;audio controls&gt;
-  &lt;source src="media/namuna-ohang.wav"
-          type="audio/wav"&gt;
-  Brauzer audio faylni ocholmasa,
-  shu matn ko'rinadi.
-&lt;/audio&gt;</pre>
-          <p><code>src</code> — fayl manzili. <code>type</code> — audio fayl turi.</p>
+          <div class="demo-toolbar">
+            <span>HTML · amaliyot/index.html</span>
+            <span><button type="button" onclick="startAudioCodeDemo()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
+          </div>
+          <pre class="live-code"><code id="animatedAudioCode"></code></pre>
         </div>
         <div class="box live-panel">
           <h3>Brauzerdagi natija</h3>
-          <p>Play tugmasini bosib namuna ohangini eshiting.</p>
-          <div class="live-preview">
-            <audio controls>
-              <source src="amaliyot/media/namuna-ohang.wav" type="audio/wav">
-              Brauzeringiz audio faylni ocholmadi.
-            </audio>
-            <p><code>controls</code> tufayli Play va ovoz tugmalari ko'rinadi.</p>
+          <div class="live-preview" id="animatedAudioPreview" aria-live="polite">
+            <p>Kod yozilishi bilan audio pleyer shu yerda paydo bo'ladi.</p>
           </div>
+          <p class="demo-status" id="audioDemoStatus">Kod yozilishini kuzating, so'ng Play tugmasini bosing.</p>
         </div>
       </div>
+      <div class="tip"><code>controls</code> tugmalarni chiqaradi, <code>src</code> faylni topadi, <code>type</code> uning formatini bildiradi.</div>
     </section>
 
     <section class="slide">
@@ -261,7 +256,7 @@
             Brauzeringiz video faylni ocholmadi.
           </video>
           <a class="media-link" href="amaliyot/media/salomlashuv-10-soniya.mp4" target="_blank">Videoni alohida ochish</a>
-          <p>Namuna ovozsiz; salomlashuv matni videoda yozuv sifatida ko'rinadi.</p>
+          <p>10 soniyalik salomlashuvda avatar gapiradi. Play tugmasini bosib ko'ring va eshiting.</p>
         </div>
       </div>
     </section>
@@ -311,7 +306,18 @@
   <script>
     const slides = [...document.querySelectorAll('.slide')];
     let idx = 0;
+    let audioCodeTimer = null;
     let videoCodeTimer = null;
+    const audioCodeLines = [
+      '<audio',
+      '  controls>',
+      '  <source',
+      '    src="media/namuna-ohang.wav"',
+      '    type="audio/wav">',
+      '  Brauzer audio faylni ocholmasa,',
+      '  shu matn ko‘rinadi.',
+      '</audio>'
+    ];
     const videoCodeLines = [
       '<video',
       '  controls',
@@ -322,6 +328,66 @@
       '    type="video/mp4">',
       '</video>'
     ];
+
+    function startAudioCodeDemo() {
+      const codeBox = document.getElementById('animatedAudioCode');
+      const preview = document.getElementById('animatedAudioPreview');
+      const status = document.getElementById('audioDemoStatus');
+      if (!codeBox || !preview || !status) return;
+
+      clearTimeout(audioCodeTimer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p>Kod yozilishini kutyapti...</p>';
+      status.textContent = 'Har bir kod qatori pleyerga yangi qism qo‘shadi.';
+
+      let lineIndex = 0;
+      let charIndex = 0;
+      let audio = null;
+      let source = null;
+
+      function updatePreview(line) {
+        if (line === 0) {
+          preview.replaceChildren();
+          audio = document.createElement('audio');
+          audio.className = 'live-demo-audio';
+          preview.append(audio);
+        }
+        if (line === 1) {
+          audio.controls = true;
+          status.textContent = 'controls qo‘shildi — Play tugmalari ko‘rindi.';
+        }
+        if (line === 2) {
+          source = document.createElement('source');
+          audio.append(source);
+        }
+        if (line === 3) source.src = 'amaliyot/media/namuna-ohang.wav';
+        if (line === 4) {
+          source.type = 'audio/wav';
+          audio.load();
+          status.textContent = 'Audio fayl ulandi. Play tugmasini bosing.';
+        }
+        if (line === 7) status.textContent = 'Tayyor! Kod va audio pleyer bir-biriga mos.';
+      }
+
+      function typeNextCharacter() {
+        if (lineIndex >= audioCodeLines.length) return;
+        const line = audioCodeLines[lineIndex];
+        if (charIndex < line.length) {
+          codeBox.textContent += line[charIndex];
+          charIndex += 1;
+          audioCodeTimer = setTimeout(typeNextCharacter, 22);
+          return;
+        }
+
+        updatePreview(lineIndex);
+        codeBox.textContent += '\n';
+        lineIndex += 1;
+        charIndex = 0;
+        audioCodeTimer = setTimeout(typeNextCharacter, 180);
+      }
+
+      typeNextCharacter();
+    }
 
     function startVideoCodeDemo() {
       const codeBox = document.getElementById('animatedVideoCode');
@@ -358,7 +424,7 @@
         if (line === 6) {
           source.type = 'video/mp4';
           video.load();
-          status.textContent = 'Rasm va video fayl ulandi. Play tugmasi bilan ko‘ring.';
+          status.textContent = 'Video ulandi. Play tugmasini bosib salomlashuvni ko‘ring va eshiting.';
         }
         if (line === 7) status.textContent = 'Tayyor! Kod va video namunasi bir-biriga mos.';
       }
@@ -384,11 +450,13 @@
     }
 
     function show(n) {
+      clearTimeout(audioCodeTimer);
       clearTimeout(videoCodeTimer);
       slides[idx].classList.remove('active');
       idx = (n + slides.length) % slides.length;
       slides[idx].classList.add('active');
       document.getElementById('counter').textContent = `${idx + 1} / ${slides.length}`;
+      if (idx === 3) startAudioCodeDemo();
       if (idx === 4) startVideoCodeDemo();
     }
     const next = () => show(idx + 1);
