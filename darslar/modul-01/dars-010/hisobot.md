@@ -17,9 +17,9 @@
 - [Uyga vazifa](./uyga-vazifa.md)
 
 ## Git / GitHub holati
-- **Commit:** `b3a3ce8` (`dars-010: Audio va video`)
+- **Commit:** `be2fdba` (`dars-010: Audio va video`)
 - **Branch:** `main`
 - **GitHub holati:** `origin` remote ulangan; commit push qilindi.
 
 ## Qisqa xulosa
-4-sahifada audio, 5-sahifada video kodi qatorma-qator yoziladi; o'ng tomondagi pleyer va preview birga yangilanadi. Har ikkala namunani qayta boshlash tugmasi bor. Audio, rasm va ovozli video fayllarining manzillari dars materiallari bo'ylab bir xil qilindi.
+4-sahifada audio, 5-sahifada video kodi qatorma-qator yoziladi; o'ng tomondagi natija bilan birga har bir kod qismi alohida izohlanadi. Ikkala animatsiyani qayta boshlash tugmasi bor. Audio, rasm va video fayllarining manzillari dars materiallari bo'ylab bir xil qilindi.
