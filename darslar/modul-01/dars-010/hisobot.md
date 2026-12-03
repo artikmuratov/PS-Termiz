@@ -1,6 +1,6 @@
 # Kunlik Hisobot — Dars №010
 
-- **Sana:** 2026-11-27
+- **Sana:** 2026-12-03
 - **Modul:** 01-modul — HTML asoslari
 - **Mavzu:** Audio va video (`<audio>`, `<video>`)
 
@@ -14,9 +14,9 @@
 - [Uyga vazifa](./uyga-vazifa.md)
 
 ## Git / GitHub holati
-- **Commit:** `76002da` (`dars-010: Audio va video`)
+- **Commit:** `62e4475` (`dars-010: Audio va video`)
 - **Branch:** `main`
-- **GitHub holati:** `origin` remote ulanmagan — faqat lokal Git'ga saqlandi.
+- **GitHub holati:** `origin` remote ulangan; commit push qilindi.
 
 ## Qisqa xulosa
-10-dars uchun 45 daqiqalik dars rejasi, 8 ta slayddan iborat offline ishlaydigan interaktiv HTML taqdimot, brauzerda ovoz chiqaruvchi "Mening Media Markazim" mini-dasturi hamda 3 ta ataylab qilingan xatoli "Xato ovchisi" mashqi tayyorlandi.
+10-dars uchun mavjud materiallar saqlandi. Amaliy namuna minimal HTML bilan qayta yozildi: o‘quvchi `audio.mp3` va `video.mp4` fayllarini yoniga qo‘yib, `<audio>`, `<video>`, `<source>` teglarini sinab ko‘radi.
