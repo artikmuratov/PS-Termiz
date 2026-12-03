@@ -17,7 +17,7 @@
 - [Uyga vazifa](./uyga-vazifa.md)
 
 ## Git / GitHub holati
-- **Commit:** `7b48528` (`dars-010: Audio va video`)
+- **Commit:** `b3a3ce8` (`dars-010: Audio va video`)
 - **Branch:** `main`
 - **GitHub holati:** `origin` remote ulangan; commit push qilindi.
 
