@@ -119,6 +119,11 @@
     .live-demo-video { width: 180px; height: 255px; object-fit: contain; background: #000; border-radius: 10px; }
     .demo-status { min-height: 28px; font-size: 16px; color: var(--muted); }
     .demo-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--muted); font-size: 15px; }
+    .live-slide { padding-top: 30px; padding-bottom: 30px; gap: 16px; }
+    .live-slide .live-code { min-height: 220px; }
+    .code-explanation { margin-top: 12px; min-height: 76px; padding: 12px 14px; background: #0f172a; border-left: 4px solid var(--warn); border-radius: 8px; }
+    .code-explanation strong { display: block; margin-bottom: 5px; color: var(--warn); font-size: 17px; }
+    .code-explanation p { font-size: 16px; line-height: 1.4; }
     @media (max-width: 900px) {
       .slide { padding: 28px; }
       .live-layout { gap: 12px; }
@@ -196,7 +201,7 @@
       </div>
     </section>
 
-    <section class="slide">
+    <section class="slide live-slide">
       <span class="badge">4-sahifa • Audio kodi va jonli natija</span>
       <h2>Audio kodi yoziladi — pleyer ham yangilanadi</h2>
       <div class="live-layout">
@@ -206,6 +211,10 @@
             <span><button type="button" onclick="startAudioCodeDemo()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
           </div>
           <pre class="live-code"><code id="animatedAudioCode"></code></pre>
+          <div class="code-explanation" aria-live="polite">
+            <strong id="audioCodePartTitle">Kod qismi</strong>
+            <p id="audioCodePartText">Har bir qator yozilganda uning vazifasi shu yerda tushuntiriladi.</p>
+          </div>
         </div>
         <div class="box live-panel">
           <h3>Brauzerdagi natija</h3>
@@ -218,7 +227,7 @@
       <div class="tip"><code>controls</code> tugmalarni chiqaradi, <code>src</code> faylni topadi, <code>type</code> uning formatini bildiradi.</div>
     </section>
 
-    <section class="slide">
+    <section class="slide live-slide">
       <span class="badge">5-sahifa • Koddan jonli natijaga</span>
       <h2>Video kodi yoziladi — natija ham yangilanadi</h2>
       <div class="live-layout">
@@ -228,6 +237,10 @@
             <span><button type="button" onclick="startVideoCodeDemo()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
           </div>
           <pre class="live-code"><code id="animatedVideoCode" aria-live="polite"></code></pre>
+          <div class="code-explanation" aria-live="polite">
+            <strong id="videoCodePartTitle">Kod qismi</strong>
+            <p id="videoCodePartText">Har bir qator yozilganda uning vazifasi shu yerda tushuntiriladi.</p>
+          </div>
         </div>
         <div class="box live-panel">
           <h3>Brauzer oynasi</h3>
@@ -318,6 +331,16 @@
       '  shu matn ko‘rinadi.',
       '</audio>'
     ];
+    const audioCodeExplanations = [
+      ['&lt;audio&gt;', 'Bu teg sahifaga audio pleyer joyini yaratadi.'],
+      ['controls', 'Play, Pause va ovoz balandligini boshqarish tugmalarini chiqaradi.'],
+      ['&lt;source&gt;', 'Pleyer qaysi media fayldan foydalanishini ko‘rsatadi.'],
+      ['src', 'Fayl manzili. Bu namunada WAV fayli media papkasida turadi.'],
+      ['type', 'Brauzerga fayl formatini bildiradi: audio/wav — WAV turi.'],
+      ['Zaxira matn', 'Brauzer audio faylni ocholmasa, o‘quvchiga shu xabar chiqadi.'],
+      ['Zaxira matn', 'Bu satr ham faqat audio ijro etilmaganda ko‘rsatiladi.'],
+      ['&lt;/audio&gt;', 'Audio tegini yopadi. Ochilgan tegni yakunda yopish kerak.']
+    ];
     const videoCodeLines = [
       '<video',
       '  controls',
@@ -328,6 +351,25 @@
       '    type="video/mp4">',
       '</video>'
     ];
+    const videoCodeExplanations = [
+      ['&lt;video&gt;', 'Bu teg sahifada video oynasini yaratadi.'],
+      ['controls', 'Play, Pause va ovoz boshqaruv tugmalarini ko‘rsatadi.'],
+      ['width="320"', 'Video oynasining kengligini piksel bilan belgilaydi.'],
+      ['poster', 'Video boshlanishidan oldin ko‘rinadigan muqova rasmining manzilini beradi.'],
+      ['&lt;source&gt;', 'Video faylining manbasini belgilaydi.'],
+      ['src', 'Fayl manzili. Bu MP4 video media papkasida joylashgan.'],
+      ['type', 'Brauzerga video formati MP4 ekanini bildiradi.'],
+      ['&lt;/video&gt;', 'Video tegini yopadi; aks holda sahifa tuzilishi chalkashishi mumkin.']
+    ];
+
+    function explainCodePart(titleId, textId, explanations, line) {
+      const title = document.getElementById(titleId);
+      const text = document.getElementById(textId);
+      const explanation = explanations[line];
+      if (!title || !text || !explanation) return;
+      title.innerHTML = explanation[0];
+      text.textContent = explanation[1];
+    }
 
     function startAudioCodeDemo() {
       const codeBox = document.getElementById('animatedAudioCode');
@@ -339,6 +381,8 @@
       codeBox.textContent = '';
       preview.innerHTML = '<p>Kod yozilishini kutyapti...</p>';
       status.textContent = 'Har bir kod qatori pleyerga yangi qism qo‘shadi.';
+      document.getElementById('audioCodePartTitle').textContent = 'Kod qismi';
+      document.getElementById('audioCodePartText').textContent = 'Birinchi kod qatorini kuzating.';
 
       let lineIndex = 0;
       let charIndex = 0;
@@ -346,6 +390,7 @@
       let source = null;
 
       function updatePreview(line) {
+        explainCodePart('audioCodePartTitle', 'audioCodePartText', audioCodeExplanations, line);
         if (line === 0) {
           preview.replaceChildren();
           audio = document.createElement('audio');
@@ -399,6 +444,8 @@
       codeBox.textContent = '';
       preview.innerHTML = '<p>Kod yozilishini kutyapti...</p>';
       status.textContent = 'Har bir tayyor qator o‘ng tomondagi oynaga qo‘shiladi.';
+      document.getElementById('videoCodePartTitle').textContent = 'Kod qismi';
+      document.getElementById('videoCodePartText').textContent = 'Birinchi kod qatorini kuzating.';
 
       let lineIndex = 0;
       let charIndex = 0;
@@ -406,6 +453,7 @@
       let source = null;
 
       function updatePreview(line) {
+        explainCodePart('videoCodePartTitle', 'videoCodePartText', videoCodeExplanations, line);
         if (line === 0) {
           preview.replaceChildren();
           video = document.createElement('video');
