@@ -17,9 +17,9 @@
 - [Uyga vazifa](./uyga-vazifa.md)
 
 ## Git / GitHub holati
-- **Commit:** `8b41549` (`dars-010: Audio va video`)
+- **Commit:** `7b48528` (`dars-010: Audio va video`)
 - **Branch:** `main`
 - **GitHub holati:** `origin` remote ulangan; commit push qilindi.
 
 ## Qisqa xulosa
-Amaliy sahifa endi ishlaydigan WAV audio namuna, multfilm avatar rasmi va 10 soniyalik MP4 videoni ko'rsatadi. Ma'ruza, slayd, mustahkamlash starteri va uy vazifasidagi fayl manzillari o'zaro moslashtirildi.
+Slaydning 4-sahifasida audio kodi va ishlaydigan pleyer yonma-yon ko'rsatiladi. 5-sahifada video kodi qatorma-qator yozilib, o'ngdagi preview har qatordan keyin yangilanadi. Animatsiyani qayta boshlash tugmasi qo'shildi. Audio, rasm va video fayllarining manzillari dars materiallari bo'ylab bir xil qilindi.
