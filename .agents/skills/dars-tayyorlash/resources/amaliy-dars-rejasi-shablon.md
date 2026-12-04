@@ -4,7 +4,7 @@
 - **Turi:** To'liq amaliy mustahkamlash darsi (yangi nazariya yo'q)
 - **Davomiyligi:** 45 daqiqa
 - **Maqsad:** {{DARS_RAQAMI}}-darsda o'tilgan mavzuni mustaqil kod yozish va xatolarni tuzatish orqali mustahkamlash.
-- **Kerakli fayllar:** `amaliyot/starter.html`, `amaliyot/xatoni-top.html`, `amaliyot/index.html` (namuna)
+- **Kerakli fayllar:** `amaliyot/starter.html`, `amaliyot/index.html` (namuna)
 
 ---
 
@@ -27,8 +27,8 @@
   - *Tayyor misol (Namuna):* ...
   - *Sening varianting:* O'quvchi mustaqil ravishda kengaytirilgan variantini tuzadi.
 
-### 3. "Xato ovchisi" va juftlik tekshiruvi (35–42 daqiqa)
-- O'quvchilar `amaliyot/xatoni-top.html` dagi xatolarni tuzatadi yoki yonidagi do'stining `starter.html` natijasini brauzerda tekshirib fikr bildiradi.
+### 3. Juftlik tekshiruvi (35–42 daqiqa)
+- O'quvchilar yonidagi do'stining `starter.html` natijasini brauzerda tekshirib fikr bildiradi.
 
 ### 4. Yakun va baholash (42–45 daqiqa)
 - Topshiriqni to'liq bajarganlarga yulduzcha/nishon berish.

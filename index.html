@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Dasturlash Kursi — Roadmap va Darslar</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #020617;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(167, 139, 250, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 16px;
+      max-width: 820px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meta-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .info-box h3 {
+      font-size: 16px;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .info-box li + li {
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(2, 6, 23, 0.4);
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.05);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--bg);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 22px;
+      scroll-margin-top: 84px;
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .module-header h3 {
+      font-size: 21px;
+      color: var(--text);
+    }
+
+    .module-range {
+      font-size: 13px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .module-goal {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-item.ready {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.08), rgba(15, 23, 42, 0.95));
+    }
+
+    .lesson-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lesson-title {
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+
+    .lesson-num {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .status-pill {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-ready {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .status-pending {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+    }
+
+    .lesson-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .link-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .link-chip.primary {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+
+    code {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="badge">Web Dasturlash Kursi • 12 yoshli o'quvchilar uchun</span>
+      <h1>Roadmap va Darslar Katalogi</h1>
+      <p class="subtitle">
+        Kurs 12 yoshli bolalarga web-saytlar yaratishni o'yin va amaliy loyihalar orqali o'rgatadi.
+        Har bir mavzu: <strong>qisqa nazariya → darhol amaliyot → ko'rinadigan natija</strong> tamoyiliga qurilgan.
+        Tayyorlangan darslarning barcha materiallariga quyidan to'g'ridan-to'g'ri havolalar orqali o'tishingiz mumkin.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="meta-label">Dars davomiyligi</div>
+          <div class="meta-value">45 daqiqa</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Jami darslar</div>
+          <div class="meta-value">156 ta (8 modul)</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Jami vaqt</div>
+          <div class="meta-value">117 soat</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Tayyor darslar</div>
+          <div class="meta-value" id="ready-count">1 ta</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. ROADMAP QISMI -->
+    <section class="section" id="roadmap">
+      <h2>1. Kurs Roadmapi va Metodika</h2>
+      <div class="roadmap-grid">
+        <div class="info-box">
+          <h3>45 daqiqalik dars strukturasi</h3>
+          <ul>
+            <li><strong>0–5 daqiqa:</strong> Qizdirish (tezkor savol / mini-viktorina)</li>
+            <li><strong>5–15 daqiqa:</strong> Nazariya (max 10 daqiqa, o'xshatish va jonli kod)</li>
+            <li><strong>15–37 daqiqa:</strong> Amaliyot (22 daqiqa: namunani o'zgartirish va yozish)</li>
+            <li><strong>37–42 daqiqa:</strong> Mini-ish / juftlik tekshiruvi</li>
+            <li><strong>42–45 daqiqa:</strong> Yakun va uyga vazifa</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>O'qitish uslubi</h3>
+          <ul>
+            <li><strong>"Men yozaman — biz yozamiz — sen yozasan"</strong></li>
+            <li><strong>W3Schools usuli:</strong> "Try it Yourself" — kodni darrov sinab ko'rish</li>
+            <li><strong>O'xshatishlar:</strong> HTML — skelet, CSS — bo'yoq va mebel, JS — elektr</li>
+            <li><strong>Mustahkamlash (2-kun):</strong> Har asosiy darsdan keyin to'liq amaliy dars</li>
+            <li><strong>Manba:</strong> <a href="Web%20dasturlash%20kursi%20%E2%80%94%20Roadmap%20(12%20yoshli%20o'quvchilar%20uchun).md">To'liq Roadmap (.md)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 20px; font-size: 17px; color: var(--text);">Modullar bo'yicha taqsimot</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Modul</th>
+            <th>Darslar soni</th>
+            <th>Dars raqamlari</th>
+            <th>Tez o'tish</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>HTML asoslari</td><td>18</td><td>1–18</td><td><a href="#modul-1">1-modulga o'tish ↓</a></td></tr>
+          <tr><td>2</td><td>CSS asoslari</td><td>22</td><td>19–40</td><td><a href="#modul-2">2-modulga o'tish ↓</a></td></tr>
+          <tr><td>3</td><td>Responsive dizayn (Flexbox, Grid)</td><td>14</td><td>41–54</td><td><a href="#modul-3">3-modulga o'tish ↓</a></td></tr>
+          <tr><td>4</td><td>JavaScript asoslari</td><td>30</td><td>55–84</td><td><a href="#modul-4">4-modulga o'tish ↓</a></td></tr>
+          <tr><td>5</td><td>DOM va hodisalar</td><td>22</td><td>85–106</td><td><a href="#modul-5">5-modulga o'tish ↓</a></td></tr>
+          <tr><td>6</td><td>Git, zamonaviy JS va API</td><td>20</td><td>107–126</td><td><a href="#modul-6">6-modulga o'tish ↓</a></td></tr>
+          <tr><td>7</td><td>React.js ga tanishuv</td><td>16</td><td>127–142</td><td><a href="#modul-7">7-modulga o'tish ↓</a></td></tr>
+          <tr><td>8</td><td>Yakuniy loyiha</td><td>14</td><td>143–156</td><td><a href="#modul-8">8-modulga o'tish ↓</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- QIDIRUV VA FILTR -->
+    <div class="toolbar">
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="Mavzu yoki dars raqamini qidiring (masalan: Audio, Flexbox, 10)..."
+      />
+      <div class="filter-btns">
+        <button class="btn active" data-filter="all">Barchasi (156)</button>
+        <button class="btn" data-filter="ready">Faqat tayyor darslar</button>
+      </div>
+    </div>
+
+    <!-- MODULLAR VA MAVZULAR -->
+    <main id="modules-container"></main>
+
+    <footer>
+      Web Dasturlash Kursi • <a href="#roadmap">Yuqoriga qaytish ↑</a>
+    </footer>
+  </div>
+
+  <script>
+    // Tayyorlangan darslar xaritasi: yangi dars tayyorlanganda shu yerga qo'shiladi
+    const readyLessons = {
+      9: [
+        { label: "Slayd (HTML)", href: "darslar/modul-01/dars-009/slayd.html", primary: true },
+        { label: "Tayyor namuna", href: "darslar/modul-01/dars-009/amaliyot/index.html", primary: true },
+        { label: "Starter shablon", href: "darslar/modul-01/dars-009/amaliyot/starter.html" },
+        { label: "1-kun dars rejasi", href: "darslar/modul-01/dars-009/dars-rejasi.md" },
+        { label: "2-kun amaliy rejasi", href: "darslar/modul-01/dars-009/amaliy-dars-rejasi.md" },
+        { label: "Uyga vazifa", href: "darslar/modul-01/dars-009/uyga-vazifa.md" },
+        { label: "Hisobot", href: "darslar/modul-01/dars-009/hisobot.md" }
+      ],
+      10: [
+        { label: "Slayd (HTML)", href: "darslar/modul-01/dars-010/slayd.html", primary: true },
+        { label: "Tayyor namuna", href: "darslar/modul-01/dars-010/amaliyot/index.html", primary: true },
+        { label: "1-kun dars rejasi", href: "darslar/modul-01/dars-010/dars-rejasi.md" },
+        { label: "2-kun amaliy rejasi", href: "darslar/modul-01/dars-010/amaliy-dars-rejasi.md" },
+        { label: "Uyga vazifa", href: "darslar/modul-01/dars-010/uyga-vazifa.md" },
+        { label: "Hisobot", href: "darslar/modul-01/dars-010/hisobot.md" }
+      ]
+    };
+
+    const modules = [
+      {
+        id: 1,
+        title: "1-modul. HTML asoslari",
+        range: "1–18-darslar",
+        goal: "Maqsad: veb-sahifa tuzilmasini tushunish va oddiy ko'p sahifali sayt yaratish. Manba: W3Schools HTML Tutorial.",
+        lessons: [
+          [1, "Internet va brauzer qanday ishlaydi; kod muharriri bilan tanishuv. (N: sayt nima, server/brauzer. A: VS Code va Live Server sozlash)"],
+          [2, "Birinchi HTML sahifa: <!DOCTYPE>, html, head, body. (A: \"Salom, dunyo!\" sahifasi)"],
+          [3, "Sarlavhalar va paragraflar: h1–h6, p. (A: o'zi haqida 3 abzas)"],
+          [4, "Matnni belgilash: strong, em, br, hr. (A: qisqa maqola formatlash)"],
+          [5, "Ro'yxatlar: ul, ol, li. (A: sevimli o'yinlar reytingi)"],
+          [6, "Havolalar: a, href, target. (A: ikki sahifa orasida o'tish)"],
+          [7, "Rasmlar: img, src, alt, fayl yo'llari. (A: rasmli sahifa)"],
+          [8, "Mini-loyiha: \"Men haqimda\" sahifasi (sarlavha, rasm, ro'yxat, havola)."],
+          [9, "Jadvallar: table, tr, td, th. (A: dars jadvali)"],
+          [10, "Audio va video: audio, video. (A: sahifaga musiqa/video qo'shish)"],
+          [11, "Formalar 1: form, input, label. (A: ro'yxatdan o'tish formasi)"],
+          [12, "Formalar 2: select, checkbox, radio, textarea, button. (A: so'rovnoma)"],
+          [13, "Semantik teglar: header, nav, main, section, article, footer. (A: sahifani semantik qayta yozish)"],
+          [14, "div, span, id, class tushunchasi. (A: sahifani bloklarga bo'lish)"],
+          [15, "iframe, emoji va maxsus belgilar. (A: xaritani yoki videoni joylashtirish)"],
+          [16, "Xatolarni topish: HTML validator, DevTools bilan tanishuv."],
+          [17, "Takrorlash o'yini va modul testi."],
+          [18, "Modul loyihasi: \"Mening sevimli hayvonim/mavzum\" — kamida 3 sahifali sayt."]
+        ]
+      },
+      {
+        id: 2,
+        title: "2-modul. CSS asoslari",
+        range: "19–40-darslar",
+        goal: "Maqsad: sahifani chiroyli qilish, ranglar, shrift, joylashuv va oddiy animatsiyalarni o'zlashtirish.",
+        lessons: [
+          [19, "CSS nima; uch usul: inline, internal, external. (A: sahifaga birinchi stil)"],
+          [20, "Selektorlar: element, class, id. (A: bir nechta elementni bo'yash)"],
+          [21, "Ranglar: nomi, HEX, RGB. (A: rang palitrasini tanlash, rang tanlagich vositasi)"],
+          [22, "Matn va shriftlar: font-family, font-size, text-align, Google Fonts. (A: maqola dizayni)"],
+          [23, "Fon: background-color, background-image, gradient. (A: gradient fonli sahifa)"],
+          [24, "Box model 1: width, height, padding. (N: quti o'xshatishi. A: DevTools'da qutini ko'rish)"],
+          [25, "Box model 2: margin, border. (A: kartochka yasash)"],
+          [26, "border-radius, box-shadow. (A: dumaloq tugma va rasm)"],
+          [27, "Mini-loyiha: vizitka/profil kartochkasi."],
+          [28, "display: block, inline, inline-block, none. (A: elementlarni yashirish va ko'rsatish)"],
+          [29, "position: relative, absolute, fixed. (A: sahifa burchagiga yopishuvchi tugma)"],
+          [30, "z-index va overflow. (A: qatlamlar bilan kartochka)"],
+          [31, "Havola va tugma stillari: :hover, :active. (A: chiroyli tugmalar)"],
+          [32, "Pseudo-klasslar :first-child, :nth-child; pseudo-element ::before, ::after. (A: jadval qatorlarini bo'yash)"],
+          [33, "transition. (A: silliq rang o'zgarishi)"],
+          [34, "transform: scale, rotate, translate. (A: aylanuvchi rasm)"],
+          [35, "@keyframes va animation. (A: yurak urishi/sakrovchi to'p animatsiyasi)"],
+          [36, "CSS o'zgaruvchilari (--rang). (A: sayt rang mavzusini bitta joydan boshqarish)"],
+          [37, "Selektor kombinatsiyalari va ustuvorlik (specificity). (A: \"nega stil ishlamayapti?\" topshirig'i)"],
+          [38, "Navbar yasash. (A: gorizontal menyu)"],
+          [39, "CSS Diner o'yini va takrorlash; modul testi."],
+          [40, "Modul loyihasi: shaxsiy portfolio sayti (1-qism: bosh sahifa va dizayn)."]
+        ]
+      },
+      {
+        id: 3,
+        title: "3-modul. Responsive dizayn: Flexbox va Grid",
+        range: "41–54-darslar",
+        goal: "Maqsad: saytni telefon, planshet va kompyuterda to'g'ri ko'rsatish.",
+        lessons: [
+          [41, "Responsive nima; viewport meta-teg. (A: saytni telefon ko'rinishida DevTools'da tekshirish)"],
+          [42, "Birliklar: %, vw, vh, rem, em. (A: o'lchamlarni birlikka ko'ra solishtirish)"],
+          [43, "Responsive rasmlar: max-width: 100%, object-fit. (A: rasm galereyasi)"],
+          [44, "Flexbox 1: display: flex, flex-direction. (A: menyuni qatorga qo'yish)"],
+          [45, "Flexbox 2: justify-content, align-items. (A: elementlarni markazlash)"],
+          [46, "Flexbox 3: flex-wrap, gap, flex-grow. (A: kartochkalar qatori)"],
+          [47, "Flexbox Froggy o'yini va mashq."],
+          [48, "Grid 1: display: grid, grid-template-columns. (A: rasmlar to'ri)"],
+          [49, "Grid 2: gap, grid-column span, grid-template-areas. (A: sahifa maketi)"],
+          [50, "Flexbox va Grid: qachon qaysi biri? (A: bitta dizaynni ikkala usulda qilish) + Grid Garden."],
+          [51, "Media queries: @media (max-width: ...). (A: kenglikka qarab rang o'zgarishi)"],
+          [52, "Mobile-first yondashuv. (A: mavjud sahifani mobil-birinchi qilib qayta yozish)"],
+          [53, "Responsive navbar va kartochkalar galereyasi. (A: telefonda ustunga o'tadigan menyu)"],
+          [54, "Modul loyihasi: responsive landing page (hero, xizmatlar, galereya, footer). Modul testi."]
+        ]
+      },
+      {
+        id: 4,
+        title: "4-modul. JavaScript asoslari",
+        range: "55–84-darslar",
+        goal: "Maqsad: dasturlash mantiqini o'rganish: o'zgaruvchi, shart, sikl, funksiya, massiv, obyekt.",
+        lessons: [
+          [55, "JavaScript nima; console.log, <script> teg. (A: konsolga xabar chiqarish)"],
+          [56, "O'zgaruvchilar: let, const (N: \"quti va yorliq\" o'xshatishi)."],
+          [57, "Ma'lumot turlari: string, number, boolean. (A: typeof bilan tekshirish)"],
+          [58, "Arifmetik operatorlar: + - * / %. (A: oddiy kalkulyator hisoblari)"],
+          [59, "Satrlar va template literal (backtick). (A: gap tuzish)"],
+          [60, "prompt, alert, confirm. (A: foydalanuvchidan ma'lumot so'rash)"],
+          [61, "Mini-loyiha: ism so'rab salomlashuvchi dastur."],
+          [62, "Taqqoslash operatorlari: ==, ===, >, <. (A: yosh tekshirish)"],
+          [63, "if / else. (A: \"kattamisan yoki kichik?\" dasturi)"],
+          [64, "else if, mantiqiy operatorlar &&, ||, !. (A: baho aniqlovchi dastur)"],
+          [65, "switch. (A: hafta kuni nomini chiqarish)"],
+          [66, "Mini-loyiha: \"Sonni top\" o'yini (1-qism: tasodifiy son va taqqoslash)."],
+          [67, "while sikli. (A: 1 dan 10 gacha sanash)"],
+          [68, "for sikli. (A: yulduzchalardan uchburchak)"],
+          [69, "Sikllar bilan mashqlar: ko'paytirish jadvali. (A: jadvalni konsolga chiqarish)"],
+          [70, "Massivlar 1: yaratish, indeks. (A: sevimli rang ro'yxati)"],
+          [71, "Massivlar 2: push, pop, length, includes. (A: xaridlar ro'yxati)"],
+          [72, "Massiv va sikl: for...of. (A: ro'yxatdagi ismlarni chiqarish)"],
+          [73, "Funksiyalar 1: e'lon qilish va chaqirish. (A: salomlashuvchi funksiya)"],
+          [74, "Funksiyalar 2: parametr va return. (A: qo'shish, ko'paytirish funksiyalari)"],
+          [75, "Arrow funksiyalar (tanishuv)."],
+          [76, "Obyektlar 1: xususiyat va qiymat. (A: o'quvchi/qahramon obyekti)"],
+          [77, "Obyektlar 2: massiv ichida obyektlar. (A: kitoblar ro'yxati)"],
+          [78, "Math obyekti va Math.random(). (A: tasodifiy maslahat generatori)"],
+          [79, "Mini-loyiha: tosh–qaychi–qog'oz o'yini."],
+          [80, "String va massiv metodlari (toUpperCase, slice, split, join). (A: so'zni teskari yozish)"],
+          [81, "Xatolarni topish: console.log, DevTools Console/Debugger."],
+          [82, "Takrorlash: kod musobaqasi (jamoaviy)."],
+          [83, "Modul testi va xatolar ustida ishlash."],
+          [84, "Modul loyihasi: matnli sarguzasht o'yini yoki viktorina (savollar massivi, ball hisoblash)."]
+        ]
+      },
+      {
+        id: 5,
+        title: "5-modul. DOM va hodisalar",
+        range: "85–106-darslar",
+        goal: "Maqsad: JavaScript yordamida sahifani jonlantirish.",
+        lessons: [
+          [85, "DOM nima (N: sahifa — daraxt). (A: DevTools'da elementlarni ko'rish)"],
+          [86, "getElementById, querySelector. (A: elementni tanlab konsolda tekshirish)"],
+          [87, "textContent, innerHTML. (A: matnni JS orqali o'zgartirish)"],
+          [88, "Stilni JS orqali o'zgartirish: element.style. (A: rang va o'lchamni boshqarish)"],
+          [89, "classList: add, remove, toggle. (A: tungi/kunduzgi rejim 1)"],
+          [90, "Hodisalar: click, addEventListener. (A: tugma bosilganda xabar)"],
+          [91, "Mini-loyiha: rang almashtiruvchi tugma va dark mode."],
+          [92, "Hodisalar: input, change, keyup. (A: yozilayotgan matnni jonli ko'rsatish)"],
+          [93, "Formadan qiymat olish va tekshirish. (A: parol uzunligi tekshiruvi)"],
+          [94, "createElement, append. (A: tugma bosilganda yangi element qo'shish)"],
+          [95, "Elementlarni o'chirish: remove. (A: ro'yxatdan element o'chirish)"],
+          [96, "Mini-loyiha: sanagich (counter) — +, −, reset."],
+          [97, "Mini-loyiha: To-do list (1-qism: qo'shish)."],
+          [98, "To-do list (2-qism: o'chirish va bajarilgan deb belgilash)."],
+          [99, "querySelectorAll va forEach. (A: bir nechta tugma bilan ishlash)"],
+          [100, "Hodisa obyekti (event) va hodisa delegatsiyasi (soddalashtirilgan)."],
+          [101, "Klaviatura hodisalari: o'yin qahramonini strelkalar bilan boshqarish."],
+          [102, "setTimeout, setInterval. (A: soat yasash)"],
+          [103, "Mini-loyiha: taymer va sekundomer."],
+          [104, "localStorage (N: brauzer xotirasi). (A: ismni saqlab, qayta kirganda ko'rsatish)"],
+          [105, "Mini-loyiha: to-do'ni saqlab qoladigan eslatmalar ilovasi."],
+          [106, "Modul loyihasi: Xotira o'yini (Memory game) yoki \"Ilonchcha\" soddalashtirilgan versiyasi. Modul testi."]
+        ]
+      },
+      {
+        id: 6,
+        title: "6-modul. Git, zamonaviy JavaScript va API",
+        range: "107–126-darslar",
+        goal: "Maqsad: ishni saqlash/joylashtirish, zamonaviy sintaksis va tashqi ma'lumot bilan ishlash.",
+        lessons: [
+          [107, "Git va GitHub nima (N: \"o'yin saqlash nuqtasi\" o'xshatishi)."],
+          [108, "git init, add, commit. (A: loyihani saqlash)"],
+          [109, "push va masofaviy repozitoriy. (A: kodni onlayn saqlash)"],
+          [110, "GitHub Pages (yoki Netlify) bilan saytni internetga chiqarish. (A: portfolio sayti havolasi)"],
+          [111, "Destructuring va spread operatori."],
+          [112, "Modullar: import / export."],
+          [113, "Massiv metodlari: map, filter."],
+          [114, "find, some, every; reduce (tanishuv)."],
+          [115, "Massiv metodlari bo'yicha mashq/musobaqa."],
+          [116, "JSON nima. (A: JSON'ni o'qish va yozish)"],
+          [117, "API nima (N: \"restoran ofitsianti\" o'xshatishi)."],
+          [118, "fetch 1: ma'lumot olish. (A: oddiy API'dan ma'lumotni konsolga chiqarish)"],
+          [119, "Promise tushunchasi (soddalashtirilgan: \"va'da\")."],
+          [120, "async / await."],
+          [121, "Xatolarni ushlash: try / catch; yuklanish holati."],
+          [122, "Mini-loyiha: ob-havo ilovasi (kalitsiz ochiq API tanlanadi)."],
+          [123, "Mini-loyiha: Pokémon (yoki hayvon) kartochkalari ilovasi."],
+          [124, "Mini-loyiha: tasodifiy fakt/maslahat generatori."],
+          [125, "Takrorlash va modul testi."],
+          [126, "Modul loyihasi: API'dan ma'lumot oladigan galereya, internetga joylashtirilgan."]
+        ]
+      },
+      {
+        id: 7,
+        title: "7-modul. React.js ga tanishuv",
+        range: "127–142-darslar",
+        goal: "Maqsad: zamonaviy kutubxona bilan tanishish va komponent g'oyasini tushunish.",
+        lessons: [
+          [127, "Nega React? Node.js va Vite bilan loyiha yaratish."],
+          [128, "JSX (N: HTML'ga o'xshash yozuv)."],
+          [129, "Komponentlar (N: \"LEGO g'ishtlari\")."],
+          [130, "Props: komponentga ma'lumot uzatish."],
+          [131, "Ro'yxatlarni chiqarish: map va key."],
+          [132, "useState 1: sanagich."],
+          [133, "useState 2: hodisalar bilan ishlash."],
+          [134, "Shartli chiqarish (&&, ternar)."],
+          [135, "Mini-loyiha: React'da counter va rang almashtirgich."],
+          [136, "Formalar: controlled input."],
+          [137, "useEffect bilan tanishuv."],
+          [138, "React'da fetch bilan API ma'lumotlarini ko'rsatish."],
+          [139, "Mini-loyiha: To-do React versiyasi."],
+          [140, "Komponentlarni fayllarga bo'lish, papkalar tuzilmasi."],
+          [141, "Loyihani joylashtirish (Vercel/Netlify tanishuv)."],
+          [142, "Takrorlash va modul testi."]
+        ]
+      },
+      {
+        id: 8,
+        title: "8-modul. Yakuniy loyiha",
+        range: "143–156-darslar",
+        goal: "Maqsad: o'rganilganlarni bitta mustaqil loyihada birlashtirish va taqdim etish.",
+        lessons: [
+          [143, "G'oya tanlash va loyiha maqsadini 3 jumlada yozish."],
+          [144, "Rejalashtirish: qog'ozda sahifa eskizi (wireframe), sahifalar va funksiyalar ro'yxati."],
+          [145, "HTML tuzilmasini yozish."],
+          [146, "CSS dizayn 1: ranglar, shriftlar, asosiy bloklar."],
+          [147, "CSS dizayn 2: responsive moslashuv."],
+          [148, "JavaScript funksionallik 1."],
+          [149, "JavaScript funksionallik 2."],
+          [150, "JavaScript funksionallik 3 / API qo'shish (ixtiyoriy)."],
+          [151, "Xatolarni tuzatish, sinash va do'stlar fikri (peer review)."],
+          [152, "Loyihani Git orqali saqlash va internetga joylashtirish."],
+          [153, "Taqdimotga tayyorgarlik (1 daqiqalik tanishtiruv: nima qildim, nimani o'rgandim)."],
+          [154, "Taqdimot — 1-guruh."],
+          [155, "Taqdimot — 2-guruh."],
+          [156, "Sertifikat topshirish, kurs xulosasi va keyingi yo'l (TypeScript, Python, o'yin yaratish)."]
+        ]
+      }
+    ];
+
+    const container = document.getElementById("modules-container");
+    const searchInput = document.getElementById("search-input");
+    const filterButtons = document.querySelectorAll(".filter-btns .btn");
+    const readyCountEl = document.getElementById("ready-count");
+
+    let currentFilter = "all";
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderModules() {
+      const query = searchInput.value.trim().toLowerCase();
+      container.innerHTML = "";
+
+      modules.forEach((mod) => {
+        const filteredLessons = mod.lessons.filter(([num, title]) => {
+          const isReady = Boolean(readyLessons[num]);
+          if (currentFilter === "ready" && !isReady) return false;
+          if (!query) return true;
+          return (
+            String(num).includes(query) ||
+            title.toLowerCase().includes(query) ||
+            mod.title.toLowerCase().includes(query)
+          );
+        });
+
+        if (filteredLessons.length === 0) return;
+
+        const section = document.createElement("section");
+        section.className = "module-card";
+        section.id = `modul-${mod.id}`;
+
+        const listHtml = filteredLessons
+          .map(([num, title]) => {
+            const links = readyLessons[num];
+            const isReady = Boolean(links);
+            const linksHtml = isReady
+              ? `<div class="lesson-links">
+                  ${links
+                    .map(
+                      (link) =>
+                        `<a class="link-chip ${link.primary ? "primary" : ""}" href="${link.href}">${escapeHtml(link.label)} ↗</a>`
+                    )
+                    .join("")}
+                </div>`
+              : "";
+
+            return `
+              <article class="lesson-item ${isReady ? "ready" : ""}" id="dars-${num}">
+                <div class="lesson-top">
+                  <div class="lesson-title">
+                    <span class="lesson-num">${num}-dars.</span>${escapeHtml(title)}
+                  </div>
+                  <span class="status-pill ${isReady ? "status-ready" : "status-pending"}">
+                    ${isReady ? "Tayyor" : "Rejada"}
+                  </span>
+                </div>
+                ${linksHtml}
+              </article>
+            `;
+          })
+          .join("");
+
+        section.innerHTML = `
+          <div class="module-header">
+            <h3>${escapeHtml(mod.title)}</h3>
+            <span class="module-range">${escapeHtml(mod.range)}</span>
+          </div>
+          <p class="module-goal">${escapeHtml(mod.goal)}</p>
+          <div class="lesson-list">${listHtml}</div>
+        `;
+
+        container.appendChild(section);
+      });
+
+      if (!container.innerHTML) {
+        container.innerHTML = `
+          <div class="section" style="text-align:center; color: var(--muted);">
+            Qidiruv bo'yicha mos dars topilmadi.
+          </div>
+        `;
+      }
+    }
+
+    readyCountEl.textContent = `${Object.keys(readyLessons).length} ta`;
+
+    searchInput.addEventListener("input", renderModules);
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderModules();
+      });
+    });
+
+    renderModules();
+  </script>
+</body>
+</html>

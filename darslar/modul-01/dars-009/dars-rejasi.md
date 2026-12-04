@@ -3,7 +3,7 @@
 - **Modul:** 01-modul — HTML asoslari (1–18-darslar)
 - **Davomiyligi:** 45 daqiqa
 - **Maqsad:** Veb-sahifada `<table>`, `<tr>`, `<th>` va `<td>` teglari yordamida tartibli jadval yaratishni hamda `<thead>`, `<tbody>`, `colspan`, `rowspan` tushunchalarini sodda darajada qo'llashni o'rganish.
-- **Kerakli vositalar:** VS Code, Live Server, Google Chrome, [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html), [amaliyot/xatoni-top.html](./amaliyot/xatoni-top.html)
+- **Kerakli vositalar:** VS Code, Live Server, Google Chrome, [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html)
 
 ---
 
@@ -34,12 +34,8 @@ O'tgan 8-dars ("Men haqimda" mini-loyihasi, ro'yxatlar va havolalar) bo'yicha 3 
   2. Kamida 3 ta kun uchun ma'lumot qatorlari (`<tr>` ichida `<td>`) yaratadi.
   *(Juftlikda ishlash: "haydovchi" kod yozadi, "navigator" har bir `<tr>` da kataklar soni teng ekanini tekshiradi; 5 daqiqadan so'ng rollar almashadi.)*
 
-### 4. Mini-ish / "Xatoni top" o'yini (37–42 daqiqa)
-- O'quvchilar [amaliyot/xatoni-top.html](./amaliyot/xatoni-top.html) faylidagi **3 ta ataylab qilingan xatoni** topishadi:
-  1. Qator tegi yopilmagan (`</tr>` tushib qolgan).
-  2. Sarlavha katagi (`<th>`) yoki ma'lumot katagi (`<td>`) noto'g'ri joyda / noto'g'ri tartibda ishlatilgan.
-  3. Qatorlardagi ustunlar (`<td>`) soni sarlavhadagi ustunlar soniga mos kelmay qolgan (yoki `<table>` dan tashqarida qolib ketgan).
-- Birinchi bo'lib 3 ta xatoni tuzatgan o'quvchiga **"Xato ovchisi"** nishoni (yulduzcha) beriladi.
+### 4. Juftlik tekshiruvi (37–42 daqiqa)
+- O'quvchilar yonidagi do'stining jadvalini brauzerda ochib, barcha kataklar va ustunlar to'g'ri joylashganini tekshiradi.
 
 ### 5. Yakun (42–45 daqiqa)
 - **3 ta asosiy fikr:**

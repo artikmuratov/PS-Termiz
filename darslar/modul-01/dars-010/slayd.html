@@ -80,6 +80,19 @@
       padding: 20px;
     }
     .box h3 { font-size: 22px; color: var(--ok); margin-bottom: 10px; }
+    .box pre {
+      margin-top: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .tok-punc { color: #94a3b8; }
+    .tok-tag { color: #fb7185; font-weight: 600; }
+    .tok-attr { color: #fbbf24; }
+    .tok-str { color: #34d399; }
+    .tok-text { color: #e2e8f0; }
+    .tok-comment { color: #6a9955; font-style: italic; }
     .warn { border-left: 4px solid var(--warn); }
     .media-preview {
       display: block;
@@ -99,7 +112,7 @@
     }
     .live-panel { min-width: 0; }
     .live-panel h3 { font-size: 20px; color: var(--ok); margin-bottom: 12px; }
-    .live-code { min-height: 285px; font-size: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .live-code { min-height: 285px; font-size: 16px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
     .live-code code { background: transparent; color: inherit; padding: 0; }
     .live-preview {
       min-height: 285px;
@@ -190,10 +203,18 @@
         <div class="box">
           <h3>&lt;audio&gt; — Musiqa pleyeri</h3>
           <p>Saytingizda qo'shiq yoki ovozli xabar eshittirish uchun ishlatiladi.</p>
+          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">audio</span> <span class="tok-attr">controls</span><span class="tok-punc">&gt;</span>
+  <span class="tok-punc">&lt;</span><span class="tok-tag">source</span> <span class="tok-attr">src</span><span class="tok-punc">=</span><span class="tok-str">"musiqa.mp3"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"audio/mpeg"</span><span class="tok-punc">&gt;</span>
+  <span class="tok-text">Brauzeringiz audio tegini qo'llab-quvvatlamaydi.</span>
+<span class="tok-punc">&lt;/</span><span class="tok-tag">audio</span><span class="tok-punc">&gt;</span></pre>
         </div>
         <div class="box">
           <h3>&lt;video&gt; — Kichik televizor</h3>
           <p>Saytingiz ichida film, multfilm yoki dars videosini ko'rsatadi.</p>
+          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">video</span> <span class="tok-attr">controls</span> <span class="tok-attr">width</span><span class="tok-punc">=</span><span class="tok-str">"320"</span> <span class="tok-attr">poster</span><span class="tok-punc">=</span><span class="tok-str">"rasm.jpg"</span><span class="tok-punc">&gt;</span>
+  <span class="tok-punc">&lt;</span><span class="tok-tag">source</span> <span class="tok-attr">src</span><span class="tok-punc">=</span><span class="tok-str">"video.mp4"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"video/mp4"</span><span class="tok-punc">&gt;</span>
+  <span class="tok-text">Brauzeringiz video tegini qo'llab-quvvatlamaydi.</span>
+<span class="tok-punc">&lt;/</span><span class="tok-tag">video</span><span class="tok-punc">&gt;</span></pre>
         </div>
       </div>
       <div class="tip warn">
@@ -211,10 +232,6 @@
             <span><button type="button" onclick="startAudioCodeDemo()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
           </div>
           <pre class="live-code"><code id="animatedAudioCode"></code></pre>
-          <div class="code-explanation" aria-live="polite">
-            <strong id="audioCodePartTitle">Kod qismi</strong>
-            <p id="audioCodePartText">Har bir qator yozilganda uning vazifasi shu yerda tushuntiriladi.</p>
-          </div>
         </div>
         <div class="box live-panel">
           <h3>Brauzerdagi natija</h3>
@@ -237,10 +254,6 @@
             <span><button type="button" onclick="startVideoCodeDemo()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
           </div>
           <pre class="live-code"><code id="animatedVideoCode" aria-live="polite"></code></pre>
-          <div class="code-explanation" aria-live="polite">
-            <strong id="videoCodePartTitle">Kod qismi</strong>
-            <p id="videoCodePartText">Har bir qator yozilganda uning vazifasi shu yerda tushuntiriladi.</p>
-          </div>
         </div>
         <div class="box live-panel">
           <h3>Brauzer oynasi</h3>
@@ -286,17 +299,6 @@
     </section>
 
     <section class="slide">
-      <span class="badge">37–42 daqiqa • O'yin</span>
-      <h2>"Xato ovchisi" mashqi</h2>
-      <p><a href="amaliyot/xatoni-top.html" target="_blank"><code>amaliyot/xatoni-top.html</code></a> faylida <strong>3 ta xato</strong> yashiringan:</p>
-      <ul>
-        <li>Nega audio pleyer ekranda ko'rinmayapti?</li>
-        <li>Nega ikkinchi pleyer faylni topolmayapti?</li>
-        <li>Video tegi qayerda yopilmay qolgan?</li>
-      </ul>
-    </section>
-
-    <section class="slide">
       <span class="badge">42–45 daqiqa • Yakun</span>
       <h2>Bugun nimalarni o'rgandik?</h2>
       <ul>
@@ -322,53 +324,96 @@
     let audioCodeTimer = null;
     let videoCodeTimer = null;
     const audioCodeLines = [
-      '<audio',
-      '  controls>',
-      '  <source',
-      '    src="media/namuna-ohang.wav"',
-      '    type="audio/wav">',
-      '  Brauzer audio faylni ocholmasa,',
-      '  shu matn ko‘rinadi.',
-      '</audio>'
-    ];
-    const audioCodeExplanations = [
-      ['&lt;audio&gt;', 'Bu teg sahifaga audio pleyer joyini yaratadi.'],
-      ['controls', 'Play, Pause va ovoz balandligini boshqarish tugmalarini chiqaradi.'],
-      ['&lt;source&gt;', 'Pleyer qaysi media fayldan foydalanishini ko‘rsatadi.'],
-      ['src', 'Fayl manzili. Bu namunada WAV fayli media papkasida turadi.'],
-      ['type', 'Brauzerga fayl formatini bildiradi: audio/wav — WAV turi.'],
-      ['Zaxira matn', 'Brauzer audio faylni ocholmasa, o‘quvchiga shu xabar chiqadi.'],
-      ['Zaxira matn', 'Bu satr ham faqat audio ijro etilmaganda ko‘rsatiladi.'],
-      ['&lt;/audio&gt;', 'Audio tegini yopadi. Ochilgan tegni yakunda yopish kerak.']
+      '<!-- Audio pleyer ochiladi -->',
+      '<audio controls> <!-- Play/Pause tugmalari -->',
+      '  <!-- Fayl manzili (src) va formati (type) -->',
+      '  <source src="media/namuna-ohang.wav" type="audio/wav">',
+      '  <!-- Fayl ochilmasa chiqadigan zaxira matn -->',
+      '  Brauzer audio faylni ocholmasa, shu matn ko‘rinadi.',
+      '</audio> <!-- Audio tegi yopiladi -->'
     ];
     const videoCodeLines = [
+      '<!-- Video oynasi va sozlamalari -->',
       '<video',
       '  controls',
       '  width="320"',
       '  poster="media/avatar-salomlashuv.png">',
-      '  <source',
-      '    src="media/salomlashuv-10-soniya.mp4"',
-      '    type="video/mp4">',
-      '</video>'
-    ];
-    const videoCodeExplanations = [
-      ['&lt;video&gt;', 'Bu teg sahifada video oynasini yaratadi.'],
-      ['controls', 'Play, Pause va ovoz boshqaruv tugmalarini ko‘rsatadi.'],
-      ['width="320"', 'Video oynasining kengligini piksel bilan belgilaydi.'],
-      ['poster', 'Video boshlanishidan oldin ko‘rinadigan muqova rasmining manzilini beradi.'],
-      ['&lt;source&gt;', 'Video faylining manbasini belgilaydi.'],
-      ['src', 'Fayl manzili. Bu MP4 video media papkasida joylashgan.'],
-      ['type', 'Brauzerga video formati MP4 ekanini bildiradi.'],
-      ['&lt;/video&gt;', 'Video tegini yopadi; aks holda sahifa tuzilishi chalkashishi mumkin.']
+      '  <!-- controls: tugmalar | width: kenglik | poster: muqova -->',
+      '  <!-- Video manzili (src) va MP4 formati (type) -->',
+      '  <source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">',
+      '</video> <!-- Video tegi yopiladi -->'
     ];
 
-    function explainCodePart(titleId, textId, explanations, line) {
-      const title = document.getElementById(titleId);
-      const text = document.getElementById(textId);
-      const explanation = explanations[line];
-      if (!title || !text || !explanation) return;
-      title.innerHTML = explanation[0];
-      text.textContent = explanation[1];
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function highlightHtml(code) {
+      let out = '';
+      let i = 0;
+      let inTag = false;
+
+      while (i < code.length) {
+        if (!inTag) {
+          if (code.startsWith('<!--', i) || (code.startsWith('<!', i) && i + 4 >= code.length)) {
+            const closeIdx = code.indexOf('-->', i + 4);
+            const endIdx = closeIdx === -1 ? code.length : closeIdx + 3;
+            out += `<span class="tok-comment">${escapeHtml(code.slice(i, endIdx))}</span>`;
+            i = endIdx;
+          } else if (code[i] === '<') {
+            if (code[i + 1] === '/') {
+              out += '<span class="tok-punc">&lt;/</span>';
+              i += 2;
+            } else {
+              out += '<span class="tok-punc">&lt;</span>';
+              i += 1;
+            }
+            const tagStart = i;
+            while (i < code.length && /[a-zA-Z0-9-]/.test(code[i])) i += 1;
+            if (i > tagStart) {
+              out += `<span class="tok-tag">${escapeHtml(code.slice(tagStart, i))}</span>`;
+            }
+            inTag = true;
+          } else {
+            const textStart = i;
+            while (i < code.length && code[i] !== '<') i += 1;
+            out += `<span class="tok-text">${escapeHtml(code.slice(textStart, i))}</span>`;
+          }
+        } else {
+          if (/\s/.test(code[i])) {
+            const wsStart = i;
+            while (i < code.length && /\s/.test(code[i])) i += 1;
+            out += code.slice(wsStart, i);
+          } else if (code[i] === '>') {
+            out += '<span class="tok-punc">&gt;</span>';
+            inTag = false;
+            i += 1;
+          } else if (code[i] === '=') {
+            out += '<span class="tok-punc">=</span>';
+            i += 1;
+          } else if (code[i] === '"' || code[i] === "'") {
+            const quote = code[i];
+            const strStart = i;
+            i += 1;
+            while (i < code.length && code[i] !== quote) i += 1;
+            if (i < code.length && code[i] === quote) i += 1;
+            out += `<span class="tok-str">${escapeHtml(code.slice(strStart, i))}</span>`;
+          } else {
+            const attrStart = i;
+            while (i < code.length && !/[\s=>"'<]/.test(code[i])) i += 1;
+            if (i === attrStart) {
+              out += escapeHtml(code[i]);
+              i += 1;
+            } else {
+              out += `<span class="tok-attr">${escapeHtml(code.slice(attrStart, i))}</span>`;
+            }
+          }
+        }
+      }
+      return out;
     }
 
     function startAudioCodeDemo() {
@@ -381,51 +426,47 @@
       codeBox.textContent = '';
       preview.innerHTML = '<p>Kod yozilishini kutyapti...</p>';
       status.textContent = 'Har bir kod qatori pleyerga yangi qism qo‘shadi.';
-      document.getElementById('audioCodePartTitle').textContent = 'Kod qismi';
-      document.getElementById('audioCodePartText').textContent = 'Birinchi kod qatorini kuzating.';
 
       let lineIndex = 0;
       let charIndex = 0;
+      let typedCode = '';
       let audio = null;
       let source = null;
 
       function updatePreview(line) {
-        explainCodePart('audioCodePartTitle', 'audioCodePartText', audioCodeExplanations, line);
-        if (line === 0) {
+        if (line === 1) {
           preview.replaceChildren();
           audio = document.createElement('audio');
           audio.className = 'live-demo-audio';
-          preview.append(audio);
-        }
-        if (line === 1) {
           audio.controls = true;
-          status.textContent = 'controls qo‘shildi — Play tugmalari ko‘rindi.';
+          preview.append(audio);
+          status.textContent = 'Audio pleyer va controls tugmalari yaratildi.';
         }
-        if (line === 2) {
+        if (line === 3) {
           source = document.createElement('source');
-          audio.append(source);
-        }
-        if (line === 3) source.src = 'amaliyot/media/namuna-ohang.wav';
-        if (line === 4) {
+          source.src = 'amaliyot/media/namuna-ohang.wav';
           source.type = 'audio/wav';
+          audio.append(source);
           audio.load();
           status.textContent = 'Audio fayl ulandi. Play tugmasini bosing.';
         }
-        if (line === 7) status.textContent = 'Tayyor! Kod va audio pleyer bir-biriga mos.';
+        if (line === 6) status.textContent = 'Tayyor! Kod va audio pleyer bir-biriga mos.';
       }
 
       function typeNextCharacter() {
         if (lineIndex >= audioCodeLines.length) return;
         const line = audioCodeLines[lineIndex];
         if (charIndex < line.length) {
-          codeBox.textContent += line[charIndex];
+          typedCode += line[charIndex];
+          codeBox.innerHTML = highlightHtml(typedCode);
           charIndex += 1;
           audioCodeTimer = setTimeout(typeNextCharacter, 22);
           return;
         }
 
         updatePreview(lineIndex);
-        codeBox.textContent += '\n';
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
         lineIndex += 1;
         charIndex = 0;
         audioCodeTimer = setTimeout(typeNextCharacter, 180);
@@ -444,51 +485,49 @@
       codeBox.textContent = '';
       preview.innerHTML = '<p>Kod yozilishini kutyapti...</p>';
       status.textContent = 'Har bir tayyor qator o‘ng tomondagi oynaga qo‘shiladi.';
-      document.getElementById('videoCodePartTitle').textContent = 'Kod qismi';
-      document.getElementById('videoCodePartText').textContent = 'Birinchi kod qatorini kuzating.';
 
       let lineIndex = 0;
       let charIndex = 0;
+      let typedCode = '';
       let video = null;
       let source = null;
 
       function updatePreview(line) {
-        explainCodePart('videoCodePartTitle', 'videoCodePartText', videoCodeExplanations, line);
-        if (line === 0) {
+        if (line === 1) {
           preview.replaceChildren();
           video = document.createElement('video');
           video.className = 'live-demo-video';
           preview.append(video);
           preview.insertAdjacentHTML('beforeend', '<p>Video oynasi yaratildi.</p>');
         }
-        if (line === 1) video.controls = true;
-        if (line === 2) video.setAttribute('width', '320');
-        if (line === 3) video.poster = 'amaliyot/media/avatar-salomlashuv.png';
-        if (line === 4) {
+        if (line === 2) video.controls = true;
+        if (line === 3) video.setAttribute('width', '320');
+        if (line === 4) video.poster = 'amaliyot/media/avatar-salomlashuv.png';
+        if (line === 7) {
           source = document.createElement('source');
-          video.append(source);
-        }
-        if (line === 5) source.src = 'amaliyot/media/salomlashuv-10-soniya.mp4';
-        if (line === 6) {
+          source.src = 'amaliyot/media/salomlashuv-10-soniya.mp4';
           source.type = 'video/mp4';
+          video.append(source);
           video.load();
           status.textContent = 'Video ulandi. Play tugmasini bosib salomlashuvni ko‘ring va eshiting.';
         }
-        if (line === 7) status.textContent = 'Tayyor! Kod va video namunasi bir-biriga mos.';
+        if (line === 8) status.textContent = 'Tayyor! Kod va video namunasi bir-biriga mos.';
       }
 
       function typeNextCharacter() {
         if (lineIndex >= videoCodeLines.length) return;
         const line = videoCodeLines[lineIndex];
         if (charIndex < line.length) {
-          codeBox.textContent += line[charIndex];
+          typedCode += line[charIndex];
+          codeBox.innerHTML = highlightHtml(typedCode);
           charIndex += 1;
           videoCodeTimer = setTimeout(typeNextCharacter, 22);
           return;
         }
 
         updatePreview(lineIndex);
-        codeBox.textContent += '\n';
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
         lineIndex += 1;
         charIndex = 0;
         videoCodeTimer = setTimeout(typeNextCharacter, 180);
@@ -497,25 +536,47 @@
       typeNextCharacter();
     }
 
-    function show(n) {
+    function getSlideFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = Number.parseInt(params.get('sahifa') ?? params.get('slide') ?? '1', 10);
+      if (Number.isNaN(raw) || raw < 1 || raw > slides.length) return 0;
+      return raw - 1;
+    }
+
+    function show(n, syncHistory = true) {
       clearTimeout(audioCodeTimer);
       clearTimeout(videoCodeTimer);
       slides[idx].classList.remove('active');
       idx = (n + slides.length) % slides.length;
       slides[idx].classList.add('active');
       document.getElementById('counter').textContent = `${idx + 1} / ${slides.length}`;
+      if (syncHistory) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('sahifa', String(idx + 1));
+          const current = new URLSearchParams(window.location.search).get('sahifa');
+          if (current === null) {
+            history.replaceState({ slide: idx }, '', url.toString());
+          } else if (current !== String(idx + 1)) {
+            history.pushState({ slide: idx }, '', url.toString());
+          }
+        } catch {}
+      }
       if (idx === 3) startAudioCodeDemo();
       if (idx === 4) startVideoCodeDemo();
     }
     const next = () => show(idx + 1);
     const prev = () => show(idx - 1);
+    window.addEventListener('popstate', () => {
+      show(getSlideFromUrl(), false);
+    });
     document.addEventListener('keydown', (e) => {
       if (e.target.closest('button, a, audio, video')) return;
       if (e.key === ' ') e.preventDefault();
       if (e.key === 'ArrowRight' || e.key === ' ') next();
       if (e.key === 'ArrowLeft') prev();
     });
-    show(0);
+    show(getSlideFromUrl());
   </script>
 </body>
 </html>

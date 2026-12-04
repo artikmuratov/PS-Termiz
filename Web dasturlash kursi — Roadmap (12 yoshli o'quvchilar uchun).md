@@ -41,7 +41,7 @@ Bu reja oldingi 156 darslik ish rejaning modul tuzilmasiga tayanadi, lekin 12 yo
 | Modul testi (10 savol + 1 amaliy topshiriq) | Modul oxirida | 20% |
 | Yakuniy loyiha va taqdimot | Kurs oxirida | 20% |
 
-Baholash raqamli ball bilan birga **"yulduzcha" va "nishon"** (masalan, "Xato ovchisi", "CSS rassomi") ko'rinishida ham berilishi mumkin — bu yoshga mos motivatsiya.
+Baholash raqamli ball bilan birga **"yulduzcha" va "nishon"** (masalan, "Kod ustasi", "CSS rassomi") ko'rinishida ham berilishi mumkin — bu yoshga mos motivatsiya.
 
 ## 5. Kerakli vositalar va resurslar
 
@@ -99,7 +99,7 @@ Har bir modulda: **maqsad**, **nazariya (N)** va **amaliyot (A)** mazmuni hamda 
 13. Semantik teglar: `header`, `nav`, `main`, `section`, `article`, `footer`. (A: sahifani semantik qayta yozish)
 14. `div`, `span`, `id`, `class` tushunchasi. (A: sahifani bloklarga bo'lish)
 15. `iframe`, emoji va maxsus belgilar. (A: xaritani yoki videoni joylashtirish)
-16. Xatolarni topish: HTML validator, DevTools bilan tanishuv. (A: "xato ovchisi" topshirig'i)
+16. Xatolarni topish: HTML validator, DevTools bilan tanishuv.
 17. Takrorlash o'yini va modul testi.
 18. **Modul loyihasi:** "Mening sevimli hayvonim/mavzum" — kamida 3 sahifali sayt.
 
@@ -185,7 +185,7 @@ Har bir modulda: **maqsad**, **nazariya (N)** va **amaliyot (A)** mazmuni hamda 
 78. `Math` obyekti va `Math.random()`. (A: tasodifiy maslahat generatori)
 79. **Mini-loyiha:** tosh–qaychi–qog'oz o'yini.
 80. String va massiv metodlari (`toUpperCase`, `slice`, `split`, `join`). (A: so'zni teskari yozish)
-81. Xatolarni topish: `console.log`, DevTools Console/Debugger. (A: "xato ovchisi" 2)
+81. Xatolarni topish: `console.log`, DevTools Console/Debugger.
 82. Takrorlash: kod musobaqasi (jamoaviy).
 83. Modul testi va xatolar ustida ishlash.
 84. **Modul loyihasi:** matnli sarguzasht o'yini yoki viktorina (savollar massivi, ball hisoblash).

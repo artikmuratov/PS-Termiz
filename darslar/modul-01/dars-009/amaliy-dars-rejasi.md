@@ -4,7 +4,7 @@
 - **Turi:** To'liq amaliy mustahkamlash darsi (yangi nazariya yo'q)
 - **Davomiyligi:** 45 daqiqa
 - **Maqsad:** 9-darsda o'tilgan `<table>`, `<tr>`, `<th>`, `<td>`, `<thead>`, `<tbody>` hamda `colspan`/`rowspan` tushunchalarini **tayyor misollarga qarab o'z variantini yasash** orqali mustahkamlash.
-- **Kerakli fayllar:** [amaliyot/starter.html](./amaliyot/starter.html), [amaliyot/xatoni-top.html](./amaliyot/xatoni-top.html), [amaliyot/index.html](./amaliyot/index.html) (namuna)
+- **Kerakli fayllar:** [amaliyot/starter.html](./amaliyot/starter.html), [amaliyot/index.html](./amaliyot/index.html) (namuna)
 
 ---
 
@@ -30,8 +30,8 @@
   - *Tayyor misol (Namuna):* `colspan` yoki `rowspan` ishlatilgan **"Haftalik reja"** jadvali (masalan, "Tanaffus" yoki "Dam olish kuni" katagi birlashtirilgan).
   - *Sening varianting:* O'quvchi mustaqil ravishda `colspan` yoki `rowspan` qo'llab, o'zining hafta oxiri yoki to'garak rejasini jadvalga tushiradi.
 
-### 3. "Xato ovchisi" va juftlik tekshiruvi (35–42 daqiqa)
-- O'quvchilar [amaliyot/xatoni-top.html](./amaliyot/xatoni-top.html) dagi 3 ta jadval xatosini tuzatadi va yonidagi do'stining `starter.html` da yasagan jadvallarini brauzerda tekshirib fikr bildiradi.
+### 3. Juftlik tekshiruvi (35–42 daqiqa)
+- O'quvchilar yonidagi do'stining `starter.html` da yasagan jadvallarini brauzerda tekshirib fikr bildiradi.
 
 ### 4. Yakun va baholash (42–45 daqiqa)
 - Barcha darajalarni to'g'ri bajargan o'quvchilarga **"Jadval ustasi"** yulduzchasini berish.

@@ -4,26 +4,86 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mening media sahifam</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background-color: #eef6ff;
+      color: #24324a;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 24px;
+      background-color: #264653;
+      color: white;
+      text-align: center;
+      border-radius: 16px;
+    }
+
+    section {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: white;
+      border: 2px solid #d7e7f5;
+      border-radius: 14px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+    }
+
+    h2 {
+      color: #176b87;
+    }
+
+    audio, video {
+      max-width: 100%;
+    }
+
+    .izoh {
+      margin-top: 10px;
+      color: #53627a;
+    }
+
+    footer {
+      padding: 16px;
+      color: #53627a;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-  <h1>Mening media sahifam</h1>
-  <p>Bu sahifada audio va videoni boshqarib ko‘r!</p>
+  <main>
+    <header>
+      <h1>Mening media sahifam</h1>
+      <p>Bu sahifada audio va videoni boshqarib ko‘r!</p>
+    </header>
 
-  <h2>Mening ohangim</h2>
-  <audio controls>
-    <source src="media/namuna-ohang.wav" type="audio/wav">
-    Brauzeringiz audio faylni ocholmadi.
-  </audio>
+    <section>
+      <h2>🎵 Mening ohangim</h2>
+      <p>Namuna ohangini eshitish uchun pleyerdagi tugmani bos.</p>
+      <audio controls>
+        <source src="media/audio.mp3" type="audio/mpeg">
+        Brauzeringiz audio faylni ocholmadi.
+      </audio>
+    </section>
 
-  <h2>Multfilm avatarining salomlashuvi</h2>
-  <figure>
-    <img src="media/avatar-salomlashuv.png" alt="Salom berayotgan multfilm avatari" width="240">
-    <figcaption>Namuna uchun yaratilgan multfilm rasmi.</figcaption>
-  </figure>
-  <video controls width="320" poster="media/avatar-salomlashuv.png">
-    <source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">
-    Brauzeringiz video faylni ocholmadi.
-  </video>
-  <p>Bu 10 soniyalik namuna video ovozsiz; salomlashuv matni videoda ko‘rinadi.</p>
+    <section>
+      <h2>👋 Multfilm avatarining salomlashuvi</h2>
+      <video controls width="320" poster="media/avatar-salomlashuv.png">
+        <source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">
+        Brauzeringiz video faylni ocholmadi.
+      </video>
+      <p class="izoh">Bu 10 soniyalik namuna video ovozsiz; salomlashuv matni videoda ko‘rinadi.</p>
+    </section>
+
+    <footer>🎨 Ranglarni o‘zgartirib, o‘zingga yoqqan ko‘rinishni top!</footer>
+  </main>
 </body>
 </html>

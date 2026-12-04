@@ -27,8 +27,8 @@
 
 | Dars | Mavzu | 1-kun (Asosiy) | Slayd | 2-kun (Mustahkamlash) | Amaliyot fayllari | Uyga vazifa | Hisobot |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **009** | Jadvallar (`<table>`, `<tr>`, `<td>`, `<th>`) | [Reja](./darslar/modul-01/dars-009/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-009/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-009/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-009/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-009/amaliyot/starter.html) • [Xatoni top](./darslar/modul-01/dars-009/amaliyot/xatoni-top.html) | [Vazifa](./darslar/modul-01/dars-009/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-009/hisobot.md) |
-| **010** | Audio va video (`<audio>`, `<video>`) | [Reja](./darslar/modul-01/dars-010/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-010/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-010/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-010/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-010/amaliyot/starter.html) • [Xatoni top](./darslar/modul-01/dars-010/amaliyot/xatoni-top.html) | [Vazifa](./darslar/modul-01/dars-010/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-010/hisobot.md) |
+| **009** | Jadvallar (`<table>`, `<tr>`, `<td>`, `<th>`) | [Reja](./darslar/modul-01/dars-009/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-009/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-009/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-009/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-009/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-009/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-009/hisobot.md) |
+| **010** | Audio va video (`<audio>`, `<video>`) | [Reja](./darslar/modul-01/dars-010/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-010/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-010/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-010/amaliyot/index.html) | [Vazifa](./darslar/modul-01/dars-010/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-010/hisobot.md) |
 
 ---
 
@@ -41,7 +41,7 @@ Har bir mavzu **2 ta 45 daqiqalik** darsda o'tiladi:
 | **0–5 daqiqa** | Qizdirish (tezkor savollar) | O'tgan mavzuni qisqa eslash va shartni tushuntirish |
 | **5–15 daqiqa** | Qisqa nazariya (hayotiy o'xshatishlar) | **1-daraja (Oson)** — namunaga qarab variant yasash |
 | **15–35/37 daqiqa** | Amaliyot (*Men — Biz — Sen*) | **2–3-daraja (O'rta va Yulduzcha)** — `starter.html` |
-| **35/37–42 daqiqa** | Mini-ish / "Xato ovchisi" | `xatoni-top.html` va juftlik tekshiruvi |
+| **35/37–42 daqiqa** | Mini-ish / juftlik tekshiruvi | `starter.html` natijasini juftlikda tekshirish |
 | **42–45 daqiqa** | Yakun (3 ta asosiy fikr) | Natijalarni ko'rish va yulduzcha/nishon berish |
 
 ---

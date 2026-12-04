@@ -123,6 +123,12 @@
       text-align: center;
       font-weight: 600;
     }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    a:hover { color: var(--ok); }
     .controls {
       display: flex;
       justify-content: space-between;
@@ -272,28 +278,17 @@
       <div class="tip warn"><strong>Eslab qoling:</strong> <code>colspan</code> — yonma-yon ustunlarni, <code>rowspan</code> — ustma-ust qatorlarni birlashtiradi!</div>
     </section>
 
-    <!-- 6-slayd: Amaliy topshiriq va Xatoni top -->
+    <!-- 6-slayd: Amaliy topshiriq -->
     <section class="slide">
-      <span class="badge">15–42 daqiqa • Amaliyot va O'yin</span>
-      <h2>Amaliy topshiriq: "Dars jadvali" va "Xato ovchisi"</h2>
-      <div class="grid-2">
-        <div class="box">
-          <h3>Amaliyot ("Dars jadvali")</h3>
-          <ul>
-            <li><strong>Men yozaman:</strong> <code>amaliyot/index.html</code> da tayyor jadvalni ko'ramiz.</li>
-            <li><strong>Biz yozamiz:</strong> Yangi kun qatorini qo'shamiz.</li>
-            <li><strong>Sen yozasan:</strong> <code>amaliyot/starter.html</code> da o'zingning dars jadvalingni tuz!</li>
-          </ul>
-        </div>
-        <div class="box">
-          <h3>"Xato ovchisi" mashqi</h3>
-          <p style="font-size: 20px; margin-bottom: 10px;"><code>amaliyot/xatoni-top.html</code> da <strong>3 ta xato</strong> bor:</p>
-          <ul>
-            <li>Qaysi <code>&lt;tr&gt;</code> qatori yopilmay qolgan?</li>
-            <li>Sarlavha qatorida <code>&lt;th&gt;</code> o'rniga nima ketib qolgan?</li>
-            <li>Qaysi qatorda kataklar soni ustunlar soniga mos emas?</li>
-          </ul>
-        </div>
+      <span class="badge">15–42 daqiqa • Amaliyot</span>
+      <h2>Amaliy topshiriq: "Dars jadvali"</h2>
+      <div class="box">
+        <h3>Bosqichma-bosqich amaliyot</h3>
+        <ul>
+          <li><strong>Men yozaman:</strong> <a href="amaliyot/index.html" target="_blank"><code>amaliyot/index.html</code></a> da tayyor jadvalni ko'ramiz.</li>
+          <li><strong>Biz yozamiz:</strong> Yangi kun qatorini qo'shamiz.</li>
+          <li><strong>Sen yozasan:</strong> <a href="amaliyot/starter.html" target="_blank"><code>amaliyot/starter.html</code></a> da o'zingning dars jadvalingni tuz!</li>
+        </ul>
       </div>
     </section>
 

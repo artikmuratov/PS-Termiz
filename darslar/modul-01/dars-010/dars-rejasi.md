@@ -3,7 +3,7 @@
 - **Modul:** 01-modul — HTML asoslari (1–18-darslar)
 - **Davomiyligi:** 45 daqiqa
 - **Maqsad:** `<audio>` va `<video>` orqali media qo'shishni hamda `controls`, `loop`, `muted`, `poster` va `<source>` vazifalarini tushunish.
-- **Kerakli vositalar:** VS Code, Live Server, brauzer, [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html), [multfilm avatar rasmi](./amaliyot/media/avatar-salomlashuv.png), [10 soniyalik video](./amaliyot/media/salomlashuv-10-soniya.mp4), [xatoni top mashqi](./amaliyot/xatoni-top.html)
+- **Kerakli vositalar:** VS Code, Live Server, brauzer, [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html), [multfilm avatar rasmi](./amaliyot/media/avatar-salomlashuv.png), [10 soniyalik video](./amaliyot/media/salomlashuv-10-soniya.mp4)
 
 ---
 
@@ -38,12 +38,8 @@ O'tgan 9-dars ("Jadvallar") bo'yicha 3 ta tezkor savol:
   4. Fayllar `amaliyot/media/` papkasida turadi; fayl nomi o'zgarsa, `src` yoki `poster` manzilini ham moslaydi.
   *(Juftlikda ishlash: "haydovchi" kod yozadi, "navigator" teglarning yopilishini tekshiradi; 5 daqiqadan so'ng rollar almashadi.)*
 
-### 4. Mini-ish / "Xatoni top" o'yini (37–42 daqiqa)
-- O'quvchilar [amaliyot/xatoni-top.html](./amaliyot/xatoni-top.html) faylidagi **3 ta ataylab qilingan xatoni** topishadi:
-  1. `controls` atributi tushib qolgan (audio boshqaruv tugmalari ko'rinmayapti).
-  2. `<source>` ichida `src` o'rniga `scr` deb xato yozilgan.
-  3. `<video>` tegi yopilmagan (`</video>` yo'q).
-- Birinchi bo'lib 3 ta xatoni tuzatgan o'quvchiga **"Xato ovchisi"** nishoni (yulduzcha) beriladi.
+### 4. Juftlik tekshiruvi (37–42 daqiqa)
+- O'quvchilar yonidagi do'stining sahifasini brauzerda ochib, audio va video pleyerlar to'g'ri ishlashini tekshiradi va fikr bildiradi.
 
 ### 5. Yakun (42–45 daqiqa)
 - **3 ta asosiy fikr:**
