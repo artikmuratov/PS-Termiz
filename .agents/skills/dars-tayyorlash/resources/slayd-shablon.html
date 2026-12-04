@@ -87,6 +87,25 @@
       line-height: 1.45;
       color: #e2e8f0;
     }
+    .code-wrap {
+      position: relative;
+      margin-top: 14px;
+    }
+    .code-wrap pre { margin-top: 0; padding-right: 118px; }
+    .copy-btn {
+      padding: 5px 10px;
+      font-size: 13px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: #fff; }
+    .code-wrap .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
     /* VS Code uslubidagi rangli sintaksis */
     .tok-punc { color: #94a3b8; }
     .tok-tag { color: #fb7185; font-weight: 600; }
@@ -229,7 +248,7 @@
         <div class="box live-panel">
           <div class="demo-toolbar">
             <span>HTML · amaliyot/index.html</span>
-            <span><button type="button" onclick="startDemo1()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
+            <span><button type="button" class="copy-btn" onclick="copyCode(this, 'animatedCode1')">📋 Nusxalash</button> <button type="button" onclick="startDemo1()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
           </div>
           <pre class="live-code"><code id="animatedCode1"></code></pre>
         </div>
@@ -252,7 +271,7 @@
         <div class="box live-panel">
           <div class="demo-toolbar">
             <span>HTML · amaliyot/index.html</span>
-            <span><button type="button" onclick="startDemo2()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
+            <span><button type="button" class="copy-btn" onclick="copyCode(this, 'animatedCode2')">📋 Nusxalash</button> <button type="button" onclick="startDemo2()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
           </div>
           <pre class="live-code"><code id="animatedCode2"></code></pre>
         </div>
@@ -314,6 +333,31 @@
       '<!-- 2-qism izohi -->',
       '<div>Namuna</div> <!-- Blok element -->'
     ];
+
+    function copyCode(btn, sourceId) {
+      const target = sourceId
+        ? document.getElementById(sourceId)
+        : btn.closest('.code-wrap')?.querySelector('pre');
+      if (!target) return;
+      const text = target.textContent.trim();
+      const showCopied = () => {
+        const prevText = btn.textContent;
+        btn.textContent = '✓ Nusxalandi!';
+        setTimeout(() => { btn.textContent = prevText; }, 1500);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => {});
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.append(ta);
+      ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch {}
+      ta.remove();
+    }
 
     function escapeHtml(str) {
       return str

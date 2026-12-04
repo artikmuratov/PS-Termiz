@@ -87,6 +87,25 @@
       line-height: 1.45;
       color: #e2e8f0;
     }
+    .code-wrap {
+      position: relative;
+      margin-top: 14px;
+    }
+    .code-wrap pre { margin-top: 0; padding-right: 118px; }
+    .copy-btn {
+      padding: 5px 10px;
+      font-size: 13px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: #fff; }
+    .code-wrap .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
     .tok-punc { color: #94a3b8; }
     .tok-tag { color: #fb7185; font-weight: 600; }
     .tok-attr { color: #fbbf24; }
@@ -240,19 +259,25 @@
         <div class="box">
           <h3>&lt;form&gt; — Anketa papkasi</h3>
           <p>Ma'lumotlarni bitta joyga jamlaydi va <code>action</code> orqali serverga jo'natadi.</p>
-          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">form</span> <span class="tok-attr">action</span><span class="tok-punc">=</span><span class="tok-str">"https://echo.htmlacademy.ru"</span> <span class="tok-attr">method</span><span class="tok-punc">=</span><span class="tok-str">"POST"</span><span class="tok-punc">&gt;</span>
+          <div class="code-wrap">
+            <button type="button" class="copy-btn" onclick="copyCode(this)">📋 Nusxalash</button>
+            <pre><span class="tok-punc">&lt;</span><span class="tok-tag">form</span> <span class="tok-attr">action</span><span class="tok-punc">=</span><span class="tok-str">"https://echo.htmlacademy.ru"</span> <span class="tok-attr">method</span><span class="tok-punc">=</span><span class="tok-str">"POST"</span><span class="tok-punc">&gt;</span>
   <span class="tok-comment">&lt;!-- Maydonlar shu ichida yoziladi --&gt;</span>
 <span class="tok-punc">&lt;/</span><span class="tok-tag">form</span><span class="tok-punc">&gt;</span></pre>
+          </div>
         </div>
         <div class="box">
           <h3>&lt;label&gt; va &lt;input&gt; — Yorliq va katak</h3>
           <p><code>&lt;label&gt;</code> katak nomini aytadi, <code>&lt;input&gt;</code> esa yozish uchun bo'sh joy beradi.</p>
-          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">label</span> <span class="tok-attr">for</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span><span class="tok-punc">&gt;</span><span class="tok-text">Ismingiz:</span><span class="tok-punc">&lt;/</span><span class="tok-tag">label</span><span class="tok-punc">&gt;</span>
-<span class="tok-punc">&lt;</span><span class="tok-tag">input</span> <span class="tok-attr">id</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span> <span class="tok-attr">name</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"text"</span><span class="tok-punc">&gt;</span></pre>
+          <div class="code-wrap">
+            <button type="button" class="copy-btn" onclick="copyCode(this)">📋 Nusxalash</button>
+            <pre><span class="tok-punc">&lt;</span><span class="tok-tag">label</span> <span class="tok-attr">for</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span><span class="tok-punc">&gt;</span><span class="tok-text">Ismingiz:</span><span class="tok-punc">&lt;/</span><span class="tok-tag">label</span><span class="tok-punc">&gt;</span>
+<span class="tok-punc">&lt;</span><span class="tok-tag">input</span> <span class="tok-attr">id</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span> <span class="tok-attr">name</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"text"</span> <span class="tok-attr">required</span><span class="tok-punc">&gt;</span></pre>
+          </div>
         </div>
       </div>
       <div class="tip warn">
-        <strong>Muhim!</strong> <code>for</code> va <code>id</code> yorliqni katakka bog'laydi; <code>name</code> esa serverga ma'lumot qaysi nom bilan borishini bildiradi!
+        <strong>Muhim!</strong> <code>for</code>/<code>id</code> yorliqni katakka bog'laydi, <code>name</code> serverga boradigan nomni beradi, <code>required</code> esa katakni bo'sh qoldirishga ruxsat bermaydi!
       </div>
     </section>
 
@@ -264,7 +289,7 @@
         <div class="box live-panel">
           <div class="demo-toolbar">
             <span>HTML · amaliyot/index.html</span>
-            <span><button type="button" onclick="startDemo1()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
+            <span><button type="button" class="copy-btn" onclick="copyCode(this, 'animatedCode1')">📋 Nusxalash</button> <button type="button" onclick="startDemo1()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
           </div>
           <pre class="live-code"><code id="animatedCode1"></code></pre>
         </div>
@@ -287,7 +312,7 @@
         <div class="box live-panel">
           <div class="demo-toolbar">
             <span>HTML · amaliyot/index.html</span>
-            <span><button type="button" onclick="startDemo2()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
+            <span><button type="button" class="copy-btn" onclick="copyCode(this, 'animatedCode2')">📋 Nusxalash</button> <button type="button" onclick="startDemo2()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
           </div>
           <pre class="live-code"><code id="animatedCode2"></code></pre>
         </div>
@@ -299,7 +324,7 @@
           <p class="demo-status" id="demoStatus2">Kod yozilishini kuzating, so'ng parol yozib tugmani bosing.</p>
         </div>
       </div>
-      <div class="tip"><code>action</code> ma'lumot qayerga borishini ko'rsatadi; <code>name</code> esa serverga boradigan kalit nomidir.</div>
+      <div class="tip"><code>required</code> — majburiy maydon (bo'sh qoldirilsa brauzer ogohlantiradi); <code>action</code> va <code>name</code> ma'lumotni serverga yuboradi.</div>
     </section>
 
     <!-- 6-slayd: Amaliyot -->
@@ -363,6 +388,31 @@
       '  <input type="submit" value="Ro‘yxatdan o‘tish">',
       '</form> <!-- Forma yopiladi -->'
     ];
+
+    function copyCode(btn, sourceId) {
+      const target = sourceId
+        ? document.getElementById(sourceId)
+        : btn.closest('.code-wrap')?.querySelector('pre');
+      if (!target) return;
+      const text = target.textContent.trim();
+      const showCopied = () => {
+        const prevText = btn.textContent;
+        btn.textContent = '✓ Nusxalandi!';
+        setTimeout(() => { btn.textContent = prevText; }, 1500);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => {});
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.append(ta);
+      ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch {}
+      ta.remove();
+    }
 
     function escapeHtml(str) {
       return str

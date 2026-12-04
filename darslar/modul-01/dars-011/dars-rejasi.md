@@ -22,7 +22,7 @@ O'tgan 10-dars ("Audio va video") bo'yicha 3 ta tezkor savol:
   - `<input>` — bu foydalanuvchi **yozadigan bo'sh katak** (va `<input type="submit">` — jo'natish tugmasi).
 - **Muhim bog'lanish (`for`, `id` va `name`):** `<label for="ism">` va `<input id="ism">` bir xil nomlansa, yorliq ustiga bosganda ham kursor avtomatik katak ichiga tushadi. `name="ism"` esa ma'lumot backendga qaysi nom bilan borishini belgilaydi.
 - **Backendga ulash (`action` va `method`):** `<form action="https://echo.htmlacademy.ru" method="POST">` yozilganda, foydalanuvchi tugmani bosishi bilan barcha ma'lumotlar test serveriga yuboriladi va qanday ko'rinishda borgani ekranda ko'rinadi.
-- **Asosiy `type` turlari:** `text` (oddiy matn), `email` (elektron pochta), `password` (yashirin parol nuqtachalari), `number` (raqam), `submit` (yuborish tugmasi). `placeholder` katak ichida ko'rinadigan yordamchi yozuv beradi; `required` esa bo'sh qoldirishga ruxsat bermaydi.
+- **Asosiy `type` turlari va `required`:** `text` (oddiy matn), `email` (elektron pochta), `password` (yashirin parol nuqtachalari), `number` (raqam), `submit` (yuborish tugmasi). `placeholder` katak ichida ko'rinadigan yordamchi yozuv beradi; **`required`** esa maydonni majburiy qiladi — foydalanuvchi uni bo'sh qoldirib yuborishni bossa, brauzerning o'zi ogohlantirish chiqaradi.
 - **Jonli namoyish:** Slaydning 4- va 5-sahifalaridagi **Live Demo** orqali kod qatorma-qator yozilishi va o'ng tomonda haqiqiy inputlar hamda yuborish tugmasi paydo bo'lishini ko'rsating.
 
 ### 3. Amaliyot (15–37 daqiqa — 22 daqiqa)

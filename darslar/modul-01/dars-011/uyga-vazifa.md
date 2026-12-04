@@ -13,7 +13,7 @@ O'zingiz yoqtirgan to'garak (masalan, **Shaxmat klubi**, **Robototexnika** yoki 
 1. Yangi `forma.html` fayli oching va asosiy HTML tuzilmasini yozing.
 2. `<h1>` bilan klub nomini yozing va `<form action="https://echo.htmlacademy.ru" method="POST">` tegini oching.
 3. Kamida 3 ta maydon qo'shing: **Ism** (`text`), **Email** (`email`) va **Parol** (`password`).
-4. Har bir `<input>` uchun `for`/`id` orqali bog'langan `<label>`, `name` atributi hamda `placeholder` yozing.
+4. Har bir `<input>` uchun `for`/`id` orqali bog'langan `<label>`, `name` atributi, `placeholder` va majburiy maydonlarga `required` yozing.
 5. Eng pastiga `<input type="submit" value="A'zo bo'lish">` tugmasini qo'shing.
 
 ### "Yulduzcha" qo'shimcha topshiriq (ixtiyoriy)
