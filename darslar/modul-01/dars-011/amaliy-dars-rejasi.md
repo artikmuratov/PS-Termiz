@@ -21,7 +21,7 @@
 *(O'quvchilar yakka yoki juftlikda ishlaydi; o'qituvchi zal bo'ylab yordam beradi.)*
 
 - **1-daraja (Oson — 10 daqiqa):**
-  - Yangi HTML fayl ochib, `<form>` ichida **Ism** (`type="text"`) va **Parol** (`type="password"`) maydonlarini `<label>` bilan bog'lab yasash.
+  - Yangi HTML fayl ochib, `<form action="https://echo.htmlacademy.ru" method="POST">` ichida **Ism** (`name="ism"`, `type="text"`) va **Parol** (`name="parol"`, `type="password"`) maydonlarini `<label>` bilan bog'lab yasash.
 - **2-daraja (O'rta — 12 daqiqa):**
   - **Email** (`type="email"`) va **Yosh** (`type="number"`) maydonlarini qo'shish; barcha kataklarga `placeholder` yozish va muhim maydonlarga `required` qo'yish.
 - **3-daraja ("Yulduzcha" — 8 daqiqa, tez bitirganlar uchun):**

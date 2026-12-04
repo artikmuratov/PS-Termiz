@@ -239,20 +239,20 @@
       <div class="grid-2">
         <div class="box">
           <h3>&lt;form&gt; — Anketa papkasi</h3>
-          <p>Foydalanuvchi kiritadigan barcha ma'lumotlarni bitta joyga jamlaydi.</p>
-          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">form</span><span class="tok-punc">&gt;</span>
-  <span class="tok-comment">&lt;!-- Barcha maydonlar shu ichida yoziladi --&gt;</span>
+          <p>Ma'lumotlarni bitta joyga jamlaydi va <code>action</code> orqali serverga jo'natadi.</p>
+          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">form</span> <span class="tok-attr">action</span><span class="tok-punc">=</span><span class="tok-str">"https://echo.htmlacademy.ru"</span> <span class="tok-attr">method</span><span class="tok-punc">=</span><span class="tok-str">"POST"</span><span class="tok-punc">&gt;</span>
+  <span class="tok-comment">&lt;!-- Maydonlar shu ichida yoziladi --&gt;</span>
 <span class="tok-punc">&lt;/</span><span class="tok-tag">form</span><span class="tok-punc">&gt;</span></pre>
         </div>
         <div class="box">
           <h3>&lt;label&gt; va &lt;input&gt; — Yorliq va katak</h3>
           <p><code>&lt;label&gt;</code> katak nomini aytadi, <code>&lt;input&gt;</code> esa yozish uchun bo'sh joy beradi.</p>
           <pre><span class="tok-punc">&lt;</span><span class="tok-tag">label</span> <span class="tok-attr">for</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span><span class="tok-punc">&gt;</span><span class="tok-text">Ismingiz:</span><span class="tok-punc">&lt;/</span><span class="tok-tag">label</span><span class="tok-punc">&gt;</span>
-<span class="tok-punc">&lt;</span><span class="tok-tag">input</span> <span class="tok-attr">id</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"text"</span> <span class="tok-attr">placeholder</span><span class="tok-punc">=</span><span class="tok-str">"Ali"</span><span class="tok-punc">&gt;</span></pre>
+<span class="tok-punc">&lt;</span><span class="tok-tag">input</span> <span class="tok-attr">id</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span> <span class="tok-attr">name</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"text"</span><span class="tok-punc">&gt;</span></pre>
         </div>
       </div>
       <div class="tip warn">
-        <strong>Muhim!</strong> <code>for</code> va <code>id</code> bir xil bo'lsa, yorliq ustiga bosganda ham kursor darrov katak ichiga tushadi!
+        <strong>Muhim!</strong> <code>for</code> va <code>id</code> yorliqni katakka bog'laydi; <code>name</code> esa serverga ma'lumot qaysi nom bilan borishini bildiradi!
       </div>
     </section>
 
@@ -299,7 +299,7 @@
           <p class="demo-status" id="demoStatus2">Kod yozilishini kuzating, so'ng parol yozib tugmani bosing.</p>
         </div>
       </div>
-      <div class="tip"><code>type="password"</code> harflarni nuqtaga aylantiradi; <code>required</code> katakni bo'sh qoldirishga bermaydi.</div>
+      <div class="tip"><code>action</code> ma'lumot qayerga borishini ko'rsatadi; <code>name</code> esa serverga boradigan kalit nomidir.</div>
     </section>
 
     <!-- 6-slayd: Amaliyot -->
@@ -309,7 +309,7 @@
       <ul>
         <li><strong>Men yozaman:</strong> <a href="amaliyot/index.html" target="_blank"><code>amaliyot/index.html</code></a> dagi tayyor klub formasini sinab ko'ramiz.</li>
         <li><strong>Biz yozamiz:</strong> Yangi <code>&lt;label&gt;</code> va <code>&lt;input&gt;</code> juftligini qo'shib, <code>placeholder</code> matnini o'zgartiramiz.</li>
-        <li><strong>Sen yozasan:</strong> O'z sahifangda kamida 3 ta maydon (Ism, Email, Parol) va yuborish tugmasi bor forma yasa!</li>
+        <li><strong>Sen yozasan:</strong> O'z sahifangda <code>action="https://echo.htmlacademy.ru"</code> va <code>name</code> atributlari bilan 3 ta maydonli forma yasa!</li>
       </ul>
       <div class="tip">Juftlik tekshiruvi: do'stingiz formasida <code>&lt;label&gt;</code> ni bosib, katak faollashishini tekshiring.</div>
     </section>
@@ -319,8 +319,8 @@
       <span class="badge">42–45 daqiqa • Yakun</span>
       <h2>Bugun nimalarni o'rgandik?</h2>
       <ul>
-        <li><code>&lt;form&gt;</code> anketani jamlaydi, <code>&lt;label&gt;</code> nom beradi, <code>&lt;input&gt;</code> ma'lumot oladi.</li>
-        <li><code>type</code> atributi katak turini belgilaydi (<code>text</code>, <code>email</code>, <code>password</code>, <code>submit</code>).</li>
+        <li><code>&lt;form action="..." method="POST"&gt;</code> ma'lumotlarni serverga jo'natadi.</li>
+        <li><code>type</code> katak turini (<code>text</code>, <code>email</code>, <code>password</code>, <code>submit</code>), <code>name</code> esa serverga boradigan nomini belgilaydi.</li>
         <li><code>for</code> va <code>id</code> bir xil bo'lsa, forma qulay va to'g'ri ishlaydi.</li>
       </ul>
       <div class="tip">Keyingi darsda (12-dars): Tanlov ro'yxatlari va tugmalar (<code>select</code>, <code>checkbox</code>, <code>radio</code>, <code>textarea</code>) bilan <strong>So'rovnoma</strong> yasaymiz!</div>
@@ -354,12 +354,12 @@
     ];
 
     const demo2Lines = [
-      '<!-- Parol va yuborish tugmasi -->',
-      '<form>',
-      '  <!-- password harflarni nuqtacha qiladi -->',
+      '<!-- action: ma’lumot boradigan server manzili -->',
+      '<form action="https://echo.htmlacademy.ru" method="POST">',
+      '  <!-- name: serverda ko‘rinadigan maydon nomi -->',
       '  <label for="parol">Parol:</label>',
-      '  <input id="parol" type="password" required>',
-      '  <!-- submit tugmasi formani jo‘natadi -->',
+      '  <input id="parol" name="parol" type="password" required>',
+      '  <!-- submit tugmasi ma’lumotni serverga jo‘natadi -->',
       '  <input type="submit" value="Ro‘yxatdan o‘tish">',
       '</form> <!-- Forma yopiladi -->'
     ];
@@ -533,9 +533,11 @@
           preview.replaceChildren();
           form = document.createElement('form');
           form.className = 'demo-form';
-          form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            status.textContent = 'Forma yuborildi! Parol muvaffaqiyatli tekshirildi.';
+          form.action = 'https://echo.htmlacademy.ru';
+          form.method = 'POST';
+          form.target = '_blank';
+          form.addEventListener('submit', () => {
+            status.textContent = 'Yangi oynada echo.htmlacademy.ru javobini tekshiring!';
           });
           preview.append(form);
         }
@@ -548,6 +550,7 @@
         if (line === 4) {
           const inp = document.createElement('input');
           inp.id = 'demoParol';
+          inp.name = 'parol';
           inp.type = 'password';
           inp.required = true;
           form.append(inp);

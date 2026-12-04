@@ -69,15 +69,14 @@
     input[type="submit"]:hover {
       background-color: #0369a1;
     }
-    .natija {
-      display: none;
-      margin-top: 16px;
+    .eslatma {
+      margin-top: 14px;
       padding: 12px 14px;
-      background-color: #ecfdf5;
-      border-left: 4px solid #10b981;
+      background-color: #f0f9ff;
+      border-left: 4px solid #0284c7;
       border-radius: 8px;
-      color: #065f46;
-      font-weight: 600;
+      color: #0c4a6e;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -86,49 +85,39 @@
     <h1>🚀 Dasturchilar klubi</h1>
     <p class="izoh">Ro'yxatdan o'tish uchun quyidagi maydonlarni to'ldiring.</p>
 
-    <!-- Forma boshlanishi -->
-    <form id="royxatFormasi">
-      <!-- 1. Oddiy matn maydoni -->
+    <!-- Forma boshlanishi: action ma'lumot qayerga borishini ko'rsatadi -->
+    <form action="https://echo.htmlacademy.ru" method="POST" target="_blank">
+      <!-- 1. Oddiy matn maydoni (name backendga boradigan kalit nomi) -->
       <div class="maydon">
         <label for="ism">Ismingiz:</label>
-        <input id="ism" type="text" placeholder="Masalan: Ali" required>
+        <input id="ism" name="ism" type="text" placeholder="Masalan: Ali" required>
       </div>
 
       <!-- 2. Elektron pochta maydoni -->
       <div class="maydon">
         <label for="email">Email manzilingiz:</label>
-        <input id="email" type="email" placeholder="ali@example.com" required>
+        <input id="email" name="email" type="email" placeholder="ali@example.com" required>
       </div>
 
       <!-- 3. Parol maydoni (belgilar yashirinadi) -->
       <div class="maydon">
         <label for="parol">Parol:</label>
-        <input id="parol" type="password" placeholder="Kamida 6 ta belgi" minlength="6" required>
+        <input id="parol" name="parol" type="password" placeholder="Kamida 6 ta belgi" minlength="6" required>
       </div>
 
       <!-- 4. Raqam maydoni -->
       <div class="maydon">
         <label for="yosh">Yoshingiz:</label>
-        <input id="yosh" type="number" min="7" max="18" placeholder="12">
+        <input id="yosh" name="yosh" type="number" min="7" max="18" placeholder="12">
       </div>
 
       <!-- 5. Yuborish tugmasi -->
       <input type="submit" value="Ro'yxatdan o'tish">
     </form>
 
-    <div class="natija" id="tasdiqXabari"></div>
+    <div class="eslatma">
+      Tugmani bossangiz, ma'lumotlar <strong>https://echo.htmlacademy.ru</strong> serveriga yuboriladi va yangi oynada qanday ko'rinishda borganini ko'rasiz.
+    </div>
   </main>
-
-  <script>
-    const forma = document.getElementById('royxatFormasi');
-    const xabar = document.getElementById('tasdiqXabari');
-
-    forma.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const ism = document.getElementById('ism').value.trim();
-      xabar.textContent = `Tabriklaymiz, ${ism || 'do‘stim'}! Siz klubga muvaffaqiyatli ro‘yxatdan o‘tdingiz.`;
-      xabar.style.display = 'block';
-    });
-  </script>
 </body>
 </html>

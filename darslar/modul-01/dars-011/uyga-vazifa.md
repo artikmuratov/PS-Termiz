@@ -11,9 +11,9 @@ O'zingiz yoqtirgan to'garak (masalan, **Shaxmat klubi**, **Robototexnika** yoki 
 
 ### Bajarish qadamlari
 1. Yangi `forma.html` fayli oching va asosiy HTML tuzilmasini yozing.
-2. `<h1>` bilan klub nomini yozing va `<form>` tegini oching.
+2. `<h1>` bilan klub nomini yozing va `<form action="https://echo.htmlacademy.ru" method="POST">` tegini oching.
 3. Kamida 3 ta maydon qo'shing: **Ism** (`text`), **Email** (`email`) va **Parol** (`password`).
-4. Har bir `<input>` uchun `for` va `id` orqali bog'langan `<label>` hamda `placeholder` yozing.
+4. Har bir `<input>` uchun `for`/`id` orqali bog'langan `<label>`, `name` atributi hamda `placeholder` yozing.
 5. Eng pastiga `<input type="submit" value="A'zo bo'lish">` tugmasini qo'shing.
 
 ### "Yulduzcha" qo'shimcha topshiriq (ixtiyoriy)
@@ -25,4 +25,4 @@ O'zingiz yoqtirgan to'garak (masalan, **Shaxmat klubi**, **Robototexnika** yoki 
 - [ ] Fayl brauzerda xatosiz ochilyaptimi?
 - [ ] Har bir `<label>` bosilganda tegishli `<input>` katagi tanlanyaptimi?
 - [ ] Parol maydoniga yozganda harflar nuqtacha bo'lib yashirinyaptimi?
-- [ ] `<form>` va barcha teglar to'g'ri yopilganmi?
+- [ ] Tugmani bosganda ma'lumotlar `echo.htmlacademy.ru` sahifasida ko'rinyaptimi?
