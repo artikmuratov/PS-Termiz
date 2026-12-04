@@ -25,6 +25,7 @@ O'tgan 9-dars ("Jadvallar") bo'yicha 3 ta tezkor savol:
   - `<video controls width="320" poster="media/avatar-salomlashuv.png">` — video oynasini, uning kengligini va boshlanishidan oldin ko'rinadigan muqova rasmini belgilaydi.
   - `<source src="media/namuna-ohang.wav" type="audio/wav">` yoki `<source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">` — fayl yo'li va turini ko'rsatadi. `src` manzil, `type` esa fayl turi.
   - `loop` — tugagach boshidan qayta qo'yadi; `muted` — ovozni o'chiradi. Video namunasida ovoz bor: `muted`ni vaqtincha qo'shib, farqini eshittiring.
+  - **YouTube videosini ulash (`<iframe>`):** Videoni yuklab olmasdan saytga qo'yish uchun YouTube’da **Share → Embed** orqali olinadigan `<iframe src="https://www.youtube.com/embed/...">` tegidan foydalaniladi (`<iframe>` — boshqa saytga ochilgan kichik deraza).
 - **Xavfsizlik va mualliflik huquqi:** Boshqa saytlardan musiqa yoki video olayotganda ruxsat etilgan (bepul/ochiq litsenziyali) fayllardan foydalanish kerak.
 - **Jonli namoyish:** 4-sahifada audio, 5-sahifada video kodi qatorma-qator yozilishini ko'rsating. Har bir qator bilan o'ng tomondagi natija va kod tahlili ham yangilanadi: teg, atribut, fayl manzili, fayl turi va yopuvchi teg alohida tushuntiriladi. Har ikki slaydda animatsiyani qayta boshlash tugmasi bor. Keyin [tayyor amaliy sahifani](./amaliyot/index.html) ochib, ohang va 10 soniyalik videoni ko'ring hamda eshiting.
 

@@ -299,12 +299,39 @@
     </section>
 
     <section class="slide">
+      <span class="badge">Qo'shimcha • YouTube va &lt;iframe&gt;</span>
+      <h2>YouTube videosini sahifaga joylash</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>&lt;iframe&gt; — Boshqa saytga deraza</h3>
+          <p>Videoni kompyuterga yuklab olmasdan, YouTube’dagi videoni to'g'ridan-to'g'ri sahifada ko'rsatadi.</p>
+          <ul style="margin-top: 12px; font-size: 20px;">
+            <li>YouTube’da video ostidan <strong>Share (Ulashish)</strong> ni bosing.</li>
+            <li><strong>Embed (&lt;/&gt;)</strong> tugmasini tanlab kodni nusxalang.</li>
+            <li>Kodni HTML sahifangizga joylashtiring.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Namuna kodi</h3>
+          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">iframe</span>
+  <span class="tok-attr">width</span><span class="tok-punc">=</span><span class="tok-str">"420"</span> <span class="tok-attr">height</span><span class="tok-punc">=</span><span class="tok-str">"240"</span>
+  <span class="tok-attr">src</span><span class="tok-punc">=</span><span class="tok-str">"https://www.youtube.com/embed/dQw4w9WgXcQ"</span>
+  <span class="tok-attr">title</span><span class="tok-punc">=</span><span class="tok-str">"YouTube video"</span>
+  <span class="tok-attr">allowfullscreen</span><span class="tok-punc">&gt;</span>
+<span class="tok-punc">&lt;/</span><span class="tok-tag">iframe</span><span class="tok-punc">&gt;</span></pre>
+        </div>
+      </div>
+      <div class="tip warn"><strong>Eslatma:</strong> Oddiy <code>watch?v=...</code> havolasi emas, aynan <code>/embed/...</code> manzili ishlaydi!</div>
+    </section>
+
+    <section class="slide">
       <span class="badge">42–45 daqiqa • Yakun</span>
       <h2>Bugun nimalarni o'rgandik?</h2>
       <ul>
         <li>Ovoz uchun <code>&lt;audio&gt;</code>, video uchun <code>&lt;video&gt;</code> ishlatiladi.</li>
         <li><code>controls</code> boshqaruv tugmalarini chiqaradi; <code>loop</code> qayta qo'yadi, <code>muted</code> ovozni o'chiradi.</li>
         <li><code>source</code> faylni ulaydi, <code>poster</code> videoga muqova rasmi qo'shadi.</li>
+        <li>YouTube videolarini esa yuklab olmasdan <code>&lt;iframe&gt;</code> (Embed) orqali ulash mumkin.</li>
       </ul>
       <div class="tip">Keyingi darsda: Foydalanuvchi ism-familiyasini kiritadigan <strong>Formalar</strong> yasaymiz!</div>
     </section>
