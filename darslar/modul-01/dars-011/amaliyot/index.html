@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasturchilar klubiga ro'yxatdan o'tish</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background-color: #eef6ff;
+      color: #1e293b;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    main {
+      max-width: 520px;
+      margin: 24px auto;
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 26px;
+      color: #0f4c81;
+    }
+    .izoh {
+      color: #475569;
+      margin-bottom: 20px;
+    }
+    .maydon {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    input:focus {
+      outline: none;
+      border-color: #0284c7;
+    }
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    input[type="submit"]:hover {
+      background-color: #0369a1;
+    }
+    .natija {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      background-color: #ecfdf5;
+      border-left: 4px solid #10b981;
+      border-radius: 8px;
+      color: #065f46;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🚀 Dasturchilar klubi</h1>
+    <p class="izoh">Ro'yxatdan o'tish uchun quyidagi maydonlarni to'ldiring.</p>
+
+    <!-- Forma boshlanishi -->
+    <form id="royxatFormasi">
+      <!-- 1. Oddiy matn maydoni -->
+      <div class="maydon">
+        <label for="ism">Ismingiz:</label>
+        <input id="ism" type="text" placeholder="Masalan: Ali" required>
+      </div>
+
+      <!-- 2. Elektron pochta maydoni -->
+      <div class="maydon">
+        <label for="email">Email manzilingiz:</label>
+        <input id="email" type="email" placeholder="ali@example.com" required>
+      </div>
+
+      <!-- 3. Parol maydoni (belgilar yashirinadi) -->
+      <div class="maydon">
+        <label for="parol">Parol:</label>
+        <input id="parol" type="password" placeholder="Kamida 6 ta belgi" minlength="6" required>
+      </div>
+
+      <!-- 4. Raqam maydoni -->
+      <div class="maydon">
+        <label for="yosh">Yoshingiz:</label>
+        <input id="yosh" type="number" min="7" max="18" placeholder="12">
+      </div>
+
+      <!-- 5. Yuborish tugmasi -->
+      <input type="submit" value="Ro'yxatdan o'tish">
+    </form>
+
+    <div class="natija" id="tasdiqXabari"></div>
+  </main>
+
+  <script>
+    const forma = document.getElementById('royxatFormasi');
+    const xabar = document.getElementById('tasdiqXabari');
+
+    forma.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ism = document.getElementById('ism').value.trim();
+      xabar.textContent = `Tabriklaymiz, ${ism || 'do‘stim'}! Siz klubga muvaffaqiyatli ro‘yxatdan o‘tdingiz.`;
+      xabar.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

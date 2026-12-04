@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>011-dars: Formalar 1 (form, input, label)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #a78bfa;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --code-bg: #020617;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck { flex: 1; position: relative; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 48px 64px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+    }
+    .slide.active { display: flex; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    h1 { font-size: 50px; line-height: 1.15; }
+    h2 { font-size: 36px; color: var(--accent); }
+    p, li { font-size: 24px; line-height: 1.5; color: #e2e8f0; }
+    ul { padding-left: 28px; display: flex; flex-direction: column; gap: 12px; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 20px;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: #7dd3fc;
+    }
+    .tip {
+      background: var(--card);
+      border-left: 4px solid var(--accent2);
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-size: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .box h3 { font-size: 22px; color: var(--ok); margin-bottom: 10px; }
+    .box pre {
+      margin-top: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .tok-punc { color: #94a3b8; }
+    .tok-tag { color: #fb7185; font-weight: 600; }
+    .tok-attr { color: #fbbf24; }
+    .tok-str { color: #34d399; }
+    .tok-text { color: #e2e8f0; }
+    .tok-comment { color: #6a9955; font-style: italic; }
+    .warn { border-left: 4px solid var(--warn); }
+
+    .live-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .live-panel { min-width: 0; }
+    .live-panel h3 { font-size: 20px; color: var(--ok); margin-bottom: 12px; }
+    .live-code {
+      min-height: 285px;
+      font-size: 16px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .live-code code { background: transparent; color: inherit; padding: 0; }
+    .live-preview {
+      min-height: 285px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--code-bg);
+      border: 1px dashed #475569;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: left;
+    }
+    .live-preview p { font-size: 17px; }
+    .demo-form {
+      width: min(100%, 340px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .demo-form label {
+      font-size: 16px;
+      font-weight: 600;
+      color: #cbd5e1;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .demo-form input[type="text"],
+    .demo-form input[type="email"],
+    .demo-form input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 16px;
+    }
+    .demo-form input[type="submit"] {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #020617;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .demo-status { min-height: 28px; font-size: 16px; color: var(--muted); }
+    .demo-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .live-slide { padding-top: 30px; padding-bottom: 30px; gap: 16px; }
+    .live-slide .live-code { min-height: 220px; }
+
+    @media (max-width: 900px) {
+      .slide { padding: 28px; }
+      .live-layout { gap: 12px; }
+      .live-code { font-size: 15px; }
+    }
+    code {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 32px;
+      background: #020617;
+      border-top: 1px solid #1e293b;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #334155;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    button:hover { border-color: var(--accent); }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    a:hover { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <!-- 1-slayd -->
+    <section class="slide active">
+      <span class="badge">1-modul: HTML asoslari • 11-dars</span>
+      <h1>Formalar 1: form, input, label</h1>
+      <p>Sayt foydalanuvchisidan ism, email va parol kabi ma'lumotlarni qabul qilishni o'rganamiz!</p>
+      <div class="tip">Bugun biz «Dasturchilar klubi» uchun ro'yxatdan o'tish formasini yasaymiz.</div>
+    </section>
+
+    <!-- 2-slayd -->
+    <section class="slide">
+      <span class="badge">0–5 daqiqa • Qizdirish</span>
+      <h2>O'tgan darsni eslaymiz (Audio va video)</h2>
+      <ul>
+        <li>Sahifaga ovoz va video qo'shish uchun qaysi teglar ishlatiladi?</li>
+        <li>Pleyerning Play / Pause tugmalarini qaysi atribut chiqaradi?</li>
+        <li>Video boshlanishidan oldingi muqova rasmi qaysi atribut bilan qo'yiladi?</li>
+      </ul>
+    </section>
+
+    <!-- 3-slayd -->
+    <section class="slide">
+      <span class="badge">5–15 daqiqa • Nazariya</span>
+      <h2>Hayotiy o'xshatish</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>&lt;form&gt; — Anketa papkasi</h3>
+          <p>Foydalanuvchi kiritadigan barcha ma'lumotlarni bitta joyga jamlaydi.</p>
+          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">form</span><span class="tok-punc">&gt;</span>
+  <span class="tok-comment">&lt;!-- Barcha maydonlar shu ichida yoziladi --&gt;</span>
+<span class="tok-punc">&lt;/</span><span class="tok-tag">form</span><span class="tok-punc">&gt;</span></pre>
+        </div>
+        <div class="box">
+          <h3>&lt;label&gt; va &lt;input&gt; — Yorliq va katak</h3>
+          <p><code>&lt;label&gt;</code> katak nomini aytadi, <code>&lt;input&gt;</code> esa yozish uchun bo'sh joy beradi.</p>
+          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">label</span> <span class="tok-attr">for</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span><span class="tok-punc">&gt;</span><span class="tok-text">Ismingiz:</span><span class="tok-punc">&lt;/</span><span class="tok-tag">label</span><span class="tok-punc">&gt;</span>
+<span class="tok-punc">&lt;</span><span class="tok-tag">input</span> <span class="tok-attr">id</span><span class="tok-punc">=</span><span class="tok-str">"ism"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"text"</span> <span class="tok-attr">placeholder</span><span class="tok-punc">=</span><span class="tok-str">"Ali"</span><span class="tok-punc">&gt;</span></pre>
+        </div>
+      </div>
+      <div class="tip warn">
+        <strong>Muhim!</strong> <code>for</code> va <code>id</code> bir xil bo'lsa, yorliq ustiga bosganda ham kursor darrov katak ichiga tushadi!
+      </div>
+    </section>
+
+    <!-- 4-slayd: Live Demo 1 -->
+    <section class="slide live-slide">
+      <span class="badge">4-sahifa • Matn va email maydoni</span>
+      <h2>Ism va email kiritish kataklari</h2>
+      <div class="live-layout">
+        <div class="box live-panel">
+          <div class="demo-toolbar">
+            <span>HTML · amaliyot/index.html</span>
+            <span><button type="button" onclick="startDemo1()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
+          </div>
+          <pre class="live-code"><code id="animatedCode1"></code></pre>
+        </div>
+        <div class="box live-panel">
+          <h3>Brauzerdagi natija</h3>
+          <div class="live-preview" id="animatedPreview1" aria-live="polite">
+            <p>Kod yozilishi bilan forma kataklari shu yerda paydo bo'ladi.</p>
+          </div>
+          <p class="demo-status" id="demoStatus1">Kod yozilishini kuzating, so'ng ichiga yozib ko'ring.</p>
+        </div>
+      </div>
+      <div class="tip"><code>type="text"</code> oddiy matn uchun, <code>type="email"</code> esa elektron pochta uchun ishlatiladi.</div>
+    </section>
+
+    <!-- 5-slayd: Live Demo 2 -->
+    <section class="slide live-slide">
+      <span class="badge">5-sahifa • Parol va yuborish tugmasi</span>
+      <h2>Parolni yashirish va formani jo'natish</h2>
+      <div class="live-layout">
+        <div class="box live-panel">
+          <div class="demo-toolbar">
+            <span>HTML · amaliyot/index.html</span>
+            <span><button type="button" onclick="startDemo2()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
+          </div>
+          <pre class="live-code"><code id="animatedCode2"></code></pre>
+        </div>
+        <div class="box live-panel">
+          <h3>Brauzer oynasi</h3>
+          <div class="live-preview" id="animatedPreview2" aria-live="polite">
+            <p>Kod yozilishi bilan parol va tugma shu yerda paydo bo'ladi.</p>
+          </div>
+          <p class="demo-status" id="demoStatus2">Kod yozilishini kuzating, so'ng parol yozib tugmani bosing.</p>
+        </div>
+      </div>
+      <div class="tip"><code>type="password"</code> harflarni nuqtaga aylantiradi; <code>required</code> katakni bo'sh qoldirishga bermaydi.</div>
+    </section>
+
+    <!-- 6-slayd: Amaliyot -->
+    <section class="slide">
+      <span class="badge">15–42 daqiqa • Amaliyot</span>
+      <h2>Bugungi topshiriq: "Ro'yxatdan o'tish formasi"</h2>
+      <ul>
+        <li><strong>Men yozaman:</strong> <a href="amaliyot/index.html" target="_blank"><code>amaliyot/index.html</code></a> dagi tayyor klub formasini sinab ko'ramiz.</li>
+        <li><strong>Biz yozamiz:</strong> Yangi <code>&lt;label&gt;</code> va <code>&lt;input&gt;</code> juftligini qo'shib, <code>placeholder</code> matnini o'zgartiramiz.</li>
+        <li><strong>Sen yozasan:</strong> O'z sahifangda kamida 3 ta maydon (Ism, Email, Parol) va yuborish tugmasi bor forma yasa!</li>
+      </ul>
+      <div class="tip">Juftlik tekshiruvi: do'stingiz formasida <code>&lt;label&gt;</code> ni bosib, katak faollashishini tekshiring.</div>
+    </section>
+
+    <!-- 7-slayd: Yakun -->
+    <section class="slide">
+      <span class="badge">42–45 daqiqa • Yakun</span>
+      <h2>Bugun nimalarni o'rgandik?</h2>
+      <ul>
+        <li><code>&lt;form&gt;</code> anketani jamlaydi, <code>&lt;label&gt;</code> nom beradi, <code>&lt;input&gt;</code> ma'lumot oladi.</li>
+        <li><code>type</code> atributi katak turini belgilaydi (<code>text</code>, <code>email</code>, <code>password</code>, <code>submit</code>).</li>
+        <li><code>for</code> va <code>id</code> bir xil bo'lsa, forma qulay va to'g'ri ishlaydi.</li>
+      </ul>
+      <div class="tip">Keyingi darsda (12-dars): Tanlov ro'yxatlari va tugmalar (<code>select</code>, <code>checkbox</code>, <code>radio</code>, <code>textarea</code>) bilan <strong>So'rovnoma</strong> yasaymiz!</div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <span id="counter">1 / 7</span>
+    <div>
+      <button onclick="prev()">← Oldingi</button>
+      <button onclick="next()">Keyingi →</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let idx = 0;
+    let demo1Timer = null;
+    let demo2Timer = null;
+
+    const demo1Lines = [
+      '<!-- Forma barcha maydonlarni jamlaydi -->',
+      '<form>',
+      '  <!-- label va input for/id bilan bog‘lanadi -->',
+      '  <label for="ism">Ismingiz:</label>',
+      '  <input id="ism" type="text" placeholder="Ali">',
+      '  <!-- email turi @ belgisini tekshiradi -->',
+      '  <label for="email">Email:</label>',
+      '  <input id="email" type="email" placeholder="ali@mail.uz">',
+      '</form> <!-- Forma yopiladi -->'
+    ];
+
+    const demo2Lines = [
+      '<!-- Parol va yuborish tugmasi -->',
+      '<form>',
+      '  <!-- password harflarni nuqtacha qiladi -->',
+      '  <label for="parol">Parol:</label>',
+      '  <input id="parol" type="password" required>',
+      '  <!-- submit tugmasi formani jo‘natadi -->',
+      '  <input type="submit" value="Ro‘yxatdan o‘tish">',
+      '</form> <!-- Forma yopiladi -->'
+    ];
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function highlightHtml(code) {
+      let out = '';
+      let i = 0;
+      let inTag = false;
+
+      while (i < code.length) {
+        if (!inTag) {
+          if (code.startsWith('<!--', i) || (code.startsWith('<!', i) && i + 4 >= code.length)) {
+            const closeIdx = code.indexOf('-->', i + 4);
+            const endIdx = closeIdx === -1 ? code.length : closeIdx + 3;
+            out += `<span class="tok-comment">${escapeHtml(code.slice(i, endIdx))}</span>`;
+            i = endIdx;
+          } else if (code[i] === '<') {
+            if (code[i + 1] === '/') {
+              out += '<span class="tok-punc">&lt;/</span>';
+              i += 2;
+            } else {
+              out += '<span class="tok-punc">&lt;</span>';
+              i += 1;
+            }
+            const tagStart = i;
+            while (i < code.length && /[a-zA-Z0-9-]/.test(code[i])) i += 1;
+            if (i > tagStart) {
+              out += `<span class="tok-tag">${escapeHtml(code.slice(tagStart, i))}</span>`;
+            }
+            inTag = true;
+          } else {
+            const textStart = i;
+            while (i < code.length && code[i] !== '<') i += 1;
+            out += `<span class="tok-text">${escapeHtml(code.slice(textStart, i))}</span>`;
+          }
+        } else {
+          if (/\s/.test(code[i])) {
+            const wsStart = i;
+            while (i < code.length && /\s/.test(code[i])) i += 1;
+            out += code.slice(wsStart, i);
+          } else if (code[i] === '>') {
+            out += '<span class="tok-punc">&gt;</span>';
+            inTag = false;
+            i += 1;
+          } else if (code[i] === '=') {
+            out += '<span class="tok-punc">=</span>';
+            i += 1;
+          } else if (code[i] === '"' || code[i] === "'") {
+            const quote = code[i];
+            const strStart = i;
+            i += 1;
+            while (i < code.length && code[i] !== quote) i += 1;
+            if (i < code.length && code[i] === quote) i += 1;
+            out += `<span class="tok-str">${escapeHtml(code.slice(strStart, i))}</span>`;
+          } else {
+            const attrStart = i;
+            while (i < code.length && !/[\s=>"'<]/.test(code[i])) i += 1;
+            if (i === attrStart) {
+              out += escapeHtml(code[i]);
+              i += 1;
+            } else {
+              out += `<span class="tok-attr">${escapeHtml(code.slice(attrStart, i))}</span>`;
+            }
+          }
+        }
+      }
+      return out;
+    }
+
+    function startDemo1() {
+      const codeBox = document.getElementById('animatedCode1');
+      const preview = document.getElementById('animatedPreview1');
+      const status = document.getElementById('demoStatus1');
+      if (!codeBox || !preview || !status) return;
+
+      clearTimeout(demo1Timer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p>Kod yozilishini kutyapti...</p>';
+      status.textContent = 'Har bir kod qatori formaga yangi qism qo‘shadi.';
+
+      let lineIndex = 0;
+      let charIndex = 0;
+      let typedCode = '';
+      let form = null;
+
+      function updatePreview(line) {
+        if (line === 1) {
+          preview.replaceChildren();
+          form = document.createElement('form');
+          form.className = 'demo-form';
+          form.addEventListener('submit', (e) => e.preventDefault());
+          preview.append(form);
+          status.textContent = '<form> yaratildi.';
+        }
+        if (line === 3) {
+          const lbl = document.createElement('label');
+          lbl.htmlFor = 'demoIsm';
+          lbl.textContent = 'Ismingiz:';
+          form.append(lbl);
+        }
+        if (line === 4) {
+          const inp = document.createElement('input');
+          inp.id = 'demoIsm';
+          inp.type = 'text';
+          inp.placeholder = 'Ali';
+          form.append(inp);
+          status.textContent = 'Ism kiritish katagi qo‘shildi.';
+        }
+        if (line === 6) {
+          const lbl = document.createElement('label');
+          lbl.htmlFor = 'demoEmail';
+          lbl.textContent = 'Email:';
+          form.append(lbl);
+        }
+        if (line === 7) {
+          const inp = document.createElement('input');
+          inp.id = 'demoEmail';
+          inp.type = 'email';
+          inp.placeholder = 'ali@mail.uz';
+          form.append(inp);
+          status.textContent = 'Tayyor! Kataklar ichiga yozib ko‘rishingiz mumkin.';
+        }
+      }
+
+      function typeNextCharacter() {
+        if (lineIndex >= demo1Lines.length) return;
+        const line = demo1Lines[lineIndex];
+        if (charIndex < line.length) {
+          typedCode += line[charIndex];
+          codeBox.innerHTML = highlightHtml(typedCode);
+          charIndex += 1;
+          demo1Timer = setTimeout(typeNextCharacter, 22);
+          return;
+        }
+        updatePreview(lineIndex);
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
+        lineIndex += 1;
+        charIndex = 0;
+        demo1Timer = setTimeout(typeNextCharacter, 180);
+      }
+
+      typeNextCharacter();
+    }
+
+    function startDemo2() {
+      const codeBox = document.getElementById('animatedCode2');
+      const preview = document.getElementById('animatedPreview2');
+      const status = document.getElementById('demoStatus2');
+      if (!codeBox || !preview || !status) return;
+
+      clearTimeout(demo2Timer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p>Kod yozilishini kutyapti...</p>';
+      status.textContent = 'Har bir tayyor qator o‘ng tomondagi oynaga qo‘shiladi.';
+
+      let lineIndex = 0;
+      let charIndex = 0;
+      let typedCode = '';
+      let form = null;
+
+      function updatePreview(line) {
+        if (line === 1) {
+          preview.replaceChildren();
+          form = document.createElement('form');
+          form.className = 'demo-form';
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            status.textContent = 'Forma yuborildi! Parol muvaffaqiyatli tekshirildi.';
+          });
+          preview.append(form);
+        }
+        if (line === 3) {
+          const lbl = document.createElement('label');
+          lbl.htmlFor = 'demoParol';
+          lbl.textContent = 'Parol:';
+          form.append(lbl);
+        }
+        if (line === 4) {
+          const inp = document.createElement('input');
+          inp.id = 'demoParol';
+          inp.type = 'password';
+          inp.required = true;
+          form.append(inp);
+          status.textContent = 'Parol katagi qo‘shildi — yozib ko‘ring.';
+        }
+        if (line === 6) {
+          const btn = document.createElement('input');
+          btn.type = 'submit';
+          btn.value = 'Ro‘yxatdan o‘tish';
+          form.append(btn);
+          status.textContent = 'Tayyor! Parol yozib tugmani bosing.';
+        }
+      }
+
+      function typeNextCharacter() {
+        if (lineIndex >= demo2Lines.length) return;
+        const line = demo2Lines[lineIndex];
+        if (charIndex < line.length) {
+          typedCode += line[charIndex];
+          codeBox.innerHTML = highlightHtml(typedCode);
+          charIndex += 1;
+          demo2Timer = setTimeout(typeNextCharacter, 22);
+          return;
+        }
+        updatePreview(lineIndex);
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
+        lineIndex += 1;
+        charIndex = 0;
+        demo2Timer = setTimeout(typeNextCharacter, 180);
+      }
+
+      typeNextCharacter();
+    }
+
+    function getSlideFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = Number.parseInt(params.get('sahifa') ?? params.get('slide') ?? '1', 10);
+      if (Number.isNaN(raw) || raw < 1 || raw > slides.length) return 0;
+      return raw - 1;
+    }
+
+    function show(n, syncHistory = true) {
+      clearTimeout(demo1Timer);
+      clearTimeout(demo2Timer);
+      slides[idx].classList.remove('active');
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add('active');
+      document.getElementById('counter').textContent = `${idx + 1} / ${slides.length}`;
+      if (syncHistory) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('sahifa', String(idx + 1));
+          const current = new URLSearchParams(window.location.search).get('sahifa');
+          if (current === null) {
+            history.replaceState({ slide: idx }, '', url.toString());
+          } else if (current !== String(idx + 1)) {
+            history.pushState({ slide: idx }, '', url.toString());
+          }
+        } catch {}
+      }
+      if (idx === 3) startDemo1();
+      if (idx === 4) startDemo2();
+    }
+
+    const next = () => show(idx + 1);
+    const prev = () => show(idx - 1);
+    window.addEventListener('popstate', () => {
+      show(getSlideFromUrl(), false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.target.closest('button, a, audio, video, input, textarea, select')) return;
+      if (e.key === ' ') e.preventDefault();
+      if (e.key === 'ArrowRight' || e.key === ' ') next();
+      if (e.key === 'ArrowLeft') prev();
+    });
+    show(getSlideFromUrl());
+  </script>
+</body>
+</html>
