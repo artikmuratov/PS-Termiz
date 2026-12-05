@@ -29,7 +29,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **009** | Jadvallar (`<table>`, `<tr>`, `<td>`, `<th>`) | [Reja](./darslar/modul-01/dars-009/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-009/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-009/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-009/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-009/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-009/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-009/hisobot.md) |
 | **010** | Audio va video (`<audio>`, `<video>`) | [Reja](./darslar/modul-01/dars-010/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-010/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-010/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-010/amaliyot/index.html) | [Vazifa](./darslar/modul-01/dars-010/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-010/hisobot.md) |
-| **011** | Formalar 1 (`<form>`, `<input>`, `<label>`) | [Reja](./darslar/modul-01/dars-011/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-011/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-011/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-011/amaliyot/index.html) | [Vazifa](./darslar/modul-01/dars-011/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-011/hisobot.md) |
+| **011** | Formalar 1 (`<form>`, `<input>`, `<label>`) | [Reja](./darslar/modul-01/dars-011/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-011/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-011/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-011/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-011/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-011/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-011/hisobot.md) |
 
 ---
 

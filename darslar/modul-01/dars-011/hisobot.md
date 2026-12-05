@@ -1,6 +1,6 @@
-# Kunlik Hisobot — Dars №011
+# Kunlik Hisobot — Dars №011 (Qayta topshirildi)
 
-- **Sana:** 2026-12-04
+- **Sana:** 2026-12-05 (birinchi topshirish: 2026-12-04)
 - **Modul:** 01-modul — HTML asoslari
 - **Mavzu:** Formalar 1 (`<form>`, `<input>`, `<label>`)
 
@@ -9,12 +9,27 @@
 - [Mustahkamlash darsi rejasi (2-kun, 45 daqiqa amaliyot)](./amaliy-dars-rejasi.md)
 - [Ma'ruza slaydi](./slayd.html)
 - [Amaliy mini-dastur (namuna)](./amaliyot/index.html)
+- [Amaliy starter shablon (3 darajali)](./amaliyot/starter.html)
 - [Uyga vazifa](./uyga-vazifa.md)
 
-## Git / GitHub holati
-- **Commit:** `54e32f9` (`dars-011: Formalar 1 (form, input, label)`)
-- **Branch:** `main`
-- **GitHub holati:** `origin` (`https://github.com/artikmuratov/PS-Termiz.git`) ga push qilindi.
+## 11-amaliy dars tahlili va aniqlangan xatolar yechimi
 
-## Qisqa xulosa
-11-dars ("Formalar 1: `form`, `input`, `label`") uchun 10-dars standarti asosida 1-kun va 2-kun dars rejalari, 4–5-sahifalarida jonli yoziladigan VS Code rangli sintaksisli hamda HTML izohli Live Demo va `?sahifa=` URL sinxronizatsiyasi bor interaktiv slayd, «Dasturchilar klubi» ro'yxatdan o'tish formasi namunasi va uyga vazifa tayyorlandi.
+1. **`amaliyot/starter.html` fayli yetishmasligi:**
+   - *Muammo:* `dars-011/amaliyot/` papkasida faqat `index.html` mavjud edi; 2-kunlik 45 daqiqalik mustahkamlash darsi uchun «Misol → Sening varianting» tamoyilidagi 3 darajali `starter.html` shabloni yaratilmagan edi.
+   - *Yechim:* [amaliyot/starter.html](./amaliyot/starter.html) fayli 3 darajali (Oson, O'rta, Yulduzcha) tayyor misollar va o'quvchi kod yozishi uchun ajratilgan bloklar bilan yaratildi.
+2. **`amaliy-dars-rejasi.md` da starter shablonga bog'lanish yo'qligi:**
+   - *Muammo:* Mustahkamlash darsi rejasida `starter.html` havolasi berilmagan va topshiriqlar shablonga bog'lanmagan edi.
+   - *Yechim:* [amaliy-dars-rejasi.md](./amaliy-dars-rejasi.md) `amaliyot/starter.html` dagi 3 darajali topshiriqlarga moslab yangilandi.
+3. **`slayd.html` dagi Live Demo va Amaliyot slaydida kamchiliklar:**
+   - *Muammo:* 4-slayddagi (`demo1Lines`) `<input>` elementlarida `name="ism"` va `name="email"` atributlari tushib qolgan, 6-slaydda esa `amaliyot/starter.html` havolasi yo'q edi.
+   - *Yechim:* [slayd.html](./slayd.html) da `demo1Lines` ga `name` atributlari qo'shildi hamda 6-slaydga `amaliyot/starter.html` havolasi kiritildi.
+4. **Katalog fayllarida (`README.md` va `index.html`) havola yetishmovchiligi:**
+   - *Muammo:* Loyiha ildizidagi jadval va kartochkada 11-dars uchun `starter.html` havolasi yo'q edi.
+   - *Yechim:* [README.md](../../../README.md) va [index.html](../../../index.html) ga `starter.html` havolasi qo'shildi.
+
+## Brauzerda tekshiruv (CUA MCP)
+- `amaliyot/index.html` va `slayd.html?sahifa=4` CUA MCP (`cua-driver`) orqali izolyatsiyalangan Chromium oynasida ochilib, UIA daraxtida barcha `<label>` va `<input>` bog'lanishlari (`Ismingiz:`, `Email manzilingiz:`, `Parol:`, `Yoshingiz:`) hamda Live Demo elementlari tekshirildi.
+
+## Git / GitHub holati
+- **Branch:** `main`
+- **Holat:** Tuzatishlar va yangilangan hisobot commit qilinmoqda (`origin` remote'ga push qilinadi).

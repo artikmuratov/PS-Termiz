@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misol va Sening Varianting — Mustahkamlash (11-dars)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      max-width: 840px;
+      margin: 36px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    h1 { color: #38bdf8; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    h2 { color: #a78bfa; margin-bottom: 10px; }
+    .example {
+      background: #020617;
+      border-left: 4px solid #34d399;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .todo {
+      background: rgba(56, 189, 248, 0.08);
+      border: 2px dashed #38bdf8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    form {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 380px;
+    }
+    label {
+      font-weight: 600;
+      color: #cbd5e1;
+      display: block;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 15px;
+    }
+    input[type="color"] {
+      width: 64px;
+      height: 36px;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      background: #0f172a;
+      cursor: pointer;
+    }
+    input[type="submit"] {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #020617;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    code {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Formalar Ustasi (Misol → Sening varianting)</h1>
+  <p>Har bir bo'limda avval <strong>tayyor misolni</strong> sinab ko'r, keyin kod ichida <strong>o'zingning formangni</strong> yasa!</p>
+
+  <!-- 1-DARAJA (OSON) -->
+  <div class="card">
+    <h2>1-daraja (Oson): Ism va parol formasi</h2>
+
+    <div class="example">
+      <strong>Tayyor misol (Namuna):</strong>
+      <p>Har bir <code>&lt;label for="..."&gt;</code> tegishli <code>&lt;input id="..."&gt;</code> bilan bog'langan:</p>
+      <form action="https://echo.htmlacademy.ru" method="POST" target="_blank">
+        <label for="namuna-ism">Ismingiz:</label>
+        <input id="namuna-ism" name="ism" type="text" placeholder="Ali" required>
+
+        <label for="namuna-parol">Parol:</label>
+        <input id="namuna-parol" name="parol" type="password" placeholder="Kamida 6 ta belgi" required>
+
+        <input type="submit" value="Kirish">
+      </form>
+    </div>
+
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> O'zing yoqtirgan o'yin yoki klub uchun <strong>Ism</strong> (<code>type="text"</code>) va <strong>Parol</strong> (<code>type="password"</code>) maydonli forma yasa (<code>for</code>/<code>id</code> va <code>name</code> yozishni unutma!):
+      <!-- SENING VARIANTING 1: Pastga <form>, <label> va <input> teglari bilan 1-daraja formangni yoz -->
+
+    </div>
+  </div>
+
+  <!-- 2-DARAJA (O'RTA) -->
+  <div class="card">
+    <h2>2-daraja (O'rta): Email, yosh, placeholder va required</h2>
+
+    <div class="example">
+      <strong>Tayyor misol (Namuna):</strong>
+      <p>Email va raqam maydonlari <code>placeholder</code> va <code>required</code> atributlari bilan:</p>
+      <form action="https://echo.htmlacademy.ru" method="POST" target="_blank">
+        <label for="namuna-email">Email manzilingiz:</label>
+        <input id="namuna-email" name="email" type="email" placeholder="ali@example.com" required>
+
+        <label for="namuna-yosh">Yoshingiz:</label>
+        <input id="namuna-yosh" name="yosh" type="number" min="7" max="18" placeholder="12" required>
+
+        <input type="submit" value="Yuborish">
+      </form>
+    </div>
+
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> Yuqoridagi misolga o'xshash <strong>Email</strong> (<code>type="email"</code>) va <strong>Yosh</strong> (<code>type="number"</code>) maydonli forma tuz, barchasiga <code>placeholder</code> va <code>required</code> qo'sh:
+      <!-- SENING VARIANTING 2: Pastga email va yosh maydonli formangni yoz -->
+
+    </div>
+  </div>
+
+  <!-- 3-DARAJA (YULDUZCHA) -->
+  <div class="card">
+    <h2>3-daraja (Yulduzcha): Sana, rang va to'liq klub formasi</h2>
+
+    <div class="example">
+      <strong>Tayyor misol (Namuna):</strong>
+      <p><code>type="date"</code> sana tanlash oynasini, <code>type="color"</code> esa rang tanlagichni chiqaradi:</p>
+      <form action="https://echo.htmlacademy.ru" method="POST" target="_blank">
+        <label for="namuna-sana">Tug'ilgan sana:</label>
+        <input id="namuna-sana" name="sana" type="date" required>
+
+        <label for="namuna-rang">Jamoa rangi:</label>
+        <input id="namuna-rang" name="rang" type="color" value="#38bdf8">
+
+        <input type="submit" value="Ro'yxatdan o'tish">
+      </form>
+    </div>
+
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> O'zingning to'garaging (masalan, Robototexnika yoki Shaxmat) uchun <strong>Ism</strong>, <strong>Email</strong>, <strong>Tug'ilgan sana</strong> (yoki <strong>Sevimli rang</strong>) hamda <code>&lt;input type="submit" value="Ro'yxatdan o'tish"&gt;</code> tugmali to'liq forma yasa:
+      <!-- SENING VARIANTING 3: Pastga to'liq klub formangni yoz -->
+
+    </div>
+  </div>
+</body>
+</html>
