@@ -11,9 +11,9 @@
 
 ### Bajarish qadamlari
 1. Sahifa sarlavhasini (`<h1>`) va mavzu haqida 2–3 qator matn (`<p>`) yozing.
-2. Sahifaga kamida **1 ta `<audio controls>`** pleyeri qo'shing. Tayyor ohangdan foydalanish uchun `amaliyot/media/namuna-ohang.wav` faylini ko'rsating yoki o'zingizdagi audio fayl nomini yozing.
-3. Sahifaga kamida **1 ta `<video controls width="320">`** oynasi qo'shing va uning ostiga video haqida 1 gap izoh yozing. Tayyor videoni ishlatsangiz, `amaliyot/media/salomlashuv-10-soniya.mp4` manzilini yozing.
-4. Video oynasiga tayyor avatar rasmini muqova qilish uchun `poster="amaliyot/media/avatar-salomlashuv.png"` atributini sinab ko'ring.
+2. Sahifaga kamida **1 ta `<audio controls>`** pleyeri qo'shing. Tayyor ohangdan foydalanish uchun `amaliyot/media/audio.mp3` faylini ko'rsating yoki o'zingizdagi audio fayl nomini yozing.
+3. Sahifaga kamida **1 ta `<video controls width="320">`** oynasi qo'shing va uning ostiga video haqida 1 gap izoh yozing. Tayyor videoni ishlatsangiz, `amaliyot/media/video.mp4` manzilini yozing.
+4. Video oynasiga tayyor poster rasmini muqova qilish uchun `poster="amaliyot/media/poster-audio-video.png"` atributini sinab ko'ring.
 
 ### "Yulduzcha" qo'shimcha topshiriq (ixtiyoriy)
 - `<audio>` tegiga `loop` atributini qo'shing.

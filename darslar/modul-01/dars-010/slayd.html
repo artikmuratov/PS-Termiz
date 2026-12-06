@@ -339,7 +339,7 @@
           <h3>&lt;audio&gt; — Musiqa pleyeri</h3>
           <p>Saytingizda qo'shiq yoki ovozli xabar eshittirish uchun ishlatiladi.</p>
           <pre><span class="tok-punc">&lt;</span><span class="tok-tag">audio</span> <span class="tok-attr">controls</span><span class="tok-punc">&gt;</span>
-  <span class="tok-punc">&lt;</span><span class="tok-tag">source</span> <span class="tok-attr">src</span><span class="tok-punc">=</span><span class="tok-str">"musiqa.mp3"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"audio/mpeg"</span><span class="tok-punc">&gt;</span>
+  <span class="tok-punc">&lt;</span><span class="tok-tag">source</span> <span class="tok-attr">src</span><span class="tok-punc">=</span><span class="tok-str">"media/audio.mp3"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"audio/mpeg"</span><span class="tok-punc">&gt;</span>
   <span class="tok-text">Brauzeringiz audio tegini qo'llab-quvvatlamaydi.</span>
 <span class="tok-punc">&lt;/</span><span class="tok-tag">audio</span><span class="tok-punc">&gt;</span></pre>
         </div>
@@ -347,7 +347,7 @@
           <h3>&lt;video&gt; — Kichik televizor</h3>
           <p>Saytingiz ichida film, multfilm yoki dars videosini ko'rsatadi.</p>
           <pre><span class="tok-punc">&lt;</span><span class="tok-tag">video</span> <span class="tok-attr">controls</span> <span class="tok-attr">width</span><span class="tok-punc">=</span><span class="tok-str">"320"</span> <span class="tok-attr">poster</span><span class="tok-punc">=</span><span class="tok-str">"rasm.jpg"</span><span class="tok-punc">&gt;</span>
-  <span class="tok-punc">&lt;</span><span class="tok-tag">source</span> <span class="tok-attr">src</span><span class="tok-punc">=</span><span class="tok-str">"video.mp4"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"video/mp4"</span><span class="tok-punc">&gt;</span>
+  <span class="tok-punc">&lt;</span><span class="tok-tag">source</span> <span class="tok-attr">src</span><span class="tok-punc">=</span><span class="tok-str">"media/video.mp4"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"video/mp4"</span><span class="tok-punc">&gt;</span>
   <span class="tok-text">Brauzeringiz video tegini qo'llab-quvvatlamaydi.</span>
 <span class="tok-punc">&lt;/</span><span class="tok-tag">video</span><span class="tok-punc">&gt;</span></pre>
         </div>
@@ -403,7 +403,7 @@
 
     <section class="slide">
       <span class="badge">Namuna • Rasm va video</span>
-      <h2>Multfilm avatarining salomlashuvi</h2>
+      <h2>Video namunasi</h2>
       <div class="grid-2">
         <div class="box">
           <h3>Poster uchun rasm</h3>
@@ -411,13 +411,13 @@
           <a class="media-link" href="amaliyot/media/poster-audio-video.png" target="_blank">Rasmni alohida ochish</a>
         </div>
         <div class="box">
-          <h3>10 soniyalik video</h3>
+          <h3>Video namunasi</h3>
           <video class="media-video" controls poster="amaliyot/media/poster-audio-video.png">
-            <source src="amaliyot/media/salomlashuv-10-soniya.mp4" type="video/mp4">
+            <source src="amaliyot/media/video.mp4" type="video/mp4">
             Brauzeringiz video faylni ocholmadi.
           </video>
-          <a class="media-link" href="amaliyot/media/salomlashuv-10-soniya.mp4" target="_blank">Videoni alohida ochish</a>
-          <p>10 soniyalik salomlashuvda avatar gapiradi. Play tugmasini bosib ko'ring va eshiting.</p>
+          <a class="media-link" href="amaliyot/media/video.mp4" target="_blank">Videoni alohida ochish</a>
+          <p>Video namunasi. Play tugmasini bosib ko'ring va eshiting.</p>
         </div>
       </div>
     </section>
@@ -550,7 +550,7 @@
       '<!-- Audio pleyer ochiladi -->',
       '<audio controls> <!-- Play/Pause tugmalari -->',
       '  <!-- Fayl manzili (src) va formati (type) -->',
-      '  <source src="media/namuna-ohang.wav" type="audio/wav">',
+      '  <source src="media/audio.mp3" type="audio/mpeg">',
       '  <!-- Fayl ochilmasa chiqadigan zaxira matn -->',
       '  Brauzer audio faylni ocholmasa, shu matn ko‘rinadi.',
       '</audio> <!-- Audio tegi yopiladi -->'
@@ -563,7 +563,7 @@
       '  poster="media/poster-audio-video.png">',
       '  <!-- controls: tugmalar | width: kenglik | poster: muqova -->',
       '  <!-- Video manzili (src) va MP4 formati (type) -->',
-      '  <source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">',
+      '  <source src="media/video.mp4" type="video/mp4">',
       '</video> <!-- Video tegi yopiladi -->'
     ];
     const youtubeCodeLines = [
@@ -678,8 +678,8 @@
         }
         if (line === 3) {
           source = document.createElement('source');
-          source.src = 'amaliyot/media/namuna-ohang.wav';
-          source.type = 'audio/wav';
+          source.src = 'amaliyot/media/audio.mp3';
+          source.type = 'audio/mpeg';
           audio.append(source);
           audio.load();
           status.textContent = 'Audio fayl ulandi. Play tugmasini bosing.';
@@ -816,11 +816,11 @@
         if (line === 4) video.poster = 'amaliyot/media/poster-audio-video.png';
         if (line === 7) {
           source = document.createElement('source');
-          source.src = 'amaliyot/media/salomlashuv-10-soniya.mp4';
+          source.src = 'amaliyot/media/video.mp4';
           source.type = 'video/mp4';
           video.append(source);
           video.load();
-          status.textContent = 'Video ulandi. Play tugmasini bosib salomlashuvni ko‘ring va eshiting.';
+          status.textContent = 'Video ulandi. Play tugmasini bosib videoni ko‘ring va eshiting.';
         }
         if (line === 8) status.textContent = 'Tayyor! Kod va video namunasi bir-biriga mos.';
       }

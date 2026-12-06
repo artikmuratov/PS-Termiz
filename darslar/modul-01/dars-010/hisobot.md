@@ -9,9 +9,9 @@
 - [Mustahkamlash darsi rejasi (2-kun, 45 daqiqa amaliyot)](./amaliy-dars-rejasi.md)
 - [Ma'ruza slaydi](./slayd.html)
 - [Amaliy mini-dastur (namuna)](./amaliyot/index.html)
-- [Namuna audio](./amaliyot/media/namuna-ohang.wav)
-- [Multfilm avatar rasmi](./amaliyot/media/avatar-salomlashuv.png)
-- [10 soniyalik salomlashuv videosi](./amaliyot/media/salomlashuv-10-soniya.mp4)
+- [Namuna audio](./amaliyot/media/audio.mp3)
+- [Video posteri rasmi](./amaliyot/media/poster-audio-video.png)
+- [video.mp4 namunasi](./amaliyot/media/video.mp4)
 - [Uyga vazifa](./uyga-vazifa.md)
 
 ## Git / GitHub holati

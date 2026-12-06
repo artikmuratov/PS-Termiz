@@ -24,7 +24,7 @@
   - *Tayyor misol (Namuna):* `index.html` dagi **"Namuna ohangi"** audio (`<audio controls>` + `<p>` tavsifi).
   - *Sening varianting:* O'quvchi namunaga qarab **"Sevimli o'yin/tabiat ovozi"** uchun o'z `<audio controls>` blokini va sarlavhasini yasaydi.
 - **2-daraja (O'rta — 12 daqiqa):**
-  - *Tayyor misol (Namuna):* avatar rasmi `poster` bo'lgan, `width="320"` o'lchamli 10 soniyalik salomlashuv videosi.
+  - *Tayyor misol (Namuna):* `poster-audio-video.png` rasmi `poster` bo'lgan, `width="320"` o'lchamli `video.mp4` namunasi.
   - *Sening varianting:* O'quvchi video oynasining kengligini (`width="360"`) va sarlavhasini o'zgartiradi. O'z videosi bo'lsa, `src` va `poster` manzillarini unga moslaydi.
 - **3-daraja ("Yulduzcha" — 8 daqiqa, tez bitirganlar uchun):**
   - *Tayyor misol (Namuna):* `loop` atributi bilan qayta boshlanadigan audio va uning ostidagi treklar ro'yxati.
