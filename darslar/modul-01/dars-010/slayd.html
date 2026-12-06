@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>010-dars: Audio va video</title>
   <style>
     :root {
@@ -131,6 +132,45 @@
     .live-demo-audio { width: min(100%, 440px); }
     .live-demo-video { width: 180px; height: 255px; object-fit: contain; background: #000; border-radius: 10px; }
     .live-demo-youtube { width: 100%; max-width: 400px; height: 225px; border: 0; border-radius: 10px; background: #000; }
+    .yt-file-fallback {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      height: 205px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      background: #000;
+      display: block;
+      text-decoration: none;
+    }
+    .yt-file-fallback img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; display: block; }
+    .yt-play-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(2, 6, 23, 0.35);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      padding: 12px;
+    }
+    .yt-play-icon {
+      width: 58px;
+      height: 40px;
+      border-radius: 12px;
+      background: #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
     .demo-status { min-height: 28px; font-size: 16px; color: var(--muted); }
     .demo-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--muted); font-size: 15px; }
     .live-slide { padding-top: 30px; padding-bottom: 30px; gap: 16px; }
@@ -436,10 +476,11 @@
               <span class="yt-dot" style="background:#34d399"></span>
               <span style="margin-left:6px">index.html — Brauzerdagi ko'rinishi</span>
             </div>
-            <div class="yt-browser-body">
+            <div class="yt-browser-body" id="ytSlide8Preview">
               <iframe
                 src="https://www.youtube.com/embed/dQw4w9WgXcQ"
                 title="YouTube video"
+                referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen>
               </iframe>
@@ -531,6 +572,7 @@
       '  height="240"',
       '  src="https://www.youtube.com/embed/dQw4w9WgXcQ"',
       '  title="Rick Astley - YouTube video"',
+      '  referrerpolicy="strict-origin-when-cross-origin"',
       '  allowfullscreen>',
       '</iframe> <!-- iframe tegi yopiladi -->'
     ];
@@ -692,20 +734,32 @@
         if (line === 3) status.textContent = 'Balandlik (height="240") belgilandi.';
         if (line === 4) {
           preview.replaceChildren();
-          frame = document.createElement('iframe');
-          frame.className = 'live-demo-youtube';
-          frame.src = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
-          frame.title = 'Rick Astley - YouTube video';
-          frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-          preview.append(frame);
-          status.textContent = 'YouTube embed manzili ulandi — Rick Astley videosi ochildi!';
+          if (window.location.protocol === 'file:') {
+            frame = createYoutubeFallback();
+            preview.append(frame);
+            status.textContent = 'Fayl file:// orqali ochilgani uchun (Error 153 oldini olish): jonli pleyer uchun Live Server (http://localhost) dan oching.';
+          } else {
+            frame = document.createElement('iframe');
+            frame.className = 'live-demo-youtube';
+            frame.src = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
+            frame.title = 'Rick Astley - YouTube video';
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            preview.append(frame);
+            status.textContent = 'YouTube embed manzili ulandi — Rick Astley videosi ochildi!';
+          }
         }
-        if (line === 6 && frame) {
+        if (line === 6) {
+          status.textContent = 'referrerpolicy="strict-origin-when-cross-origin" — Error 153 oldini oladi.';
+        }
+        if (line === 7 && frame && frame.tagName === 'IFRAME') {
           frame.allowFullscreen = true;
           status.textContent = 'allowfullscreen qo‘shildi — to‘liq ekran ham ishlaydi.';
         }
-        if (line === 7) {
-          status.textContent = 'Tayyor! Play tugmasini bosib videoni ko‘rishingiz mumkin.';
+        if (line === 8) {
+          status.textContent = window.location.protocol === 'file:'
+            ? 'Tayyor! Live Serverda (http://localhost) jonli pleyer ishlaydi; bu yerda bosib YouTube’da ochishingiz mumkin.'
+            : 'Tayyor! Play tugmasini bosib videoni ko‘rishingiz mumkin.';
         }
       }
 
@@ -818,20 +872,32 @@
         if (line === 3) status.textContent = 'Balandlik (height="240") belgilandi.';
         if (line === 4) {
           preview.replaceChildren();
-          frame = document.createElement('iframe');
-          frame.className = 'live-demo-youtube';
-          frame.src = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
-          frame.title = 'Rick Astley - YouTube video';
-          frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-          preview.append(frame);
-          status.textContent = 'YouTube embed manzili ulandi — Rick Astley videosi ochildi!';
+          if (window.location.protocol === 'file:') {
+            frame = createYoutubeFallback();
+            preview.append(frame);
+            status.textContent = 'Fayl file:// orqali ochilgani uchun (Error 153 oldini olish): jonli pleyer uchun Live Server (http://localhost) dan oching.';
+          } else {
+            frame = document.createElement('iframe');
+            frame.className = 'live-demo-youtube';
+            frame.src = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
+            frame.title = 'Rick Astley - YouTube video';
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            preview.append(frame);
+            status.textContent = 'YouTube embed manzili ulandi — Rick Astley videosi ochildi!';
+          }
         }
-        if (line === 6 && frame) {
+        if (line === 6) {
+          status.textContent = 'referrerpolicy="strict-origin-when-cross-origin" — Error 153 oldini oladi.';
+        }
+        if (line === 7 && frame && frame.tagName === 'IFRAME') {
           frame.allowFullscreen = true;
           status.textContent = 'allowfullscreen qo‘shildi — to‘liq ekran ham ishlaydi.';
         }
-        if (line === 7) {
-          status.textContent = 'Tayyor! Play tugmasini bosib videoni ko‘rishingiz mumkin.';
+        if (line === 8) {
+          status.textContent = window.location.protocol === 'file:'
+            ? 'Tayyor! Live Serverda (http://localhost) jonli pleyer ishlaydi; bu yerda bosib YouTube’da ochishingiz mumkin.'
+            : 'Tayyor! Play tugmasini bosib videoni ko‘rishingiz mumkin.';
         }
       }
 
@@ -908,6 +974,27 @@
     }
     function closeLightbox() {
       document.getElementById('imgLightbox').classList.remove('open');
+    }
+
+    function createYoutubeFallback() {
+      const link = document.createElement('a');
+      link.className = 'yt-file-fallback';
+      link.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.innerHTML = `
+        <img src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Rick Astley — Never Gonna Give You Up" />
+        <div class="yt-play-badge">
+          <div class="yt-play-icon">▶</div>
+          <span>Rick Astley — YouTube’da ochish<br><small style="font-weight:400;color:#cbd5e1">(Jonli iframe uchun Live Server / localhost dan oching)</small></span>
+        </div>
+      `;
+      return link;
+    }
+
+    if (window.location.protocol === 'file:') {
+      const s8 = document.getElementById('ytSlide8Preview');
+      if (s8) s8.replaceChildren(createYoutubeFallback());
     }
 
     show(getSlideFromUrl());
