@@ -175,6 +175,99 @@
       text-underline-offset: 4px;
     }
     a:hover { color: var(--ok); }
+    .yt-slide { padding-top: 28px; padding-bottom: 24px; gap: 14px; }
+    .yt-slide .grid-2 { align-items: stretch; gap: 18px; }
+    .yt-slide .box { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .yt-slide .box h3 { margin-bottom: 2px; font-size: 20px; }
+    .yt-slide .box > p { font-size: 17px; line-height: 1.35; color: #cbd5e1; }
+    .yt-steps { display: flex; flex-direction: column; gap: 10px; }
+    .yt-step {
+      display: grid;
+      grid-template-columns: 1fr 165px;
+      gap: 12px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .yt-step-text { font-size: 16px; line-height: 1.35; color: #e2e8f0; }
+    .yt-step-num {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .yt-thumb {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: block;
+    }
+    .yt-thumb:hover { transform: scale(1.03); border-color: var(--accent); }
+    .yt-browser-mock {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .yt-browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .yt-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .yt-browser-body { padding: 10px; display: flex; justify-content: center; background: #020617; }
+    .yt-browser-body iframe {
+      width: 100%;
+      max-width: 360px;
+      height: 185px;
+      border: 0;
+      border-radius: 8px;
+    }
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    .img-lightbox.open { display: flex; }
+    .img-lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+    .img-lightbox-caption {
+      position: fixed;
+      bottom: 22px;
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      font-size: 16px;
+    }
   </style>
 </head>
 <body>
@@ -298,30 +391,62 @@
       <div class="tip">Eslatma: Internetdan musiqa/video olayotganda mualliflik huquqiga e'tibor bering!</div>
     </section>
 
-    <section class="slide">
+    <section class="slide yt-slide">
       <span class="badge">Qo'shimcha • YouTube va &lt;iframe&gt;</span>
       <h2>YouTube videosini sahifaga joylash</h2>
       <div class="grid-2">
         <div class="box">
           <h3>&lt;iframe&gt; — Boshqa saytga deraza</h3>
-          <p>Videoni kompyuterga yuklab olmasdan, YouTube’dagi videoni to'g'ridan-to'g'ri sahifada ko'rsatadi.</p>
-          <ul style="margin-top: 12px; font-size: 20px;">
-            <li>YouTube’da video ostidan <strong>Share (Ulashish)</strong> ni bosing.</li>
-            <li><strong>Embed (&lt;/&gt;)</strong> tugmasini tanlab kodni nusxalang.</li>
-            <li>Kodni HTML sahifangizga joylashtiring.</li>
-          </ul>
+          <p>Videoni yuklab olmasdan, YouTube’dagi videoni to'g'ridan-to'g'ri sahifada ko'rsatadi (kattalashtirish uchun rasmga bosing).</p>
+          <div class="yt-steps">
+            <div class="yt-step">
+              <div class="yt-step-text">
+                <span class="yt-step-num">1-qadam</span><br />
+                YouTube’da video ostidan <strong>Share (Ulashish)</strong> tugmasini bosing.
+              </div>
+              <img class="yt-thumb" src="rasmlar/youtube-share.png" alt="YouTube video ostidagi Share tugmasi" onclick="openLightbox(this)" />
+            </div>
+            <div class="yt-step">
+              <div class="yt-step-text">
+                <span class="yt-step-num">2-qadam</span><br />
+                Ochilgan oynadan <strong>Embed (&lt;/&gt;)</strong> tugmasini tanlang.
+              </div>
+              <img class="yt-thumb" src="rasmlar/youtube-embed-tugma.png" alt="Share oynasidagi Embed tugmasi" onclick="openLightbox(this)" />
+            </div>
+            <div class="yt-step">
+              <div class="yt-step-text">
+                <span class="yt-step-num">3-qadam</span><br />
+                <code>&lt;iframe&gt;</code> kodini <strong>Copy</strong> qilib HTML sahifangizga joylang.
+              </div>
+              <img class="yt-thumb" src="rasmlar/youtube-embed-kod.png" alt="Embed Video oynasidagi iframe kodi va Copy tugmasi" onclick="openLightbox(this)" />
+            </div>
+          </div>
         </div>
         <div class="box">
-          <h3>Namuna kodi</h3>
-          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">iframe</span>
-  <span class="tok-attr">width</span><span class="tok-punc">=</span><span class="tok-str">"420"</span> <span class="tok-attr">height</span><span class="tok-punc">=</span><span class="tok-str">"240"</span>
+          <h3>Namuna kodi va HTML sahifadagi ko'rinishi</h3>
+          <pre style="margin-top: 2px; padding: 10px 12px; font-size: 14px;"><span class="tok-punc">&lt;</span><span class="tok-tag">iframe</span> <span class="tok-attr">width</span><span class="tok-punc">=</span><span class="tok-str">"420"</span> <span class="tok-attr">height</span><span class="tok-punc">=</span><span class="tok-str">"240"</span>
   <span class="tok-attr">src</span><span class="tok-punc">=</span><span class="tok-str">"https://www.youtube.com/embed/dQw4w9WgXcQ"</span>
-  <span class="tok-attr">title</span><span class="tok-punc">=</span><span class="tok-str">"YouTube video"</span>
-  <span class="tok-attr">allowfullscreen</span><span class="tok-punc">&gt;</span>
+  <span class="tok-attr">title</span><span class="tok-punc">=</span><span class="tok-str">"YouTube video"</span> <span class="tok-attr">allowfullscreen</span><span class="tok-punc">&gt;</span>
 <span class="tok-punc">&lt;/</span><span class="tok-tag">iframe</span><span class="tok-punc">&gt;</span></pre>
+          <div class="yt-browser-mock">
+            <div class="yt-browser-bar">
+              <span class="yt-dot" style="background:#ef4444"></span>
+              <span class="yt-dot" style="background:#fbbf24"></span>
+              <span class="yt-dot" style="background:#34d399"></span>
+              <span style="margin-left:6px">index.html — Brauzerdagi ko'rinishi</span>
+            </div>
+            <div class="yt-browser-body">
+              <iframe
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                title="YouTube video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="tip warn"><strong>Eslatma:</strong> Oddiy <code>watch?v=...</code> havolasi emas, aynan <code>/embed/...</code> manzili ishlaydi!</div>
+      <div class="tip warn" style="padding: 10px 16px; font-size: 18px;"><strong>Eslatma:</strong> Oddiy <code>watch?v=...</code> havolasi emas, aynan <code>/embed/...</code> manzili ishlaydi!</div>
     </section>
 
     <section class="slide">
@@ -335,6 +460,11 @@
       </ul>
       <div class="tip">Keyingi darsda: Foydalanuvchi ism-familiyasini kiritadigan <strong>Formalar</strong> yasaymiz!</div>
     </section>
+  </div>
+
+  <div class="img-lightbox" id="imgLightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="img-lightbox-caption" id="lightboxCaption"></div>
   </div>
 
   <div class="controls">
@@ -603,6 +733,17 @@
       if (e.key === 'ArrowRight' || e.key === ' ') next();
       if (e.key === 'ArrowLeft') prev();
     });
+    function openLightbox(img) {
+      const box = document.getElementById('imgLightbox');
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxImg').alt = img.alt;
+      document.getElementById('lightboxCaption').textContent = img.alt;
+      box.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('imgLightbox').classList.remove('open');
+    }
+
     show(getSlideFromUrl());
   </script>
 </body>
