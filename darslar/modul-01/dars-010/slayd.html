@@ -104,7 +104,16 @@
       border-radius: 12px;
       margin: 8px auto 14px;
     }
-    .media-video { display: block; width: 180px; max-height: 320px; margin: 8px auto 14px; }
+    .media-video {
+      display: block;
+      width: min(100%, 460px);
+      height: auto;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #000;
+      margin: 8px auto 14px;
+    }
     .media-link { display: block; text-align: center; font-size: 17px; }
     .live-layout {
       display: grid;
