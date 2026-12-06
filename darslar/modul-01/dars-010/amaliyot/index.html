@@ -3,87 +3,229 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mening media sahifam</title>
+  <meta name="description" content="10-dars amaliyoti: audio, video va YouTube videosini HTML orqali sahifaga joylash.">
+  <title>Mening media sahifam — 10-dars</title>
   <style>
+    :root {
+      color-scheme: light;
+      --ink: #172554;
+      --muted: #53627a;
+      --blue: #2563eb;
+      --cyan: #06b6d4;
+      --line: #dbeafe;
+      --panel: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 24px;
-      background-color: #eef6ff;
-      color: #24324a;
-      font-family: Arial, sans-serif;
+      padding: 28px 18px 40px;
+      color: var(--ink);
+      background: linear-gradient(145deg, #eff6ff 0%, #f8fbff 45%, #ecfeff 100%);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
     }
 
-    main {
-      max-width: 700px;
-      margin: 0 auto;
-    }
+    main { width: min(1100px, 100%); margin: 0 auto; }
 
-    header {
-      padding: 24px;
-      background-color: #264653;
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 58px);
       color: white;
-      text-align: center;
+      background: linear-gradient(120deg, #172554, #1d4ed8 60%, #0891b2);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px #1e40af30;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -55px;
+      bottom: -105px;
+      width: 290px;
+      height: 290px;
+      content: "";
+      border: 34px solid #ffffff20;
+      border-radius: 50%;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 12px;
+      color: #cffafe;
+      background: #ffffff18;
+      border: 1px solid #ffffff30;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    h1 { margin: 18px 0 8px; font-size: clamp(34px, 7vw, 58px); line-height: 1.05; }
+    .hero p { max-width: 620px; margin: 0; color: #e0f2fe; font-size: clamp(16px, 2.5vw, 19px); line-height: 1.6; }
+
+    .section-heading { margin: 34px 2px 16px; }
+    .section-heading h2 { margin: 0 0 5px; font-size: 24px; }
+    .section-heading p { margin: 0; color: var(--muted); }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 10px 26px #1e3a8a0d;
+    }
+
+    .card-top { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .icon { display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; background: #eff6ff; border-radius: 14px; font-size: 22px; }
+    .eyebrow { margin: 0 0 3px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    h3 { margin: 0; font-size: 21px; }
+    .card p { color: var(--muted); line-height: 1.55; }
+
+    audio { display: block; width: 100%; margin-top: 18px; }
+
+    video {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      margin-top: 18px;
+      background: #0f172a;
       border-radius: 16px;
+      object-fit: contain;
     }
 
-    section {
-      margin-top: 20px;
-      padding: 20px;
-      background-color: white;
-      border: 2px solid #d7e7f5;
-      border-radius: 14px;
+    .youtube-card { grid-column: 1 / -1; }
+
+    .video-frame {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 18px;
+      background: #0f172a;
+      border-radius: 16px;
+      aspect-ratio: 16 / 9;
     }
 
-    h1, h2 {
-      margin-top: 0;
+    iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      color: #164e63;
+      background: #ecfeff;
+      border-left: 4px solid var(--cyan);
+      border-radius: 12px;
+      line-height: 1.55;
     }
 
-    h2 {
-      color: #176b87;
+    .task {
+      margin-top: 24px;
+      padding: 22px;
+      background: #fff;
+      border: 1px dashed #93c5fd;
+      border-radius: 20px;
     }
 
-    audio, video {
-      max-width: 100%;
-    }
+    .task h2 { margin: 0 0 10px; font-size: 21px; }
+    .task ol { margin: 0; padding-left: 22px; color: #334155; line-height: 1.8; }
+    code { padding: 2px 6px; color: #1d4ed8; background: #eff6ff; border-radius: 6px; }
 
-    .izoh {
-      margin-top: 10px;
-      color: #53627a;
-    }
+    footer { padding: 24px 8px 0; color: var(--muted); text-align: center; font-size: 14px; }
 
-    footer {
-      padding: 16px;
-      color: #53627a;
-      text-align: center;
+    @media (max-width: 700px) {
+      body { padding: 16px 12px 28px; }
+      .hero { border-radius: 22px; }
+      .media-grid { grid-template-columns: 1fr; }
+      .youtube-card { grid-column: auto; }
+      .card { padding: 18px; }
     }
   </style>
 </head>
 <body>
   <main>
-    <header>
+    <header class="hero">
+      <span class="badge">10-DARS · HTML MEDIA</span>
       <h1>Mening media sahifam</h1>
-      <p>Bu sahifada audio va videoni boshqarib ko‘r!</p>
+      <p>Bugun sahifaga musiqa, video va YouTube lavhasini joylaymiz. Har bir pleyerning boshqaruv tugmalarini sinab ko‘r!</p>
     </header>
 
-    <section>
-      <h2>🎵 Mening ohangim</h2>
-      <p>Namuna ohangini eshitish uchun pleyerdagi tugmani bos.</p>
-      <audio controls>
-        <source src="media/audio.mp3" type="audio/mpeg">
-        Brauzeringiz audio faylni ocholmadi.
-      </audio>
+    <div class="section-heading">
+      <h2>Media pleyerlar</h2>
+      <p>Audio va video fayllar shu darsning <code>media</code> papkasidan olinadi.</p>
+    </div>
+
+    <div class="media-grid">
+      <section class="card">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">🎵</span>
+          <div>
+            <p class="eyebrow">1-qism · audio</p>
+            <h3>Namuna ohangi</h3>
+          </div>
+        </div>
+        <p><code>&lt;audio&gt;</code> musiqani sahifada eshittiradi. Play tugmasini bosib tingla.</p>
+        <audio controls>
+          <source src="media/audio.mp3" type="audio/mpeg">
+          Brauzeringiz audio faylni ocholmadi.
+        </audio>
+      </section>
+
+      <section class="card">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">🎬</span>
+          <div>
+            <p class="eyebrow">2-qism · video</p>
+            <h3>Mahalliy video</h3>
+          </div>
+        </div>
+        <p><code>&lt;video&gt;</code> kompyuterdagi video faylni ko‘rsatadi. Muqova rasmi Play bosilguncha turadi.</p>
+        <video controls width="640" poster="media/poster-audio-video.png">
+          <source src="media/video.mp4" type="video/mp4">
+          Brauzeringiz video faylni ocholmadi.
+        </video>
+      </section>
+
+      <section class="card youtube-card">
+        <div class="card-top">
+          <span class="icon" aria-hidden="true">▶️</span>
+          <div>
+            <p class="eyebrow">3-qism · iframe</p>
+            <h3>YouTube videosi</h3>
+          </div>
+        </div>
+        <p><code>&lt;iframe&gt;</code> boshqa saytdagi videoni sahifamiz ichida ko‘rsatadi. Bu video YouTube’dan ochiladi.</p>
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
+            title="Rick Astley — YouTube videosi"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="note">YouTube oynasi ko‘rinmasa, internetga ulanganingni tekshir. YouTube videosini yuklab olish shart emas — <code>iframe</code> uni sahifada ochadi.</div>
+      </section>
+    </div>
+
+    <section class="task">
+      <h2>🧩 Endi o‘zing sinab ko‘r</h2>
+      <ol>
+        <li>Audio sarlavhasini o‘zing yoqtirgan nomga almashtir.</li>
+        <li>Video kengligini o‘zgartirib, poster rasmini ko‘r.</li>
+        <li>YouTube kodi ichidan <code>title</code>ni top. So‘ng ustoz bilan <code>src</code> manzilini boshqa video uchun almashtir.</li>
+      </ol>
     </section>
 
-    <section>
-      <h2>👋 Video namunasi</h2>
-      <video controls width="320" poster="media/poster-audio-video.png">
-        <source src="media/video.mp4" type="video/mp4">
-        Brauzeringiz video faylni ocholmadi.
-      </video>
-      <p class="izoh">Video namunasi. video mazmuni ekranda ko‘rinadi.</p>
-    </section>
-
-    <footer>🎨 Ranglarni o‘zgartirib, o‘zingga yoqqan ko‘rinishni top!</footer>
+    <footer>Audio uchun <code>&lt;audio&gt;</code>, fayldagi video uchun <code>&lt;video&gt;</code>, YouTube uchun <code>&lt;iframe&gt;</code>.</footer>
   </main>
 </body>
 </html>
