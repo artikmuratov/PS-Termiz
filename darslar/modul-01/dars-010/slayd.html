@@ -97,9 +97,10 @@
     .warn { border-left: 4px solid var(--warn); }
     .media-preview {
       display: block;
-      width: 180px;
+      width: min(100%, 460px);
+      height: auto;
       max-height: 320px;
-      object-fit: cover;
+      object-fit: contain;
       border-radius: 12px;
       margin: 8px auto 14px;
     }
@@ -406,12 +407,12 @@
       <div class="grid-2">
         <div class="box">
           <h3>Poster uchun rasm</h3>
-          <img class="media-preview" src="amaliyot/media/avatar-salomlashuv.png" alt="Salom berayotgan multfilm avatari">
-          <a class="media-link" href="amaliyot/media/avatar-salomlashuv.png" target="_blank">Rasmni alohida ochish</a>
+          <img class="media-preview" src="amaliyot/media/poster-audio-video.png" alt="10-dars: Audio va video uchun poster rasmi">
+          <a class="media-link" href="amaliyot/media/poster-audio-video.png" target="_blank">Rasmni alohida ochish</a>
         </div>
         <div class="box">
           <h3>10 soniyalik video</h3>
-          <video class="media-video" controls poster="amaliyot/media/avatar-salomlashuv.png">
+          <video class="media-video" controls poster="amaliyot/media/poster-audio-video.png">
             <source src="amaliyot/media/salomlashuv-10-soniya.mp4" type="video/mp4">
             Brauzeringiz video faylni ocholmadi.
           </video>
@@ -559,7 +560,7 @@
       '<video',
       '  controls',
       '  width="320"',
-      '  poster="media/avatar-salomlashuv.png">',
+      '  poster="media/poster-audio-video.png">',
       '  <!-- controls: tugmalar | width: kenglik | poster: muqova -->',
       '  <!-- Video manzili (src) va MP4 formati (type) -->',
       '  <source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">',
@@ -812,7 +813,7 @@
         }
         if (line === 2) video.controls = true;
         if (line === 3) video.setAttribute('width', '320');
-        if (line === 4) video.poster = 'amaliyot/media/avatar-salomlashuv.png';
+        if (line === 4) video.poster = 'amaliyot/media/poster-audio-video.png';
         if (line === 7) {
           source = document.createElement('source');
           source.src = 'amaliyot/media/salomlashuv-10-soniya.mp4';
