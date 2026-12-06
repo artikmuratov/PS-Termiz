@@ -130,6 +130,7 @@
     .live-preview p { font-size: 17px; }
     .live-demo-audio { width: min(100%, 440px); }
     .live-demo-video { width: 180px; height: 255px; object-fit: contain; background: #000; border-radius: 10px; }
+    .live-demo-youtube { width: 100%; max-width: 400px; height: 225px; border: 0; border-radius: 10px; background: #000; }
     .demo-status { min-height: 28px; font-size: 16px; color: var(--muted); }
     .demo-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--muted); font-size: 15px; }
     .live-slide { padding-top: 30px; padding-bottom: 30px; gap: 16px; }
@@ -449,6 +450,28 @@
       <div class="tip warn" style="padding: 10px 16px; font-size: 18px;"><strong>Eslatma:</strong> Oddiy <code>watch?v=...</code> havolasi emas, aynan <code>/embed/...</code> manzili ishlaydi!</div>
     </section>
 
+    <section class="slide live-slide">
+      <span class="badge">9-sahifa • YouTube kodi va jonli natija</span>
+      <h2>YouTube embed kodi yoziladi — video ham chiqadi</h2>
+      <div class="live-layout">
+        <div class="box live-panel">
+          <div class="demo-toolbar">
+            <span>HTML · amaliyot/index.html</span>
+            <span><button type="button" onclick="startYoutubeCodeDemo()">↻ Qayta ko'rsat</button> <strong>● LIVE</strong></span>
+          </div>
+          <pre class="live-code"><code id="animatedYoutubeCode" aria-live="polite"></code></pre>
+        </div>
+        <div class="box live-panel">
+          <h3>Brauzer oynasi</h3>
+          <div class="live-preview" id="animatedYoutubePreview" aria-live="polite">
+            <p>Kod yozilishi bilan Rick Astley videosi shu yerda paydo bo'ladi.</p>
+          </div>
+          <p class="demo-status" id="youtubeDemoStatus">Kod yozilishini kuzating, so'ng Play tugmasini bosing.</p>
+        </div>
+      </div>
+      <div class="tip">Chap tomonda <code>&lt;iframe&gt;</code> kodi qator-qator yoziladi; o'ng tomonda esa YouTube pleyeri shu kodga mos ravishda ochiladi.</div>
+    </section>
+
     <section class="slide">
       <span class="badge">42–45 daqiqa • Yakun</span>
       <h2>Bugun nimalarni o'rgandik?</h2>
@@ -480,6 +503,7 @@
     let idx = 0;
     let audioCodeTimer = null;
     let videoCodeTimer = null;
+    let youtubeCodeTimer = null;
     const audioCodeLines = [
       '<!-- Audio pleyer ochiladi -->',
       '<audio controls> <!-- Play/Pause tugmalari -->',
@@ -499,6 +523,16 @@
       '  <!-- Video manzili (src) va MP4 formati (type) -->',
       '  <source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">',
       '</video> <!-- Video tegi yopiladi -->'
+    ];
+    const youtubeCodeLines = [
+      '<!-- YouTube videosini sahifaga joylash -->',
+      '<iframe',
+      '  width="420"',
+      '  height="240"',
+      '  src="https://www.youtube.com/embed/dQw4w9WgXcQ"',
+      '  title="Rick Astley - YouTube video"',
+      '  allowfullscreen>',
+      '</iframe> <!-- iframe tegi yopiladi -->'
     ];
 
     function escapeHtml(str) {
@@ -632,6 +666,71 @@
       typeNextCharacter();
     }
 
+    function startYoutubeCodeDemo() {
+      const codeBox = document.getElementById('animatedYoutubeCode');
+      const preview = document.getElementById('animatedYoutubePreview');
+      const status = document.getElementById('youtubeDemoStatus');
+      if (!codeBox || !preview || !status) return;
+
+      clearTimeout(youtubeCodeTimer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p>Kod yozilishini kutyapti...</p>';
+      status.textContent = 'Har bir tayyor qator o‘ng tomondagi oynaga qo‘shiladi.';
+
+      let lineIndex = 0;
+      let charIndex = 0;
+      let typedCode = '';
+      let frame = null;
+
+      function updatePreview(line) {
+        if (line === 1) {
+          preview.replaceChildren();
+          preview.innerHTML = '<p><code>&lt;iframe&gt;</code> derazasi tayyorlanmoqda...</p>';
+          status.textContent = 'Sahifada tashqi sayt uchun bo‘sh deraza ochildi.';
+        }
+        if (line === 2) status.textContent = 'Kenglik (width="420") belgilandi.';
+        if (line === 3) status.textContent = 'Balandlik (height="240") belgilandi.';
+        if (line === 4) {
+          preview.replaceChildren();
+          frame = document.createElement('iframe');
+          frame.className = 'live-demo-youtube';
+          frame.src = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
+          frame.title = 'Rick Astley - YouTube video';
+          frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          preview.append(frame);
+          status.textContent = 'YouTube embed manzili ulandi — Rick Astley videosi ochildi!';
+        }
+        if (line === 6 && frame) {
+          frame.allowFullscreen = true;
+          status.textContent = 'allowfullscreen qo‘shildi — to‘liq ekran ham ishlaydi.';
+        }
+        if (line === 7) {
+          status.textContent = 'Tayyor! Play tugmasini bosib videoni ko‘rishingiz mumkin.';
+        }
+      }
+
+      function typeNextCharacter() {
+        if (lineIndex >= youtubeCodeLines.length) return;
+        const line = youtubeCodeLines[lineIndex];
+        if (charIndex < line.length) {
+          typedCode += line[charIndex];
+          codeBox.innerHTML = highlightHtml(typedCode);
+          charIndex += 1;
+          youtubeCodeTimer = setTimeout(typeNextCharacter, 22);
+          return;
+        }
+
+        updatePreview(lineIndex);
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
+        lineIndex += 1;
+        charIndex = 0;
+        youtubeCodeTimer = setTimeout(typeNextCharacter, 180);
+      }
+
+      typeNextCharacter();
+    }
+
     function startVideoCodeDemo() {
       const codeBox = document.getElementById('animatedVideoCode');
       const preview = document.getElementById('animatedVideoPreview');
@@ -693,6 +792,71 @@
       typeNextCharacter();
     }
 
+    function startYoutubeCodeDemo() {
+      const codeBox = document.getElementById('animatedYoutubeCode');
+      const preview = document.getElementById('animatedYoutubePreview');
+      const status = document.getElementById('youtubeDemoStatus');
+      if (!codeBox || !preview || !status) return;
+
+      clearTimeout(youtubeCodeTimer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p>Kod yozilishini kutyapti...</p>';
+      status.textContent = 'Har bir tayyor qator o‘ng tomondagi oynaga qo‘shiladi.';
+
+      let lineIndex = 0;
+      let charIndex = 0;
+      let typedCode = '';
+      let frame = null;
+
+      function updatePreview(line) {
+        if (line === 1) {
+          preview.replaceChildren();
+          preview.innerHTML = '<p><code>&lt;iframe&gt;</code> derazasi tayyorlanmoqda...</p>';
+          status.textContent = 'Sahifada tashqi sayt uchun bo‘sh deraza ochildi.';
+        }
+        if (line === 2) status.textContent = 'Kenglik (width="420") belgilandi.';
+        if (line === 3) status.textContent = 'Balandlik (height="240") belgilandi.';
+        if (line === 4) {
+          preview.replaceChildren();
+          frame = document.createElement('iframe');
+          frame.className = 'live-demo-youtube';
+          frame.src = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
+          frame.title = 'Rick Astley - YouTube video';
+          frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          preview.append(frame);
+          status.textContent = 'YouTube embed manzili ulandi — Rick Astley videosi ochildi!';
+        }
+        if (line === 6 && frame) {
+          frame.allowFullscreen = true;
+          status.textContent = 'allowfullscreen qo‘shildi — to‘liq ekran ham ishlaydi.';
+        }
+        if (line === 7) {
+          status.textContent = 'Tayyor! Play tugmasini bosib videoni ko‘rishingiz mumkin.';
+        }
+      }
+
+      function typeNextCharacter() {
+        if (lineIndex >= youtubeCodeLines.length) return;
+        const line = youtubeCodeLines[lineIndex];
+        if (charIndex < line.length) {
+          typedCode += line[charIndex];
+          codeBox.innerHTML = highlightHtml(typedCode);
+          charIndex += 1;
+          youtubeCodeTimer = setTimeout(typeNextCharacter, 22);
+          return;
+        }
+
+        updatePreview(lineIndex);
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
+        lineIndex += 1;
+        charIndex = 0;
+        youtubeCodeTimer = setTimeout(typeNextCharacter, 180);
+      }
+
+      typeNextCharacter();
+    }
+
     function getSlideFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const raw = Number.parseInt(params.get('sahifa') ?? params.get('slide') ?? '1', 10);
@@ -703,6 +867,7 @@
     function show(n, syncHistory = true) {
       clearTimeout(audioCodeTimer);
       clearTimeout(videoCodeTimer);
+      clearTimeout(youtubeCodeTimer);
       slides[idx].classList.remove('active');
       idx = (n + slides.length) % slides.length;
       slides[idx].classList.add('active');
@@ -721,6 +886,7 @@
       }
       if (idx === 3) startAudioCodeDemo();
       if (idx === 4) startVideoCodeDemo();
+      if (idx === 8) startYoutubeCodeDemo();
     }
     const next = () => show(idx + 1);
     const prev = () => show(idx - 1);
