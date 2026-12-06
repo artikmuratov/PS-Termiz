@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mening mini-telekanalim — 10-dars (2-amaliyot)</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: #f3effc;
+      color: #26233d;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 26px;
+      color: white;
+      background: linear-gradient(120deg, #5b3cc4, #c94b8c);
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 32px; }
+    header p { margin: 0; line-height: 1.5; }
+
+    section {
+      margin-top: 18px;
+      padding: 20px;
+      background-color: white;
+      border: 1px solid #dfd7f7;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px #26233d12;
+    }
+
+    h2 { margin: 0 0 8px; color: #5234b5; font-size: 22px; }
+    p { line-height: 1.55; }
+
+    audio, video {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    video {
+      background-color: #1a162b;
+      border-radius: 10px;
+    }
+
+    .youtube-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 10px;
+    }
+
+    .note {
+      padding: 12px;
+      background-color: #f0ebff;
+      border-left: 4px solid #6f4ce0;
+      border-radius: 8px;
+    }
+
+    .task { background-color: #fff8e6; border-color: #f1d898; }
+    .task h2 { color: #8c6209; }
+    .task ol { padding-left: 22px; line-height: 1.8; }
+
+    footer {
+      padding: 18px 4px 4px;
+      color: #625d7a;
+      text-align: center;
+    }
+
+    a { color: #5234b5; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p><strong>10-DARS · 2-KUN AMALIYOT NAMUNASI</strong></p>
+      <h1>Mening mini-telekanalim</h1>
+      <p>Kanalning kirish musiqasi, boshlovchi salomlashuvi va asosiy ko‘rsatuvi.</p>
+    </header>
+
+    <section>
+      <h2>1. Kanal jingli — kirish musiqasi</h2>
+      <p>Har bir telekanal qisqa musiqa bilan boshlanadi. Play tugmasini bosib kanalimiz jinglini tingla.</p>
+      <audio controls>
+        <source src="media/namuna-ohang.wav" type="audio/wav">
+        Brauzeringiz audio faylni ocholmadi.
+      </audio>
+    </section>
+
+    <section>
+      <h2>2. Boshlovchi salomlashuvi — 10 soniyalik video</h2>
+      <p>Bu qismda boshlovchi tomoshabinlar bilan salomlashadi. Muqova rasmi <code>poster</code> orqali qo‘yilgan.</p>
+      <video controls width="640" poster="media/avatar-salomlashuv.png">
+        <source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">
+        Brauzeringiz video faylni ocholmadi.
+      </video>
+    </section>
+
+    <section>
+      <h2>3. Asosiy ko‘rsatuv — YouTube efiri</h2>
+      <p><code>&lt;iframe&gt;</code> yordamida internetdagi sevimli videomizni kanalimizga joyladik.</p>
+      <iframe
+        class="youtube-video"
+        src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
+        title="Mini-telekanal ko‘rsatuvi"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+      <p class="note">Eslatma: jingl va salomlashuv videosi kompyuterdan, YouTube ko‘rsatuvi esa internetdan ochiladi.</p>
+    </section>
+
+    <section class="task">
+      <h2>Endi navbat senga!</h2>
+      <ol>
+        <li><code>starter.html</code> faylini ochib, o‘z mini-telekanalingga nom ber.</li>
+        <li>Kanal jingli uchun <code>&lt;audio&gt;</code>, salomlashuv uchun <code>&lt;video&gt;</code> teglarini yoz.</li>
+        <li>Oxirida <code>&lt;iframe&gt;</code> bilan YouTube ko‘rsatuvini ulab, ranglarni o‘zingga mosla.</li>
+      </ol>
+      <p><a href="starter.html">Starter shablonni ochish</a> | <a href="index.html">1-kun namunasiga qaytish</a></p>
+    </section>
+
+    <footer>Mini-TV loyihasi · <code>&lt;audio&gt;</code> + <code>&lt;video&gt;</code> + <code>&lt;iframe&gt;</code></footer>
+  </main>
+</body>
+</html>

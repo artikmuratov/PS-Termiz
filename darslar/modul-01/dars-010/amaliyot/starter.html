@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2-amaliy mashq — Mening sevimli mavzuim</title>
+  <title>Mening mini-telekanalim — 2-amaliy mashq</title>
   <style>
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
       padding: 18px;
-      background-color: #eef5ff;
-      color: #26364f;
+      background-color: #f3effc;
+      color: #26233d;
       font-family: Arial, sans-serif;
     }
 
@@ -20,7 +20,7 @@
     header {
       padding: 24px;
       color: white;
-      background: linear-gradient(120deg, #3568c8, #169c9a);
+      background: linear-gradient(120deg, #5b3cc4, #c94b8c);
       border-radius: 16px;
       text-align: center;
     }
@@ -32,83 +32,73 @@
       margin-top: 16px;
       padding: 18px;
       background-color: white;
-      border: 1px solid #cbdcf5;
+      border: 1px solid #dfd7f7;
       border-radius: 14px;
     }
 
-    h2 { margin: 0 0 8px; color: #2857a7; font-size: 21px; }
+    h2 { margin: 0 0 8px; color: #5234b5; font-size: 21px; }
     p { line-height: 1.55; }
     audio, video, iframe { display: block; width: 100%; margin-top: 12px; }
-    video { background-color: #18243a; border-radius: 10px; }
+    video { background-color: #1a162b; border-radius: 10px; }
     iframe { height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
 
-    .example { border-left: 5px solid #4c83d8; }
-    .todo { background-color: #fff9e8; border-style: dashed; border-color: #e8ca72; }
-    .todo h2 { color: #795b0c; }
+    .todo {
+      background-color: #fff9e8;
+      border: 2px dashed #e6c667;
+    }
+    .todo h2 { color: #7e5c0a; }
+    .hint {
+      padding: 10px 12px;
+      background-color: #f4efff;
+      border-left: 4px solid #6f4ce0;
+      border-radius: 8px;
+      font-size: 14px;
+    }
 
-    footer { margin-top: 18px; color: #5d6b80; text-align: center; }
-    a { color: #2458ad; }
+    footer { margin-top: 18px; color: #625d7a; text-align: center; }
+    a { color: #5234b5; }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <p><strong>10-DARS · 2-AMALIY MASHQ</strong></p>
-      <h1>Mening sevimli mavzuim</h1>
-      <p>O‘zing yoqtirgan mavzuni tanla: tabiat, o‘yin, sport yoki kosmos.</p>
+      <p><strong>10-DARS · 2-KUN AMALIYOT</strong></p>
+      <!-- TOPSHIRIQ (Oson): h1 ichiga o‘z kanaling nomini yoz (masalan: "Kosmos TV" yoki "O‘yinlar kanali") -->
+      <h1>Mening mini-telekanalim</h1>
+      <p>Bu yerga kanaling haqida bir jumla yoz.</p>
     </header>
 
-    <section class="example">
-      <h2>1-daraja: Audio namunasi</h2>
-      <p>Bu ishlaydigan misol. Audio manzili <code>media/audio.mp3</code>.</p>
-      <audio controls>
-        <source src="media/audio.mp3" type="audio/mpeg">
-        Brauzeringiz audio faylni ocholmadi.
-      </audio>
+    <section class="todo">
+      <h2>1-bosqich (Oson): Kanal jingli — &lt;audio&gt;</h2>
+      <p>Har bir telekanal musiqa bilan boshlanadi. Pastdagi bo‘sh joyga <code>&lt;audio controls&gt;</code> pleyerini yoz.</p>
+      <p class="hint">Maslahat: fayl manzili <code>media/namuna-ohang.wav</code> (turi: <code>audio/wav</code>) yoki <code>media/audio.mp3</code> (turi: <code>audio/mpeg</code>).</p>
+
+      <!-- SHU YERGA <audio controls> ... </audio> KODINI YOZ -->
+
     </section>
 
     <section class="todo">
-      <h2>Oson: Sening varianting</h2>
-      <p>Sahifaning yuqorisidagi sarlavhani tanlagan mavzuingga mosla. Audio bo‘limiga yangi nom va bir jumlalik izoh yoz.</p>
-      <!-- SENING VARIANTING: yangi audio sarlavhasi va izohini shu yerga yoz -->
-    </section>
+      <h2>2-bosqich (O‘rta): Boshlovchi salomlashuvi — &lt;video&gt;</h2>
+      <p>Endi tomoshabinlarga salomlashuv videosini qo‘shamiz. Muqova rasmini (<code>poster</code>) ham unutma!</p>
+      <p class="hint">Maslahat: video fayl — <code>media/salomlashuv-10-soniya.mp4</code>, muqova rasmi — <code>media/avatar-salomlashuv.png</code>.</p>
 
-    <section class="example">
-      <h2>2-daraja: Video namunasi</h2>
-      <p>Mahalliy video <code>media/video.mp4</code> manzilidan ochiladi. <code>poster</code> — video boshlanishidan oldingi muqova rasmi.</p>
-      <video controls width="640" poster="media/poster-audio-video.png">
-        <source src="media/video.mp4" type="video/mp4">
-        Brauzeringiz video faylni ocholmadi.
-      </video>
+      <!-- SHU YERGA <video controls poster="..."> ... </video> KODINI YOZ -->
+
     </section>
 
     <section class="todo">
-      <h2>O‘rta: Sening varianting</h2>
-      <p>Video bo‘limi nomi va izohini mavzuingga mosla. Tez tugatsang, <code>poster</code> yoki <code>width</code> qiymatini o‘zgartirib ko‘r.</p>
-      <!-- SENING VARIANTING: video haqidagi nom va izohni shu yerga yoz -->
-    </section>
+      <h2>3-bosqich (Yulduzcha): Asosiy ko‘rsatuv — &lt;iframe&gt;</h2>
+      <p>Kanalingning asosiy ko‘rsatuvini YouTube’dan olib, <code>&lt;iframe&gt;</code> orqali sahifaga joyla. Tez tugatsang, CSS ichidan <code>body</code> fon rangini ham o‘zgartirib ko‘r.</p>
+      <p class="hint">Maslahat: namunadagi manzil <code>https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ</code> (yoki ustoz bergan Embed havola). <code>title</code> va <code>allowfullscreen</code> qo‘shishni unutma.</p>
 
-    <section class="example">
-      <h2>3-daraja: YouTube namunasi</h2>
-      <p><code>iframe</code> YouTube videosini sahifaning ichida ko‘rsatadi. Internet kerak.</p>
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
-        title="YouTube videosi"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
-    </section>
+      <!-- SHU YERGA <iframe> ... </iframe> KODINI YOZ -->
 
-    <section class="todo">
-      <h2>Yulduzcha: Sening varianting</h2>
-      <p>YouTube videosiga o‘zing tanlagan nomni yoz. Ustoz bilan birga <code>src</code> manzilini boshqa videoning Embed manziliga almashtir.</p>
-      <!-- SENING VARIANTING: iframe ichida title va src manzilini mosla -->
     </section>
 
     <footer>
-      <a href="topshiriq-2.md">Topshiriq varaqasini ochish</a> |
-      <a href="index.html">Tayyor media sahifasiga qaytish</a>
+      <a href="namuna-2.html">Tayyor namunani ko‘rish</a> |
+      <a href="topshiriq-2.md">Topshiriq varaqasi</a> |
+      <a href="index.html">1-kun sahifasi</a>
     </footer>
   </main>
 </body>

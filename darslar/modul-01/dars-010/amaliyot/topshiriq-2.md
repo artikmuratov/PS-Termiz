@@ -1,66 +1,59 @@
 # 10-dars — Ikkinchi amaliy topshiriq
 
-## Mening sevimli mavzuim
+## Mening mini-telekanalim
 
-Bugun o‘zing yoqtirgan mavzu haqida audio, video va YouTube oynasi bor sahifa tayyorlaysan. Masalan: tabiat, futbol, sevimli o‘yin yoki kosmos.
+Bugun `<audio>`, `<video>` va `<iframe>` teglaridan foydalanib, o‘zingning kichik **mini-telekanaling** sahifasini noldan yig‘ib chiqasan. Masalan: *Kosmos TV*, *Futbol kanali*, *O‘yinlar olami* yoki *Tabiat sirlari*.
 
 - **Vaqt:** 45 daqiqa
+- **Tayyor namuna:** [namuna-2.html](./namuna-2.html)
 - **Ochadigan fayl:** [starter.html](./starter.html)
-- **Audio:** `media/audio.mp3`
-- **Video:** `media/video.mp4`
-- **Video muqovasi:** `media/poster-audio-video.png`
+- **Audio (jingl):** `media/namuna-ohang.wav` (yoki `media/audio.mp3`)
+- **Video (salomlashuv):** `media/salomlashuv-10-soniya.mp4`
+- **Video muqovasi:** `media/avatar-salomlashuv.png`
 
-Yangi mavzu o‘rganmaymiz. Tayyor misollarni ko‘rib, o‘z sahifangga moslab chiqasan.
+Yangi nazariya yo‘q — kecha o‘rgangan teglaringni endi o‘z qo‘ling bilan yozib mustahkamlaysan.
 
 ## Ish tartibi
 
 ### 1. Boshlash — 0–5 daqiqa
 
-1. VS Code’da `amaliyot/starter.html` faylini och.
-2. Brauzerda sahifani ishga tushir.
-3. Audio, video va YouTube oynasini ko‘rib chiq.
+1. Brauzerda [namuna-2.html](./namuna-2.html) faylini ochib, yakuniy natija qanday ko‘rinishini ko‘r.
+2. VS Code’da [starter.html](./starter.html) faylini och va brauzerda ham ishga tushir.
 
-### 2. Oson — 5–15 daqiqa
+### 2. Oson — 5–15 daqiqa (Kanal nomi va jingli)
 
-1. Sahifa sarlavhasini o‘zing tanlagan mavzuga almashtir.
-2. Audio bo‘limidagi sarlavha va izohni shu mavzuga moslab yoz.
-3. Audio pleyerda Play tugmasini bosib, ishlashini tekshir.
+1. `<header>` ichidagi `<h1>` ga o‘z kanaling nomini, `<p>` ga esa qisqa shiorini yoz.
+2. 1-bosqich izohi ostiga `<audio controls>` va `<source src="media/namuna-ohang.wav" type="audio/wav">` teglarini yoz.
+3. Brauzerni yangilab, Play tugmasini bosib kanal jinglini tingla.
 
-**Natija:** sahifada sening mavzuing ko‘rinadi, audio pleyer ishlaydi.
+**Natija:** sahifada sening kanaling nomi va ishlaydigan audio pleyer chiqadi.
 
-### 3. O‘rta — 15–25 daqiqa
+### 3. O‘rta — 15–25 daqiqa (Boshlovchi salomlashuvi)
 
-1. Video bo‘limidagi sarlavha va izohni o‘zgartir.
-2. Videodagi muqova rasmini ko‘r, so‘ng Play tugmasini bos.
-3. CSS ichidan `body`ning `background-color` qiymatini topib, boshqa yengil rang tanla. Yoki kartochkalardagi `border-radius` qiymatini ozgina o‘zgartir.
+1. 2-bosqich izohi ostiga `<video controls width="640" poster="media/avatar-salomlashuv.png">` tegini yoz.
+2. Ichiga `<source src="media/salomlashuv-10-soniya.mp4" type="video/mp4">` qo‘sh.
+3. Brauzerda avval muqova rasmi ko‘rinishini, so‘ng Play bosilganda video yurishini tekshir.
 
-**Natija:** video ishlaydi, sahifaning rangi yoki kartochka burchaklari o‘zgargan bo‘ladi.
+**Natija:** boshlovchining 10 soniyalik salomlashuv videosi muqova rasmi bilan ishlaydi.
 
-### 4. Yulduzcha — 25–35 daqiqa
+### 4. Yulduzcha — 25–35 daqiqa (YouTube efiri va bezak)
 
-1. YouTube bo‘limidagi `title` qiymatini o‘zing tanlagan nomga almashtir.
-2. Ustoz bergan YouTube Embed manzilini `<iframe>` ichidagi `src`ga qo‘y.
-3. Brauzerda yangi videoni ochib ko‘r. Buning uchun internet kerak.
+1. 3-bosqich izohi ostiga `<iframe>` tegini yozib, `src` ga YouTube Embed manzilini (`https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ` yoki ustoz bergan havolani) joyla.
+2. `title` va `allowfullscreen` atributlarini qo‘shishni unutma.
+3. Agar vaqting qolsa, CSS ichidan `body` ning `background-color` yoki `header` ning `linear-gradient` ranglarini kanaling uslubiga mosla.
 
-**Natija:** sahifadagi YouTube oynasida tanlangan video chiqadi.
+**Natija:** sahifada YouTube ko‘rsatuvi ham ishlaydi, kanal o‘zing xohlagan rangda ko‘rinadi.
 
 ### 5. Juftlik tekshiruvi — 35–42 daqiqa
 
-Do‘sting bilan fayllaringizni almashing va quyidagilarni tekshiring:
+Do‘sting bilan sahifalaringizni almashing va tekshiring:
 
-- [ ] Sarlavha va audio izohi tanlangan mavzuga mos.
-- [ ] Audio Play tugmasi bilan ishlaydi.
-- [ ] Video ochiladi va muqova rasmi ko‘rinadi.
-- [ ] YouTube iframe oynasi ochiladi.
-- [ ] Sahifadagi matnlar o‘qilishi oson.
+- [ ] Kanal nomi va shiori yozilgan.
+- [ ] `<audio controls>` bilan jingl ovozi chiqadi.
+- [ ] `<video controls>` muqova rasmi (`poster`) bilan ochiladi va ishlaydi.
+- [ ] `<iframe>` orqali YouTube oynasi ko‘rinadi.
+- [ ] Sahifa matnlari aniq va o‘qishga qulay.
 
 ### 6. Yakun — 42–45 daqiqa
 
-Bir gap bilan ayt: sahifangda qaysi media fayl kompyuterdan, qaysi video internetdan ochildi?
-
-## Eslab qol
-
-- Audio pleyer — `<audio>`.
-- Kompyuterdagi video — `<video>` va `<source>`.
-- YouTube videosi — `<iframe>`.
-- YouTube’ning oddiy tomosha havolasi emas, **Embed** manzili ishlatiladi.
+Bir gap bilan ayt: kanalingdagi qaysi media fayllar kompyuteringdan, qaysi biri esa internetdan ochildi?
