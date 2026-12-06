@@ -95,6 +95,21 @@
     .tok-text { color: #e2e8f0; }
     .tok-comment { color: #6a9955; font-style: italic; }
     .warn { border-left: 4px solid var(--warn); }
+    .attr-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .attr-pill {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 16px;
+      line-height: 1.35;
+      color: #e2e8f0;
+    }
+    .attr-pill code { font-size: 15px; }
     .media-preview {
       display: block;
       width: min(100%, 460px);
@@ -347,7 +362,7 @@
         <div class="box">
           <h3>&lt;audio&gt; — Musiqa pleyeri</h3>
           <p>Saytingizda qo'shiq yoki ovozli xabar eshittirish uchun ishlatiladi.</p>
-          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">audio</span> <span class="tok-attr">controls</span><span class="tok-punc">&gt;</span>
+          <pre><span class="tok-punc">&lt;</span><span class="tok-tag">audio</span> <span class="tok-attr">controls</span> <span class="tok-attr">loop</span><span class="tok-punc">&gt;</span>
   <span class="tok-punc">&lt;</span><span class="tok-tag">source</span> <span class="tok-attr">src</span><span class="tok-punc">=</span><span class="tok-str">"media/audio.mp3"</span> <span class="tok-attr">type</span><span class="tok-punc">=</span><span class="tok-str">"audio/mpeg"</span><span class="tok-punc">&gt;</span>
   <span class="tok-text">Brauzeringiz audio tegini qo'llab-quvvatlamaydi.</span>
 <span class="tok-punc">&lt;/</span><span class="tok-tag">audio</span><span class="tok-punc">&gt;</span></pre>
@@ -361,8 +376,13 @@
 <span class="tok-punc">&lt;/</span><span class="tok-tag">video</span><span class="tok-punc">&gt;</span></pre>
         </div>
       </div>
-      <div class="tip warn">
-        <strong>Muhim!</strong> <code>controls</code> atributi — bu pleyerning <strong>Play / Pause / Ovoz</strong> tugmalari. Uni yozmasangiz, pultsiz televizordek tugmalar ko'rinmaydi!
+      <div class="attr-pills">
+        <div class="attr-pill"><code>controls</code> — Play, Pause va ovoz tugmalarini chiqaradi.</div>
+        <div class="attr-pill"><code>loop</code> — audio yoki video tugagach, boshidan qayta qo'yadi.</div>
+        <div class="attr-pill"><code>muted</code> — ovozni boshidan o'chirib qo'yadi.</div>
+        <div class="attr-pill"><code>poster</code> — video boshlanishidan oldingi muqova rasmi.</div>
+        <div class="attr-pill"><code>width</code> — video oynasining kengligi (piksellarda).</div>
+        <div class="attr-pill"><code>src</code> va <code>type</code> — fayl manzili hamda formati (<code>mp3</code>, <code>mp4</code>).</div>
       </div>
     </section>
 
