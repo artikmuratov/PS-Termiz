@@ -131,7 +131,7 @@
     }
     .live-preview p { font-size: 17px; }
     .live-demo-audio { width: min(100%, 440px); }
-    .live-demo-video { width: 180px; height: 255px; object-fit: contain; background: #000; border-radius: 10px; }
+    .live-demo-video { width: min(100%, 420px); max-height: 255px; height: auto; object-fit: contain; background: #000; border-radius: 10px; }
     .live-demo-youtube { width: 100%; max-width: 400px; height: 225px; border: 0; border-radius: 10px; background: #000; }
     .yt-file-fallback {
       position: relative;
@@ -559,7 +559,7 @@
       '<!-- Video oynasi va sozlamalari -->',
       '<video',
       '  controls',
-      '  width="320"',
+      '  width="420"',
       '  poster="media/poster-audio-video.png">',
       '  <!-- controls: tugmalar | width: kenglik | poster: muqova -->',
       '  <!-- Video manzili (src) va MP4 formati (type) -->',
@@ -812,7 +812,7 @@
           preview.insertAdjacentHTML('beforeend', '<p>Video oynasi yaratildi.</p>');
         }
         if (line === 2) video.controls = true;
-        if (line === 3) video.setAttribute('width', '320');
+        if (line === 3) video.setAttribute('width', '420');
         if (line === 4) video.poster = 'amaliyot/media/poster-audio-video.png';
         if (line === 7) {
           source = document.createElement('source');
