@@ -1,38 +1,37 @@
-# Mustahkamlash Darsi (45 daqiqalik to'liq amaliyot) — Dars №010: Audio, video va YouTube (`<audio>`, `<video>`, `<iframe>`)
+# 10-dars — 2-kun: Amaliy mustahkamlash
 
-- **Modul:** 01-modul — HTML asoslari
-- **Turi:** To'liq amaliy mustahkamlash darsi (yangi nazariya yo'q)
 - **Davomiyligi:** 45 daqiqa
-- **Maqsad:** `audio.mp3`, `video.mp4` va YouTube videosini `<audio>`, `<video>`, `<iframe>` orqali ulashni tayyor namunada mashq qilish.
-- **Kerakli fayllar:** [tayyor namuna](./amaliyot/index.html), [2-amaliy mashq starteri](./amaliyot/starter.html), `amaliyot/media/` ichidagi audio, poster va video.
+- **Mavzu:** Audio, video va YouTube videosini sahifaga joylash
+- **Loyiha:** “Mening sevimli mavzuim” media sahifasi
+- **Yangi nazariya:** yo‘q. O‘quvchilar tayyor namunalar ustida amaliy ishlaydi.
+- **Kerakli fayllar:** [topshiriq varaqasi](./amaliyot/topshiriq-2.md), [starter.html](./amaliyot/starter.html), `amaliyot/media/` papkasi.
 
----
+## 45 daqiqalik dars rejasi
 
-## 45 daqiqalik amaliy reja
+### 0–5 daqiqa — Tezkor eslash
 
-### 1. Tezkor takrorlash va maqsad (0–5 daqiqa)
-- O'tgan darsdagi 3 ta asosiy fikrni eslash:
-  1. `<audio>` — musiqa pleyeri, `<video>` — mahalliy video oynasi, `<iframe>` — YouTube videosi uchun ramka.
-  2. `controls` bo'lmasa tugmalar ko'rinmaydi.
-  3. Fayl manzili `<source src="..." type="...">` ichida, YouTube manzili esa `<iframe src="...">` ichida yoziladi.
-- O'quvchilarga [amaliyot/index.html](./amaliyot/index.html) namunasini ko'rsatib, [starter.html](./amaliyot/starter.html) faylida har bir darajadagi **tayyor misol** va **o'z variantini yasash** joyini topishni tushuntirish. Bu ikkinchi amaliy mashq: **"Mening sevimli mavzuim"** media sahifasi.
+O‘quvchilar quyidagi savollarga og‘zaki javob beradi:
 
-### 2. Mustaqil amaliyot: "Misol → Sening varianting" (5–35 daqiqa — 30 daqiqa)
-*(O'quvchilar yakka yoki juftlikda ishlaydi; o'qituvchi zal bo'ylab yordam beradi.)*
+1. Audio pleyerda boshqaruv tugmalarini qaysi atribut chiqaradi?
+2. `video.mp4` faylining manzili qaysi teg ichida yozilgan?
+3. YouTube videosini sahifa ichida qaysi teg ko‘rsatadi?
 
-- **1-daraja (Oson — 10 daqiqa):**
-  - *Tayyor misol (Namuna):* `starter.html` dagi `media/audio.mp3` faylli audio pleyer.
-  - *Sening varianting:* O'quvchi audio sarlavhasi va izohini o'zi yoqtirgan mavzuga moslaydi; tez tugatsa `loop` qo'shib ko'radi.
-- **2-daraja (O'rta — 10 daqiqa):**
-  - *Tayyor misol (Namuna):* `starter.html` dagi `media/video.mp4` faylli, poster rasmi va `controls` boshqaruvi bor video pleyer.
-  - *Sening varianting:* O'quvchi kenglikni (`width`) o'zgartiradi va poster rasmini sahifada ko'radi.
-- **3-daraja ("Yulduzcha" — 10 daqiqa, tez bitirganlar uchun):**
-  - *Tayyor misol (Namuna):* `starter.html` dagi YouTube `<iframe>` oynasi.
-  - *Sening varianting:* O'quvchi `title`ni o'zgartiradi va ustoz bilan `<iframe>`ning `src` manzilini boshqa YouTube videosiga almashtiradi.
+So‘ng o‘qituvchi `starter.html`ni ochib, bugungi loyiha natijasini ko‘rsatadi.
 
-### 3. Juftlik tekshiruvi (35–42 daqiqa)
-- O'quvchilar juftlikda audio, mahalliy video va YouTube pleyeri ishlayotganini tekshiradi; `<source>` va `<iframe src>` manzillarini topib ko'rsatadi.
+### 5–35 daqiqa — Ikkinchi amaliy topshiriq
 
-### 4. Yakun va baholash (42–45 daqiqa)
-- Uchala media turini joylagan o'quvchilarga **"Media ustasi"** yulduzchasini berish.
-- 1–2 ta eng ijodiy variantni ekranda ko'rsatib maqtash.
+Har bir o‘quvchi [topshiriq varaqasi](./amaliyot/topshiriq-2.md) bo‘yicha `starter.html` ustida ishlaydi.
+
+- **Oson (10 daqiqa):** sahifa mavzusi, sarlavhasi va audio bo‘limi matnini o‘z tanloviga moslaydi.
+- **O‘rta (10 daqiqa):** video bo‘limi matnini o‘zgartiradi, sahifadagi fon yoki kartochka bezagidan bittasini moslaydi.
+- **Yulduzcha (10 daqiqa):** YouTube iframe’ining `title`ini yangilaydi; ustoz yordamida `src` manzilini boshqa YouTube Embed manziliga almashtirib ko‘radi.
+
+Har bosqichda o‘quvchi natijani brauzerda yangilab tekshiradi.
+
+### 35–42 daqiqa — Juftlik tekshiruvi
+
+Juftliklar bir-birining sahifasini ochib, topshiriq varaqasidagi tekshiruv ro‘yxatidan foydalanadi. Audio va mahalliy video fayllari kompyuterdan, YouTube videosi esa internet orqali ishlashini tekshiradi.
+
+### 42–45 daqiqa — Yakun
+
+Har bir o‘quvchi bitta savolga javob beradi: “Bugun qaysi media turini ulash oson bo‘ldi?” Uchala media namunasini ishlatgan o‘quvchilarga **“Media ustasi”** yulduzchasi beriladi.
