@@ -4,7 +4,7 @@
 - **Turi:** To'liq amaliy mustahkamlash darsi (yangi nazariya yo'q)
 - **Davomiyligi:** 45 daqiqa
 - **Maqsad:** `audio.mp3`, `video.mp4` va YouTube videosini `<audio>`, `<video>`, `<iframe>` orqali ulashni tayyor namunada mashq qilish.
-- **Kerakli fayllar:** [amaliyot/index.html](./amaliyot/index.html), `amaliyot/media/` ichidagi ohang, rasm va video.
+- **Kerakli fayllar:** [tayyor namuna](./amaliyot/index.html), [2-amaliy mashq starteri](./amaliyot/starter.html), `amaliyot/media/` ichidagi audio, poster va video.
 
 ---
 
@@ -15,19 +15,19 @@
   1. `<audio>` — musiqa pleyeri, `<video>` — mahalliy video oynasi, `<iframe>` — YouTube videosi uchun ramka.
   2. `controls` bo'lmasa tugmalar ko'rinmaydi.
   3. Fayl manzili `<source src="..." type="...">` ichida, YouTube manzili esa `<iframe src="...">` ichida yoziladi.
-- O'quvchilarga [amaliyot/index.html](./amaliyot/index.html) namunasini ko'rsatib, o'z yangi HTML faylida har bir darajadagi **tayyor misol** va **o'z variantini yasash** qoidasini tushuntirish.
+- O'quvchilarga [amaliyot/index.html](./amaliyot/index.html) namunasini ko'rsatib, [starter.html](./amaliyot/starter.html) faylida har bir darajadagi **tayyor misol** va **o'z variantini yasash** joyini topishni tushuntirish. Bu ikkinchi amaliy mashq: **"Mening sevimli mavzuim"** media sahifasi.
 
 ### 2. Mustaqil amaliyot: "Misol → Sening varianting" (5–35 daqiqa — 30 daqiqa)
 *(O'quvchilar yakka yoki juftlikda ishlaydi; o'qituvchi zal bo'ylab yordam beradi.)*
 
 - **1-daraja (Oson — 10 daqiqa):**
-  - *Tayyor misol (Namuna):* `media/audio.mp3` faylli `index.html` dagi audio pleyer.
+  - *Tayyor misol (Namuna):* `starter.html` dagi `media/audio.mp3` faylli audio pleyer.
   - *Sening varianting:* O'quvchi audio sarlavhasi va izohini o'zi yoqtirgan mavzuga moslaydi; tez tugatsa `loop` qo'shib ko'radi.
 - **2-daraja (O'rta — 10 daqiqa):**
-  - *Tayyor misol (Namuna):* `media/video.mp4` faylli, poster rasmi va `controls` boshqaruvi bor video pleyer.
+  - *Tayyor misol (Namuna):* `starter.html` dagi `media/video.mp4` faylli, poster rasmi va `controls` boshqaruvi bor video pleyer.
   - *Sening varianting:* O'quvchi kenglikni (`width`) o'zgartiradi va poster rasmini sahifada ko'radi.
 - **3-daraja ("Yulduzcha" — 10 daqiqa, tez bitirganlar uchun):**
-  - *Tayyor misol (Namuna):* `index.html` dagi YouTube `<iframe>` oynasi.
+  - *Tayyor misol (Namuna):* `starter.html` dagi YouTube `<iframe>` oynasi.
   - *Sening varianting:* O'quvchi `title`ni o'zgartiradi va ustoz bilan `<iframe>`ning `src` manzilini boshqa YouTube videosiga almashtiradi.
 
 ### 3. Juftlik tekshiruvi (35–42 daqiqa)
