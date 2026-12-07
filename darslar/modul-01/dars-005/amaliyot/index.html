@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dars 005 — Flexbox: qator va ustun amaliyoti</title><style>
+body { margin:0; padding:20px; background:#eef5ff; color:#26364f; font:16px Arial,sans-serif; }
+main { max-width:820px; margin:auto; }
+header { padding:22px; color:white; background:linear-gradient(120deg,#3568c8,#169c9a); border-radius:14px; text-align:center; }
+section { margin-top:16px; padding:18px; background:#fff; border:1px solid #cbdcf5; border-radius:12px; }
+h2 { margin-top:0; color:#2857a7; }
+.menu,.week-strip { display:flex; flex-direction:row; gap:12px; }
+.books,.route { display:flex; flex-direction:column; gap:10px; }
+.welcome { display:flex; justify-content:center; align-items:center; min-height:140px; }
+.tags { display:flex; flex-wrap:wrap; gap:8px; }
+.members { display:flex; flex-wrap:wrap; justify-content:space-around; gap:12px; }
+.scoreboard { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.menu a,.week-strip span,.books article,.route article,.welcome,.tags span,.members article,.scoreboard span,.scoreboard b { padding:12px; color:#21416c; background:#e7f1ff; border-radius:9px; }
+a { text-decoration:none; }
+</style></head>
+<body><main><header><h1>Flexbox: qator va ustun amaliyoti</h1><p>display:flex, flex-direction va gap yordamida ikki xil maket yaratish.</p></header>
+<section><h2>1. Haftalik mashg‘ulotlar tasmasi</h2><p>Dushanba, Chorshanba va Juma mashg‘ulotlarini bir qatorga joyla.</p><div class='week-strip'><span>Dushanba: rasm</span><span>Chorshanba: futbol</span><span>Juma: kitob</span></div></section>
+<section><h2>2. Sayohat marshruti</h2><p>Uch bekatni ustun qilib ter; har biriga nom va qisqa izoh yoz.</p><div class='route'><article><b>1. Bog‘</b><p>Daraxtlarni tomosha qilamiz.</p></article><article><b>2. Muzey</b><p>Qiziqarli narsalarni ko‘ramiz.</p></article></div></section>
+</main></body></html>
