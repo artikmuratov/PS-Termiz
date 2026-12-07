@@ -1,4 +1,4 @@
-# Kunlik Hisobot — Dars №010
+# Kunlik Hisobot — Dars №014
 
 - **Sana:** 2026-12-03
 - **Modul:** 01-modul — HTML asoslari
@@ -15,7 +15,7 @@
 - [Uyga vazifa](./uyga-vazifa.md)
 
 ## Git / GitHub holati
-- **Commit:** `be2fdba` (`dars-010: Audio va video`)
+- **Commit:** `be2fdba` (`dars-014: Audio va video`)
 - **Branch:** `main`
 - **GitHub holati:** `origin` remote ulangan; commit push qilindi.
 

@@ -1,6 +1,6 @@
-# Dars №010: Audio, video va YouTube (`<audio>`, `<video>`, `<iframe>`)
+# Dars №014: Audio, video va YouTube (`<audio>`, `<video>`, `<iframe>`)
 
-- **Modul:** 01-modul — HTML asoslari (1–18-darslar)
+- **Modul:** 01-modul — HTML asoslari (1–22-darslar)
 - **Davomiyligi:** 45 daqiqa
 - **Maqsad:** audio, video va YouTube videosini sahifaga joylashni; `<audio>`, `<video>`, `<iframe>`, `controls`, `poster` va `<source>` vazifalarini tushunish.
 - **Kerakli vositalar:** VS Code, Live Server, brauzer, [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html), [video posteri rasmi](./amaliyot/media/poster-audio-video.png), [Video namunasi](./amaliyot/media/video.mp4)
@@ -49,4 +49,4 @@ O'tgan 9-dars ("Jadvallar") bo'yicha 3 ta tezkor savol:
   2. `controls` tugmalarni chiqaradi; `loop` qayta qo'yadi, `muted` esa ovozni o'chiradi.
   3. `<source>` media fayl manzili va turini beradi; `poster` videoga muqova rasmi qo'shadi; YouTube videosi `<iframe>`da ochiladi.
 - **Ixtiyoriy uyga vazifa:** O'zingizning "Men haqimda" sahifangizga sevimli tabiat ovozi yoki qisqa video bloki qo'shib keling.
-- **Keyingi darsda (11-dars):** Saytga foydalanuvchi o'z ismini va parolini kiritadigan **Formalar** (`<form>`, `<input>`) yasashni o'rganamiz!
+- **Keyingi darsda (15-dars):** Saytga foydalanuvchi o'z ismini va parolini kiritadigan **Formalar** (`<form>`, `<input>`) yasashni o'rganamiz!

@@ -1,4 +1,4 @@
-# 10-dars — Ikkinchi amaliy topshiriq
+# 14-dars — Ikkinchi amaliy topshiriq
 
 ## Mening mini-telekanalim
 

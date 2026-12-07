@@ -1,4 +1,4 @@
-# Uyga Vazifa — Dars №011: Formalar 1 (`<form>`, `<input>`, `<label>`)
+# Uyga Vazifa — Dars №015: Formalar 1 (`<form>`, `<input>`, `<label>`)
 
 - **Modul:** 01-modul — HTML asoslari
 - **Taxminiy vaqt:** 15–20 daqiqa

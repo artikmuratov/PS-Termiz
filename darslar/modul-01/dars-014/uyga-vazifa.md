@@ -1,4 +1,4 @@
-# Uyga Vazifa — Dars №010: Audio va video (`<audio>`, `<video>`)
+# Uyga Vazifa — Dars №014: Audio va video (`<audio>`, `<video>`)
 
 - **Modul:** 01-modul — HTML asoslari
 - **Taxminiy vaqt:** 15–20 daqiqa
@@ -7,7 +7,7 @@
 ---
 
 ## Topshiriq sharti: "Mening Sevimli Media Sahifam"
-`dars-010` papkasida `uy-ishi-10.html` nomli yangi HTML fayl yarating. O'zingiz yoqtirgan mavzu (masalan: *sevimli o'yin*, *tabiat* yoki *multfilm*) bo'yicha kichik media sahifa yasang. Shunda `amaliyot/media/` ichidagi tayyor fayllarni nisbiy manzil bilan ulay olasiz.
+`dars-014` papkasida `uy-ishi-10.html` nomli yangi HTML fayl yarating. O'zingiz yoqtirgan mavzu (masalan: *sevimli o'yin*, *tabiat* yoki *multfilm*) bo'yicha kichik media sahifa yasang. Shunda `amaliyot/media/` ichidagi tayyor fayllarni nisbiy manzil bilan ulay olasiz.
 
 ### Bajarish qadamlari
 1. Sahifa sarlavhasini (`<h1>`) va mavzu haqida 2–3 qator matn (`<p>`) yozing.

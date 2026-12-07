@@ -10,14 +10,14 @@
 
 | № | Modul | Darslar | Holati | Papka |
 | --- | --- | --- | --- | --- |
-| 1 | HTML asoslari | 1–18 | Jarayonda (9–10-darslar tayyor) | [modul-01](./darslar/modul-01/) |
-| 2 | CSS asoslari | 19–40 | Rejalashtirilgan | — |
-| 3 | Responsive dizayn (Flexbox, Grid) | 41–54 | Rejalashtirilgan | — |
-| 4 | JavaScript asoslari | 55–84 | Rejalashtirilgan | — |
-| 5 | DOM va hodisalar | 85–106 | Rejalashtirilgan | — |
-| 6 | Git, zamonaviy JS va API | 107–126 | Rejalashtirilgan | — |
-| 7 | React.js ga tanishuv | 127–142 | Rejalashtirilgan | — |
-| 8 | Yakuniy loyiha | 143–156 | Rejalashtirilgan | — |
+| 1 | HTML asoslari | 1–22 | Flexbox darslari 4–7 tayyor | [modul-01](./darslar/modul-01/) |
+| 2 | CSS asoslari | 23–44 | Rejalashtirilgan | — |
+| 3 | Responsive dizayn (Flexbox, Grid) | 45–58 | Rejalashtirilgan | — |
+| 4 | JavaScript asoslari | 59–88 | Rejalashtirilgan | — |
+| 5 | DOM va hodisalar | 89–110 | Rejalashtirilgan | — |
+| 6 | Git, zamonaviy JS va API | 111–130 | Rejalashtirilgan | — |
+| 7 | React.js ga tanishuv | 131–146 | Rejalashtirilgan | — |
+| 8 | Yakuniy loyiha | 147–160 | Rejalashtirilgan | — |
 
 > To'liq dastur: [Web dasturlash kursi — Roadmap (12 yoshli o'quvchilar uchun).md](./Web%20dasturlash%20kursi%20—%20Roadmap%20(12%20yoshli%20o'quvchilar%20uchun).md)
 
@@ -27,9 +27,13 @@
 
 | Dars | Mavzu | 1-kun (Asosiy) | Slayd | 2-kun (Mustahkamlash) | Amaliyot fayllari | Uyga vazifa | Hisobot |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **009** | Jadvallar (`<table>`, `<tr>`, `<td>`, `<th>`) | [Reja](./darslar/modul-01/dars-009/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-009/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-009/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-009/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-009/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-009/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-009/hisobot.md) |
-| **010** | Audio va video (`<audio>`, `<video>`) | [Reja](./darslar/modul-01/dars-010/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-010/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-010/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-010/amaliyot/index.html) | [Vazifa](./darslar/modul-01/dars-010/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-010/hisobot.md) |
-| **011** | Formalar 1 (`<form>`, `<input>`, `<label>`) | [Reja](./darslar/modul-01/dars-011/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-011/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-011/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-011/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-011/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-011/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-011/hisobot.md) |
+| **004** | Display Flex: konteyner va elementlar | [Reja](./darslar/modul-01/dars-004/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-004/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-004/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-004/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-004/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-004/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-004/hisobot.md) |
+| **005** | Qator, ustun va gap mashqlari | [Reja](./darslar/modul-01/dars-005/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-005/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-005/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-005/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-005/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-005/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-005/hisobot.md) |
+| **006** | Flexbox tekislash va o‘rash | [Reja](./darslar/modul-01/dars-006/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-006/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-006/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-006/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-006/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-006/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-006/hisobot.md) |
+| **007** | Flexbox maketlari: kartalar va hisob paneli | [Reja](./darslar/modul-01/dars-007/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-007/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-007/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-007/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-007/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-007/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-007/hisobot.md) |
+| **013** | Jadvallar (`<table>`, `<tr>`, `<td>`, `<th>`) | [Reja](./darslar/modul-01/dars-013/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-013/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-013/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-013/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-013/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-013/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-013/hisobot.md) |
+| **014** | Audio va video (`<audio>`, `<video>`) | [Reja](./darslar/modul-01/dars-014/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-014/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-014/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-014/amaliyot/index.html) | [Vazifa](./darslar/modul-01/dars-014/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-014/hisobot.md) |
+| **015** | Formalar 1 (`<form>`, `<input>`, `<label>`) | [Reja](./darslar/modul-01/dars-015/dars-rejasi.md) | [Slayd](./darslar/modul-01/dars-015/slayd.html) | [Amaliy reja](./darslar/modul-01/dars-015/amaliy-dars-rejasi.md) | [Namuna](./darslar/modul-01/dars-015/amaliyot/index.html) • [Starter](./darslar/modul-01/dars-015/amaliyot/starter.html) | [Vazifa](./darslar/modul-01/dars-015/uyga-vazifa.md) | [Hisobot](./darslar/modul-01/dars-015/hisobot.md) |
 
 ---
 
@@ -52,6 +56,6 @@ Har bir mavzu **2 ta 45 daqiqalik** darsda o'tiladi:
 - [index.html](./index.html) — brauzerda ochiladigan interaktiv roadmap va tayyor darslar katalogi
 - [AGENTS.md](./AGENTS.md) — AI o'qituvchi yordamchisi qoidalari va metodikasi
 - [SKILL.md](./.agents/skills/dars-tayyorlash/SKILL.md) — dars materiallarini yaratish yo'riqnomasi (`dars-tayyorlash`)
-- [Roadmap](./Web%20dasturlash%20kursi%20—%20Roadmap%20(12%20yoshli%20o'quvchilar%20uchun).md) — 156 darslik kurs rejasi
+- [Roadmap](./Web%20dasturlash%20kursi%20—%20Roadmap%20(12%20yoshli%20o'quvchilar%20uchun).md) — 160 darslik kurs rejasi
 - `darslar/modul-XX/dars-YYY/` — har bir darsning barcha fayllari saqlanadigan papka
 - [oylik-hisobotlar/](./oylik-hisobotlar/) — har oyning yakuniy hisobotlari va shabloni saqlanadigan papka

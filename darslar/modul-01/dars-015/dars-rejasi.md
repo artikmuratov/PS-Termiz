@@ -1,6 +1,6 @@
-# Dars №011: Formalar 1 (`<form>`, `<input>`, `<label>`)
+# Dars №015: Formalar 1 (`<form>`, `<input>`, `<label>`)
 
-- **Modul:** 01-modul — HTML asoslari (1–18-darslar)
+- **Modul:** 01-modul — HTML asoslari (1–22-darslar)
 - **Davomiyligi:** 45 daqiqa
 - **Maqsad:** `<form>`, `<label>` va `<input>` (`type="text"`, `email`, `password`, `number`, `submit`) teglari yordamida oddiy ro'yxatdan o'tish formasini yaratishni o'rganish.
 - **Kerakli vositalar:** VS Code, Live Server, brauzer, [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html)
@@ -10,7 +10,7 @@
 ## 45 daqiqalik dars rejasi
 
 ### 1. Qizdirish (0–5 daqiqa)
-O'tgan 10-dars ("Audio va video") bo'yicha 3 ta tezkor savol:
+O'tgan 14-dars ("Audio va video") bo'yicha 3 ta tezkor savol:
 1. Saytga ovoz va video qo'shish uchun qaysi teglar ishlatiladi? (`<audio>` va `<video>`)
 2. Pleyerning Play / Pause tugmalarini qaysi atribut chiqaradi? (`controls`)
 3. Video boshlanishidan oldin ko'rinadigan muqova rasmi qaysi atribut bilan qo'yiladi? (`poster`)

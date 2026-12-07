@@ -1,4 +1,4 @@
-# Mustahkamlash Darsi (45 daqiqalik to'liq amaliyot) — Dars №011: Formalar 1 (`<form>`, `<input>`, `<label>`)
+# Mustahkamlash Darsi (45 daqiqalik to'liq amaliyot) — Dars №015: Formalar 1 (`<form>`, `<input>`, `<label>`)
 
 - **Modul:** 01-modul — HTML asoslari
 - **Turi:** To'liq amaliy mustahkamlash darsi (yangi nazariya yo'q)

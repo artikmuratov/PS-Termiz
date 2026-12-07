@@ -1,4 +1,4 @@
-# 10-dars — 2-kun: Amaliy mustahkamlash
+# 14-dars — 2-kun: Amaliy mustahkamlash
 
 - **Davomiyligi:** 45 daqiqa
 - **Mavzu:** Audio, video va YouTube videosini sahifaga joylash

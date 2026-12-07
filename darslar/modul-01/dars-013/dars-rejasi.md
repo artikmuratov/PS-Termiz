@@ -1,6 +1,6 @@
 # Dars №009: Jadvallar (`<table>`, `<tr>`, `<td>`, `<th>`)
 
-- **Modul:** 01-modul — HTML asoslari (1–18-darslar)
+- **Modul:** 01-modul — HTML asoslari (1–22-darslar)
 - **Davomiyligi:** 45 daqiqa
 - **Maqsad:** Veb-sahifada `<table>`, `<tr>`, `<th>` va `<td>` teglari yordamida tartibli jadval yaratishni hamda `<thead>`, `<tbody>`, `colspan`, `rowspan` tushunchalarini sodda darajada qo'llashni o'rganish.
 - **Kerakli vositalar:** VS Code, Live Server, Google Chrome, [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html)
@@ -43,4 +43,4 @@ O'tgan 8-dars ("Men haqimda" mini-loyihasi, ro'yxatlar va havolalar) bo'yicha 3 
   2. Sarlavha katagi uchun `<th>`, oddiy ma'lumot katagi uchun `<td>` ishlatiladi.
   3. Jadval chiroyli chiqishi uchun har bir qatordagi kataklar soni bir-biriga mos bo'lishi kerak.
 - **Ixtiyoriy uyga vazifa:** O'zingizning 5 kunlik maktab dars jadvalingizni HTML jadval ko'rinishida yozib keling.
-- **Keyingi darsda (10-dars):** Sahifaga musiqa pleyeri va video oynasi qo'shadigan **Audio va video** (`<audio>`, `<video>`) teglarini o'rganamiz!
+- **Keyingi darsda (14-dars):** Sahifaga musiqa pleyeri va video oynasi qo'shadigan **Audio va video** (`<audio>`, `<video>`) teglarini o'rganamiz!
