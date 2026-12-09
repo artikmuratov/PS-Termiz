@@ -321,6 +321,118 @@
       overflow: hidden;
     }
 
+    /* Full Flexbox Simulator (10-slayd) */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .sim-controls {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sim-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sim-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sim-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sim-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: #cbd5e1;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sim-btn:hover { border-color: var(--accent); color: #fff; }
+    .sim-btn.active {
+      background: rgba(34, 211, 238, 0.22);
+      border-color: var(--accent);
+      color: #67e8f9;
+    }
+    .sim-range-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .sim-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .sim-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sim-stage-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sim-stage {
+      flex: 1;
+      min-height: 210px;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #060b19;
+      border: 2px dashed rgba(34, 211, 238, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      overflow: auto;
+      transition: width 0.2s ease;
+    }
+    .sim-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+      min-width: 72px;
+    }
+    .sim-item:nth-child(2n) { background: linear-gradient(135deg, #0891b2, #2563eb); }
+    .sim-item:nth-child(3n) { background: linear-gradient(135deg, #059669, #0d9488); }
+    .sim-code {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.42;
+      padding: 12px 14px;
+    }
+
     .controls {
       display: flex;
       justify-content: space-between;
@@ -543,7 +655,88 @@
       </div>
     </section>
 
-    <!-- 10-SLAYD -->
+    <!-- 10-SLAYD: KATTA SIMULYATOR -->
+    <section class="slide">
+      <span class="badge">🎛️ Interaktiv Simulyator · Barcha 6 ta xususiyat</span>
+      <h2>Flexbox Katta Simulyatori</h2>
+      <div class="sim-layout">
+        <div class="sim-controls">
+          <div class="sim-row">
+            <div class="sim-label"><span>1. display</span></div>
+            <div class="sim-btns" data-prop="display">
+              <button class="sim-btn active" onclick="setSim('display','flex',this)">flex</button>
+              <button class="sim-btn" onclick="setSim('display','block',this)">block</button>
+            </div>
+          </div>
+          <div class="sim-row">
+            <div class="sim-label"><span>2. flex-direction</span></div>
+            <div class="sim-btns" data-prop="flexDirection">
+              <button class="sim-btn active" onclick="setSim('flexDirection','row',this)">row</button>
+              <button class="sim-btn" onclick="setSim('flexDirection','column',this)">column</button>
+              <button class="sim-btn" onclick="setSim('flexDirection','row-reverse',this)">row-reverse</button>
+              <button class="sim-btn" onclick="setSim('flexDirection','column-reverse',this)">column-reverse</button>
+            </div>
+          </div>
+          <div class="sim-row">
+            <div class="sim-label"><span>3. justify-content</span></div>
+            <div class="sim-btns" data-prop="justifyContent">
+              <button class="sim-btn active" onclick="setSim('justifyContent','flex-start',this)">flex-start</button>
+              <button class="sim-btn" onclick="setSim('justifyContent','center',this)">center</button>
+              <button class="sim-btn" onclick="setSim('justifyContent','flex-end',this)">flex-end</button>
+              <button class="sim-btn" onclick="setSim('justifyContent','space-between',this)">space-between</button>
+              <button class="sim-btn" onclick="setSim('justifyContent','space-around',this)">space-around</button>
+            </div>
+          </div>
+          <div class="sim-row">
+            <div class="sim-label"><span>4. align-items</span></div>
+            <div class="sim-btns" data-prop="alignItems">
+              <button class="sim-btn" onclick="setSim('alignItems','flex-start',this)">flex-start</button>
+              <button class="sim-btn active" onclick="setSim('alignItems','center',this)">center</button>
+              <button class="sim-btn" onclick="setSim('alignItems','flex-end',this)">flex-end</button>
+              <button class="sim-btn" onclick="setSim('alignItems','stretch',this)">stretch</button>
+            </div>
+          </div>
+          <div class="sim-row">
+            <div class="sim-label"><span>5. flex-wrap</span></div>
+            <div class="sim-btns" data-prop="flexWrap">
+              <button class="sim-btn active" onclick="setSim('flexWrap','nowrap',this)">nowrap</button>
+              <button class="sim-btn" onclick="setSim('flexWrap','wrap',this)">wrap</button>
+            </div>
+          </div>
+          <div class="sim-range-row">
+            <div class="sim-row">
+              <div class="sim-label"><span>6. gap</span><span id="simGapVal">12px</span></div>
+              <input class="sim-range" id="simGapRange" type="range" min="0" max="32" step="2" value="12" oninput="setSimGap(this.value)" />
+            </div>
+            <div class="sim-row">
+              <div class="sim-label"><span>Konteyner eni</span><span id="simWidthVal">100%</span></div>
+              <input class="sim-range" id="simWidthRange" type="range" min="40" max="100" step="5" value="100" oninput="setSimWidth(this.value)" />
+            </div>
+          </div>
+          <div class="sim-label" style="margin-top:2px;">
+            <span>Elementlar soni: <strong id="simCountVal">4</strong></span>
+            <div style="display:flex;gap:6px;">
+              <button class="sim-btn" onclick="changeSimItems(-1)">− Kamaytir</button>
+              <button class="sim-btn" onclick="changeSimItems(1)">+ Qo‘sh</button>
+              <button class="sim-btn" onclick="resetSim()">↺ Qayta boshlash</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-right">
+          <div class="sim-stage-wrap">
+            <div class="panel-head" style="padding-bottom:6px;">
+              <span><span class="win-dots"><i></i><i></i><i></i></span>.konteyner (Jonli natija)</span>
+              <span class="live-pill"><span class="live-dot"></span> SIMULYATOR</span>
+            </div>
+            <div class="sim-stage" id="simStage"></div>
+          </div>
+          <pre class="sim-code"><code id="simCssCode"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11-SLAYD -->
     <section class="slide">
       <span class="badge">🛠️ Amaliyot va Juftlik tekshiruvi</span>
       <h2>Men yozaman — Biz yozamiz — Sen yozasan</h2>
@@ -567,7 +760,7 @@
       </div>
     </section>
 
-    <!-- 11-SLAYD -->
+    <!-- 12-SLAYD -->
     <section class="slide">
       <span class="badge">🏁 Yakun · 6 ta xususiyat shpargalkasi</span>
       <h2>Bugun nimalarni o‘rgandik?</h2>
@@ -587,7 +780,7 @@
     <button class="nav-btn" onclick="prev()">← Oldingi</button>
     <div style="display:flex;align-items:center;">
       <div class="dots" id="dots"></div>
-      <span class="counter" id="counter">1 / 11</span>
+      <span class="counter" id="counter">1 / 12</span>
     </div>
     <button class="nav-btn" onclick="next()">Keyingi →</button>
   </div>
@@ -874,6 +1067,100 @@
         ? '<code>flex-wrap: wrap;</code> — sig‘magan teglar avtomatik keyingi qatorga tushdi!'
         : '<code>flex-wrap: nowrap;</code> — joy yetmasa ham hamma teglar bir qatorda siqilib qoladi.';
     }
+
+    const simLabels = ['1 🚀', '2 🎮', '3 🎨', '4 📚', '5 ⭐', '6 🏆', '7 🧩', '8 🎵'];
+    const simState = {
+      display: 'flex',
+      flexDirection: 'row',
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+      flexWrap: 'nowrap',
+      gap: 12,
+      width: 100,
+      count: 4
+    };
+
+    function renderSim() {
+      const stage = document.getElementById('simStage');
+      const codeEl = document.getElementById('simCssCode');
+      if (!stage || !codeEl) return;
+
+      stage.style.display = simState.display;
+      stage.style.flexDirection = simState.flexDirection;
+      stage.style.justifyContent = simState.justifyContent;
+      stage.style.alignItems = simState.alignItems;
+      stage.style.flexWrap = simState.flexWrap;
+      stage.style.gap = `${simState.gap}px`;
+      stage.style.width = `${simState.width}%`;
+
+      stage.innerHTML = simLabels.slice(0, simState.count)
+        .map((label, i) => `<div class="sim-item" style="${simState.display === 'block' ? 'margin-bottom:6px;' : ''}${i === 1 ? 'padding:14px 16px;' : ''}">${label}</div>`)
+        .join('');
+
+      const lines = simState.display === 'block'
+        ? [
+            `<span class="tok-tag">.konteyner</span> <span class="tok-punc">{</span>`,
+            `  <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">block</span><span class="tok-punc">;</span> <span class="tok-comment">/* Flexbox o'chirilgan */</span>`,
+            `<span class="tok-punc">}</span>`
+          ]
+        : [
+            `<span class="tok-tag">.konteyner</span> <span class="tok-punc">{</span>`,
+            `  <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>`,
+            `  <span class="tok-attr">flex-direction</span><span class="tok-punc">:</span> <span class="tok-str">${simState.flexDirection}</span><span class="tok-punc">;</span>`,
+            `  <span class="tok-attr">justify-content</span><span class="tok-punc">:</span> <span class="tok-str">${simState.justifyContent}</span><span class="tok-punc">;</span>`,
+            `  <span class="tok-attr">align-items</span><span class="tok-punc">:</span> <span class="tok-str">${simState.alignItems}</span><span class="tok-punc">;</span>`,
+            `  <span class="tok-attr">flex-wrap</span><span class="tok-punc">:</span> <span class="tok-str">${simState.flexWrap}</span><span class="tok-punc">;</span>`,
+            `  <span class="tok-attr">gap</span><span class="tok-punc">:</span> <span class="tok-str">${simState.gap}px</span><span class="tok-punc">;</span>`,
+            `<span class="tok-punc">}</span>`
+          ];
+      codeEl.innerHTML = lines.join('\n');
+    }
+
+    function setSim(prop, val, btn) {
+      simState[prop] = val;
+      btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSim();
+    }
+
+    function setSimGap(val) {
+      simState.gap = Number(val);
+      document.getElementById('simGapVal').textContent = `${val}px`;
+      renderSim();
+    }
+
+    function setSimWidth(val) {
+      simState.width = Number(val);
+      document.getElementById('simWidthVal').textContent = `${val}%`;
+      renderSim();
+    }
+
+    function changeSimItems(delta) {
+      simState.count = Math.min(8, Math.max(2, simState.count + delta));
+      document.getElementById('simCountVal').textContent = simState.count;
+      renderSim();
+    }
+
+    function resetSim() {
+      Object.assign(simState, {
+        display: 'flex', flexDirection: 'row', justifyContent: 'flex-start',
+        alignItems: 'center', flexWrap: 'nowrap', gap: 12, width: 100, count: 4
+      });
+      document.getElementById('simGapRange').value = 12;
+      document.getElementById('simGapVal').textContent = '12px';
+      document.getElementById('simWidthRange').value = 100;
+      document.getElementById('simWidthVal').textContent = '100%';
+      document.getElementById('simCountVal').textContent = '4';
+      document.querySelectorAll('.sim-btns').forEach(group => {
+        const prop = group.dataset.prop;
+        group.querySelectorAll('.sim-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.textContent.trim() === simState[prop]);
+        });
+      });
+      renderSim();
+    }
+
+    renderSim();
 
     function getSlideFromUrl() {
       const params = new URLSearchParams(window.location.search);
