@@ -1,17 +1,18 @@
 # Kunlik hisobot — Dars №004
 
-- **Mavzu:** Display Flex: konteyner va elementlar
-- **Turi:** Ma’ruza
-- **Git/GitHub holati:** materiallar bilan birga commit va push qilinadi.
+- **Mavzu:** Display Flex asoslari (`display: flex`, `flex-direction`, `gap`)
+- **Turi:** Ma’ruza + amaliy mashg‘ulot
+- **Holat:** 10-dars standarti asosida qayta ko‘rib chiqildi va yangilandi.
 
 ## Materiallar
 - [Dars rejasi](./dars-rejasi.md)
 - [Amaliy reja](./amaliy-dars-rejasi.md)
 - [Slayd](./slayd.html)
 - [Namuna](./amaliyot/index.html)
-- [Starter](./amaliyot/starter.html)
+- [Starter (3 darajali)](./amaliyot/starter.html)
 - [Uyga vazifa](./uyga-vazifa.md)
 
 ## Amaliy topshiriqlar
-1. Sinf menyusi: Fan nomlarini gorizontal menyuga joyla; ular orasidagi bo‘shliqni gap bilan sozla.
-2. Kitob javoni: Kitob kartalarini ustun qilib ter; har birida nom va qisqa izoh bo‘lsin.
+1. **Sinf menyusi (`row`):** Fan nomlarini gorizontal menyuga joylash va `gap` bilan oralarini ochish.
+2. **Kitob javoni (`column`):** Kitob kartalarini ustun qilib terish.
+3. **Yulduzcha (3-daraja):** Ichma-ich Flexbox yordamida mini profil kartasi yasash.

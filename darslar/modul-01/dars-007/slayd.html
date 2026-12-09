@@ -1,7 +1,408 @@
-<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dars 007: Flexbox maketlari: kartalar va hisob paneli</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#14233d;color:#f8fafc;font:20px Arial,sans-serif}.slide{display:none;min-height:82vh;padding:6vh 8vw}.slide.active{display:block}.badge{color:#b8ebf5}h1,h2{color:#70d9d0}p,li{line-height:1.5}pre{padding:16px;background:#0b1224;color:#a6f0dd;border-radius:10px;white-space:pre-wrap}button{padding:10px 16px;background:#3568c8;color:white;border:0;border-radius:8px;font-size:17px;cursor:pointer}.preview{margin-top:16px;padding:16px;background:#f5f8ff;color:#26364f;border-radius:10px}.menu,.week-strip{display:flex;flex-direction:row;gap:12px}.books,.route{display:flex;flex-direction:column;gap:10px}.welcome{display:flex;justify-content:center;align-items:center;min-height:120px}.tags{display:flex;flex-wrap:wrap;gap:8px}.members{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px}.scoreboard{display:flex;justify-content:space-between;align-items:center;gap:12px}.menu a,.week-strip span,.books article,.route article,.welcome,.tags span,.members article,.scoreboard span,.scoreboard b{padding:12px;background:#dfeeff;color:#20416b;border-radius:8px}.tip{margin-top:16px;padding:12px;background:#203653;border-left:4px solid #70d9d0;border-radius:8px}</style></head><body><div id="slides"><section class='slide active'><span class='badge'>Dars 007 · 1/8</span><h1>Maqsad</h1><p>justify-content, align-items, flex-wrap va gap yordamida ikki xil maket tuzish.</p></section><section class='slide '><span class='badge'>Dars 007 · 2/8</span><h2>Tezkor savollar</h2><ul><li>justify-content qaysi yo‘nalishda tekislaydi?</li><li>align-items qaysi yo‘nalishda ishlaydi?</li><li>flex-wrap sig‘magan kartalarga nima qiladi?</li></ul></section><section class='slide '><span class='badge'>Dars 007 · 3/8</span><h2>Hayotiy o‘xshatish</h2><p>Bugun klub kartalarini sig‘ganicha qatorlarga joylaymiz, o‘yin hisobini esa bitta chiziqda tekislaymiz.</p><ul><li>flex-wrap sig‘magan elementlarni keyingi qatorga o‘tkazadi.</li><li>justify-content asosiy, align-items ko‘ndalang yo‘nalishda tekislaydi.</li><li>Kartalar galereyasi va hisob paneli Flexbox’ning ikki xil qo‘llanishidir.</li></ul></section><section class='slide '><span class='badge'>Dars 007 · 4/8</span><h2>Klub a’zolari kartalari</h2><p>A’zolar kartalarini qatorga joyla; joy yetmasa keyingi qatorga tushir.</p><pre id='code1'></pre><button onclick='typeCode(1)'>Kodni qatorma-qator ko‘rsat</button><div class='preview members'><div class='members'><article>Ali · Shaxmat</article><article>Malika · Rasm</article><article>Aziz · Robot</article></div></div></section><section class='slide '><span class='badge'>Dars 007 · 5/8</span><h2>O‘yin hisob paneli</h2><p>Jamoa nomi, hisob va vaqtni bir qatorda vertikal markazla.</p><pre id='code2'></pre><button onclick='typeCode(2)'>Kodni qatorma-qator ko‘rsat</button><div class='preview scoreboard'><div class='scoreboard'><span>Ko‘klar</span><b>2 : 1</b><span>08:30</span></div></div></section><section class='slide '><span class='badge'>Dars 007 · 6/8</span><h2>Ikki amaliy topshiriq</h2><ol><li><b>Klub a’zolari kartalari:</b> A’zolar kartalarini qatorga joyla; joy yetmasa keyingi qatorga tushir.</li><li><b>O‘yin hisob paneli:</b> Jamoa nomi, hisob va vaqtni bir qatorda vertikal markazla.</li></ol></section><section class='slide '><span class='badge'>Dars 007 · 7/8</span><h2>Juftlik tekshiruvi</h2><ul><li>Ikkala maketni brauzerda ko‘r.</li><li>Ularning farqini ayt.</li><li>Flexbox qoidasini qaysi elementga yozganingni ko‘rsat.</li></ul></section><section class='slide '><span class='badge'>Dars 007 · 8/8</span><h2>Xulosa</h2><ul><li>flex-wrap sig‘magan elementlarni keyingi qatorga o‘tkazadi.</li><li>justify-content asosiy, align-items ko‘ndalang yo‘nalishda tekislaydi.</li><li>Kartalar galereyasi va hisob paneli Flexbox’ning ikki xil qo‘llanishidir.</li></ul><div class='tip'>Keyingi dars: Keyingi darsda HTML matnlarini formatlashni o‘rganamiz.</div></section></div><nav style="position:fixed;bottom:10px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px"><button onclick="move(-1)">← Oldingi</button><span id="count">1 / 8</span><button onclick="move(1)">Keyingi →</button></nav><script>
-const slides=[...document.querySelectorAll('.slide')];let current=0;const samples={"1": ".members { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 12px; }", "2": ".scoreboard { display: flex; justify-content: space-between; align-items: center; gap: 12px; }"};
-function move(step){slides[current].classList.remove('active');current=(current+step+slides.length)%slides.length;slides[current].classList.add('active');document.getElementById('count').textContent=(current+1)+' / '+slides.length}
-function typeCode(n){const box=document.getElementById('code'+n);let i=0;box.textContent='';const text=samples[n];const timer=setInterval(()=>{box.textContent+=text[i++]||'';if(i>text.length)clearInterval(timer)},18)}
-document.addEventListener('keydown',e=>{if(e.target.closest('button,a'))return;if(e.key==='ArrowRight'||e.key===' ')move(1);if(e.key==='ArrowLeft')move(-1)});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7-dars: O‘raladigan kartalar va hisob paneli (Amaliy mustahkamlash)</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+      --accent: #38bdf8; --accent2: #a78bfa; --ok: #34d399; --warn: #fbbf24; --code-bg: #020617;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); height: 100vh; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .deck { flex: 1; position: relative; }
+    .slide {
+      position: absolute; inset: 0; padding: 48px 64px;
+      display: none; flex-direction: column; justify-content: center; gap: 22px;
+    }
+    .slide.active { display: flex; }
+    .badge {
+      display: inline-block; width: fit-content; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); color: var(--accent); font-weight: 600; font-size: 15px;
+    }
+    h1 { font-size: 48px; line-height: 1.15; }
+    h2 { font-size: 34px; color: var(--accent); }
+    p, li { font-size: 23px; line-height: 1.5; color: #e2e8f0; }
+    ul, ol { padding-left: 28px; display: flex; flex-direction: column; gap: 12px; }
+    pre {
+      background: var(--code-bg); border: 1px solid #334155; border-radius: 12px;
+      padding: 18px; font-size: 18px; line-height: 1.5; overflow-x: auto; color: #e2e8f0;
+    }
+    .tip {
+      background: var(--card); border-left: 4px solid var(--accent2);
+      padding: 16px 20px; border-radius: 8px; font-size: 21px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .box { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+    .box h3 { font-size: 22px; color: var(--ok); margin-bottom: 10px; }
+    .box pre { margin-top: 14px; padding: 14px 16px; font-size: 16px; line-height: 1.45; }
+    .tok-punc { color: #94a3b8; } .tok-tag { color: #fb7185; font-weight: 600; }
+    .tok-attr { color: #fbbf24; } .tok-str { color: #34d399; }
+    .tok-text { color: #e2e8f0; } .tok-comment { color: #6a9955; font-style: italic; }
+
+    .live-layout { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: stretch; }
+    .live-panel {
+      background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px; min-height: 360px;
+    }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 16px; color: var(--muted); border-bottom: 1px solid #334155; padding-bottom: 10px;
+    }
+    .live-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ok); font-weight: 600; }
+    .live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .live-code { flex: 1; margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
+    .live-preview {
+      flex: 1; background: #0b1120; border: 1px solid #334155; border-radius: 10px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: center; gap: 12px;
+    }
+    .demo-status {
+      font-size: 16px; color: var(--warn); background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.25); border-radius: 8px; padding: 10px 14px;
+    }
+    .replay-btn {
+      padding: 6px 12px; font-size: 14px; border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35); cursor: pointer;
+    }
+    .demo-member {
+      padding: 8px 12px; background: #1e293b; border: 1px solid #38bdf8;
+      border-radius: 8px; font-size: 15px;
+    }
+    .controls {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 32px; background: #020617; border-top: 1px solid #1e293b;
+    }
+    button {
+      background: var(--card); color: var(--text); border: 1px solid #334155;
+      padding: 10px 20px; border-radius: 10px; font-size: 16px; cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .counter { color: var(--muted); font-size: 16px; }
+    a.action-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <section class="slide active">
+      <span class="badge">1-modul · 7-dars (To‘liq amaliy mustahkamlash)</span>
+      <h1>O‘raladigan kartalar va<br />o‘yin hisob paneli</h1>
+      <p>Bugun yangi nazariya yo‘q — 6-darsdagi bilimlarni <strong>3 darajali</strong> real maketlarda mustahkamlaymiz!</p>
+      <div class="tip">🎯 <strong>Bugungi loyihalar:</strong> Klub a’zolari kartalari (<code>flex-wrap</code>) va O‘yin hisob paneli (<code>space-between</code>).</div>
+    </section>
+
+    <section class="slide">
+      <span class="badge">Tezkor takrorlash · 5 daqiqa</span>
+      <h2>6-darsdan 3 ta savol</h2>
+      <ul>
+        <li>1. Elementlar sig‘maganda keyingi qatorga tushishi uchun nima yozamiz?</li>
+        <li>2. Elementlarni ikki chetga yoyish uchun <code>justify-content</code> ga qaysi qiymat beriladi?</li>
+        <li>3. Ko‘ndalang o‘q bo‘ylab markazga tekislash qaysi xususiyat bilan qilinadi?</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <span class="badge">Eslatma · Qisqa formula</span>
+      <h2>Kartalar va Hisob paneli shabloni</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>O‘raladigan kartalar</h3>
+          <p>Kartalar qatorga sig‘masa pastga tushadi:</p>
+          <pre><span class="tok-tag">.members</span> <span class="tok-punc">{</span>
+  <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
+  <span class="tok-attr">flex-wrap</span><span class="tok-punc">:</span> <span class="tok-str">wrap</span><span class="tok-punc">;</span>
+  <span class="tok-attr">gap</span><span class="tok-punc">:</span> <span class="tok-str">12px</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span></pre>
+        </div>
+        <div class="box">
+          <h3>Hisob paneli</h3>
+          <p>Chap, o‘rta va o‘ng qismni tekis joylash:</p>
+          <pre><span class="tok-tag">.score</span> <span class="tok-punc">{</span>
+  <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
+  <span class="tok-attr">justify-content</span><span class="tok-punc">:</span> <span class="tok-str">space-between</span><span class="tok-punc">;</span>
+  <span class="tok-attr">align-items</span><span class="tok-punc">:</span> <span class="tok-str">center</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide live-slide">
+      <span class="badge">Live Demo 1 · 1-daraja namunasi</span>
+      <h2>Klub a’zolari kartalari (<code>flex-wrap: wrap</code>)</h2>
+      <div class="live-layout">
+        <div class="live-panel">
+          <div class="panel-head">
+            <span>HTML + CSS · amaliyot/index.html</span>
+            <div>
+              <button class="replay-btn" onclick="startDemo1()">↻ Qayta ko‘rsat</button>
+              <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+            </div>
+          </div>
+          <pre class="live-code"><code id="animatedCode1"></code></pre>
+        </div>
+        <div class="live-panel">
+          <div class="panel-head"><span>Brauzerdagi natija</span></div>
+          <div class="live-preview" id="animatedPreview1"></div>
+          <div class="demo-status" id="demoStatus1">Kod yozilishini kutyapti...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide live-slide">
+      <span class="badge">Live Demo 2 · 2-daraja namunasi</span>
+      <h2>O‘yin hisob paneli (<code>space-between</code>)</h2>
+      <div class="live-layout">
+        <div class="live-panel">
+          <div class="panel-head">
+            <span>HTML + CSS · amaliyot/index.html</span>
+            <div>
+              <button class="replay-btn" onclick="startDemo2()">↻ Qayta ko‘rsat</button>
+              <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+            </div>
+          </div>
+          <pre class="live-code"><code id="animatedCode2"></code></pre>
+        </div>
+        <div class="live-panel">
+          <div class="panel-head"><span>Brauzerdagi natija</span></div>
+          <div class="live-preview" id="animatedPreview2"></div>
+          <div class="demo-status" id="demoStatus2">Kod yozilishini kutyapti...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="badge">Mustaqil amaliyot · 30 daqiqa</span>
+      <h2>3 darajali topshiriq (<code>starter.html</code>)</h2>
+      <ol>
+        <li><strong>1-daraja (Oson):</strong> 6 ta klub a’zosi kartasini <code>flex-wrap: wrap</code> bilan joylash.</li>
+        <li><strong>2-daraja (O‘rta):</strong> O‘yin hisob panelini <code>space-between</code> va <code>align-items: center</code> bilan yasash.</li>
+        <li><strong>3-daraja (Yulduzcha):</strong> O‘yin g‘olibi bannerini tuzish.</li>
+      </ol>
+      <div class="tip">📂 Fayllar: <a class="action-link" href="amaliyot/index.html" target="_blank">amaliyot/index.html</a> | <a class="action-link" href="amaliyot/starter.html" target="_blank">amaliyot/starter.html</a></div>
+    </section>
+
+    <section class="slide">
+      <span class="badge">Juftlik tekshiruvi · 7 daqiqa</span>
+      <h2>Bir-biringizning ishingizni tekshiring</h2>
+      <ul>
+        <li>✅ Kartalar oynani toraytirganda keyingi qatorga o‘tyaptimi?</li>
+        <li>✅ Hisob panelidagi 3 qism bir qatorda tekis turibdimi?</li>
+        <li>✅ 3-darajada kubok belgisi markazlashganmi?</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <span class="badge">Yakun va baholash</span>
+      <h2>Flexbox moduli ajoyib yakunlandi!</h2>
+      <ul>
+        <li>Siz endi <code>display: flex</code>, <code>flex-direction</code>, <code>gap</code>, <code>justify-content</code>, <code>align-items</code> va <code>flex-wrap</code> ni bilasiz!</li>
+        <li>3-darajani bajarganlar <strong>"Flexbox chempioni"</strong> yulduzchasini oladi!</li>
+      </ul>
+      <div class="tip">🚀 <strong>Keyingi dars (8-dars):</strong> Matnni belgilash teglari (<code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>) bilan qisqa maqola formatlaymiz!</div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button onclick="prev()">← Oldingi</button>
+    <span class="counter" id="counter">1 / 8</span>
+    <button onclick="next()">Keyingi →</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0, demo1Timer = null, demo2Timer = null;
+
+    const demo1Lines = [
+      '<!-- Klub a\'zolari kartalari -->',
+      '<div class="members">',
+      '  <article>Ali · Shaxmat</article>',
+      '  <article>Malika · Rasm</article>',
+      '  <article>Aziz · Robot</article>',
+      '  <article>Madina · Kitob</article>',
+      '</div>',
+      '<!-- O\'raladigan qatorlar -->',
+      '<style>',
+      '  .members { display: flex; flex-wrap: wrap; gap: 10px; }',
+      '</style>'
+    ];
+
+    const demo2Lines = [
+      '<!-- O\'yin hisob paneli -->',
+      '<div class="score">',
+      '  <span>Ko\'klar</span>',
+      '  <b>3 : 2</b>',
+      '  <span>12:45</span>',
+      '</div>',
+      '<!-- Ikki chetga ajratish -->',
+      '<style>',
+      '  .score { display: flex; justify-content: space-between; align-items: center; }',
+      '</style>'
+    ];
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightHtml(code) {
+      let out = '', i = 0, inTag = false;
+      while (i < code.length) {
+        if (!inTag) {
+          if (code.startsWith('<!--', i)) {
+            const end = code.indexOf('-->', i + 4);
+            const endIdx = end === -1 ? code.length : end + 3;
+            out += `<span class="tok-comment">${escapeHtml(code.slice(i, endIdx))}</span>`;
+            i = endIdx;
+          } else if (code[i] === '<') {
+            inTag = true;
+            const isClose = code[i + 1] === '/';
+            out += `<span class="tok-punc">${isClose ? '&lt;/' : '&lt;'}</span>`;
+            i += isClose ? 2 : 1;
+            const nameStart = i;
+            while (i < code.length && /[a-zA-Z0-9-]/.test(code[i])) i += 1;
+            if (i > nameStart) out += `<span class="tok-tag">${escapeHtml(code.slice(nameStart, i))}</span>`;
+          } else {
+            const nextLt = code.indexOf('<', i);
+            const endIdx = nextLt === -1 ? code.length : nextLt;
+            out += `<span class="tok-text">${escapeHtml(code.slice(i, endIdx))}</span>`;
+            i = endIdx;
+          }
+        } else {
+          if (/\s/.test(code[i])) {
+            const wsStart = i; while (i < code.length && /\s/.test(code[i])) i += 1;
+            out += code.slice(wsStart, i);
+          } else if (code[i] === '>') {
+            out += '<span class="tok-punc">&gt;</span>'; inTag = false; i += 1;
+          } else if (code[i] === '=') {
+            out += '<span class="tok-punc">=</span>'; i += 1;
+          } else if (code[i] === '"' || code[i] === "'") {
+            const quote = code[i], strStart = i; i += 1;
+            while (i < code.length && code[i] !== quote) i += 1;
+            if (i < code.length && code[i] === quote) i += 1;
+            out += `<span class="tok-str">${escapeHtml(code.slice(strStart, i))}</span>`;
+          } else {
+            const attrStart = i;
+            while (i < code.length && !/[\s=>"'<]/.test(code[i])) i += 1;
+            out += i === attrStart ? escapeHtml(code[i++]) : `<span class="tok-attr">${escapeHtml(code.slice(attrStart, i))}</span>`;
+          }
+        }
+      }
+      return out;
+    }
+
+    function startDemo1() {
+      const codeBox = document.getElementById('animatedCode1');
+      const preview = document.getElementById('animatedPreview1');
+      const status = document.getElementById('demoStatus1');
+      if (!codeBox || !preview || !status) return;
+      clearTimeout(demo1Timer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p style="color:#94a3b8;">Kod yozilishini kutyapti...</p>';
+      status.textContent = 'A’zolar kartalarini qo‘shyapmiz...';
+      let lineIndex = 0, charIndex = 0, typedCode = '';
+      function updatePreview(line) {
+        if (line === 6) {
+          preview.innerHTML = '<div><div class="demo-member">Ali · Shaxmat</div><div class="demo-member">Malika · Rasm</div><div class="demo-member">Aziz · Robot</div><div class="demo-member">Madina · Kitob</div></div>';
+          status.textContent = 'Hozircha kartalar ustma-ust turibdi.';
+        } else if (line === 9) {
+          preview.innerHTML = '<div style="max-width:290px;display:flex;flex-wrap:wrap;gap:10px;"><div class="demo-member">Ali · Shaxmat</div><div class="demo-member">Malika · Rasm</div><div class="demo-member">Aziz · Robot</div><div class="demo-member">Madina · Kitob</div></div>';
+          status.textContent = 'Tayyor! flex-wrap: wrap kartalarni ikki qatorga chiroyli o‘radi!';
+        }
+      }
+      function typeNext() {
+        if (lineIndex >= demo1Lines.length) return;
+        const line = demo1Lines[lineIndex];
+        if (charIndex < line.length) {
+          typedCode += line[charIndex++];
+          codeBox.innerHTML = highlightHtml(typedCode);
+          demo1Timer = setTimeout(typeNext, 20);
+          return;
+        }
+        updatePreview(lineIndex);
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
+        lineIndex++; charIndex = 0;
+        demo1Timer = setTimeout(typeNext, 180);
+      }
+      typeNext();
+    }
+
+    function startDemo2() {
+      const codeBox = document.getElementById('animatedCode2');
+      const preview = document.getElementById('animatedPreview2');
+      const status = document.getElementById('demoStatus2');
+      if (!codeBox || !preview || !status) return;
+      clearTimeout(demo2Timer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p style="color:#94a3b8;">Kod yozilishini kutyapti...</p>';
+      status.textContent = 'Hisob panelini yozmoqdamiz...';
+      let lineIndex = 0, charIndex = 0, typedCode = '';
+      function updatePreview(line) {
+        if (line === 5) {
+          preview.innerHTML = '<div style="padding:12px;background:#1e293b;border:1px solid #34d399;border-radius:10px;"><span>Ko‘klar</span> <b>3 : 2</b> <span>12:45</span></div>';
+          status.textContent = 'Hozircha ular bir-biriga yopishib turibdi.';
+        } else if (line === 8) {
+          preview.innerHTML = '<div style="padding:12px 16px;background:#1e293b;border:1px solid #34d399;border-radius:10px;display:flex;justify-content:space-between;align-items:center;"><span>Ko‘klar</span><b style="font-size:24px;color:#34d399;">3 : 2</b><span>12:45</span></div>';
+          status.textContent = 'Tayyor! space-between va align-items: center panelni tekisladi!';
+        }
+      }
+      function typeNext() {
+        if (lineIndex >= demo2Lines.length) return;
+        const line = demo2Lines[lineIndex];
+        if (charIndex < line.length) {
+          typedCode += line[charIndex++];
+          codeBox.innerHTML = highlightHtml(typedCode);
+          demo2Timer = setTimeout(typeNext, 20);
+          return;
+        }
+        updatePreview(lineIndex);
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
+        lineIndex++; charIndex = 0;
+        demo2Timer = setTimeout(typeNext, 180);
+      }
+      typeNext();
+    }
+
+    function getSlideFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = Number.parseInt(params.get('sahifa') ?? params.get('slide') ?? '1', 10);
+      return Number.isNaN(raw) || raw < 1 || raw > slides.length ? 0 : raw - 1;
+    }
+
+    function show(n, syncHistory = true) {
+      clearTimeout(demo1Timer); clearTimeout(demo2Timer);
+      slides[idx].classList.remove('active');
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add('active');
+      document.getElementById('counter').textContent = `${idx + 1} / ${slides.length}`;
+      if (syncHistory) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('sahifa', String(idx + 1));
+          const current = new URLSearchParams(window.location.search).get('sahifa');
+          if (current === null) history.replaceState({ slide: idx }, '', url.toString());
+          else if (current !== String(idx + 1)) history.pushState({ slide: idx }, '', url.toString());
+        } catch {}
+      }
+      if (idx === 3) startDemo1();
+      if (idx === 4) startDemo2();
+    }
+
+    const next = () => show(idx + 1);
+    const prev = () => show(idx - 1);
+    window.addEventListener('popstate', () => show(getSlideFromUrl(), false));
+    document.addEventListener('keydown', (e) => {
+      if (e.target.closest('button, a, audio, video, input, textarea, select')) return;
+      if (e.key === ' ') e.preventDefault();
+      if (e.key === 'ArrowRight' || e.key === ' ') next();
+      if (e.key === 'ArrowLeft') prev();
+    });
+    show(getSlideFromUrl());
+  </script>
+</body>
+</html>

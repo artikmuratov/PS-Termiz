@@ -1,27 +1,28 @@
-# Dars №007: Flexbox maketlari: kartalar va hisob paneli — amaliyot
+# Mustahkamlash Darsi (45 daqiqalik to‘liq amaliyot) — Dars №007: O‘raladigan kartalar va hisob paneli
 
-Ushbu fayl 6-dars ma’ruzasi va 7-dars amaliy mustahkamlashi uchun. **Alohida yangi dars qo‘shilmaydi**: 4 darslik rejaning 8-darsi amaliy mustahkamlashdir.
-
+- **Modul:** 01-modul — HTML asoslari va Flexboxga kirish
+- **Turi:** To‘liq amaliy mustahkamlash darsi (yangi nazariya yo‘q)
 - **Davomiyligi:** 45 daqiqa
-- **Turi:** to‘liq amaliyot; yangi nazariya yo‘q
-- **Maqsad:** Flexbox yordamida kartalarni o‘rash va panel ichidagi qismlarni tekislash.
-- **Fayllar:** `amaliyot/index.html` — namuna; `amaliyot/starter.html` — o‘quvchi ishlaydigan shablon.
+- **Maqsad:** `flex-wrap`, `justify-content` (`space-around`, `space-between`) va `align-items` (`center`) ni 3 darajali amaliy mashqlar orqali mustahkamlash.
+- **Kerakli fayllar:** [amaliyot/index.html](./amaliyot/index.html), [amaliyot/starter.html](./amaliyot/starter.html), [slayd.html](./slayd.html)
 
-## Amaliy mashg‘ulot rejasi
+---
 
-### 0–5 daqiqa — Ishga tayyorlanish
-Starter faylni oching, brauzerda ko‘rsating va bugungi ikki topshiriqni o‘qing.
+## 45 daqiqalik amaliy reja
 
-### 5–20 daqiqa — 1-topshiriq: Klub a’zolari kartalari
-6 ta a’zo kartasini moslashuvchan qatorlarga joylashtir; tor joyda o‘ralsin.
+### 1. Tezkor takrorlash va maqsad (0–5 daqiqa)
+- Og‘zaki savol-javob: `flex-wrap: wrap` nima qiladi? `space-between` va `center` qanday farq qiladi?
+- [amaliyot/starter.html](./amaliyot/starter.html) faylini ochtirib, 3 darajali topshiriqlarni tushuntirish.
 
-### 20–35 daqiqa — 2-topshiriq: O‘yin hisob paneli
-jamoa nomi, hisob va vaqtni bitta panelda ikki chetga ajratib, o‘rtasini tekisla.
+### 2. Mustaqil amaliyot: 3 darajali topshiriq (5–35 daqiqa — 30 daqiqa)
+- **1-daraja (Oson — 10 daqiqa):** `.my-members` ga `display: flex; flex-wrap: wrap; justify-content: space-around; gap: 12px;` yozib, 6 ta klub a’zosi kartasini yaratish.
+- **2-daraja (O‘rta — 12 daqiqa):** `.my-score` ga `display: flex; justify-content: space-between; align-items: center; gap: 12px;` yozib, o‘yin hisob panelini yasash.
+- **3-daraja ("Yulduzcha" — 8 daqiqa):** `.my-winner` va `.my-winner-badge` klasslarini moslab, o‘yin g‘olibi bannerini tuzish.
 
-### 35–42 daqiqa — Juftlikda tekshirish
-- [ ] Kartalar sig‘maganda keyingi qatorga o‘tadi.
-- [ ] Hisob panelining uch qismi tartibli va tekis.
-- [ ] Ikki ishning ko‘rinishi va maqsadi bir-biridan farq qiladi.
+### 3. Juftlik tekshiruvi (35–42 daqiqa)
+- [ ] Kartalar tor joyda keyingi qatorga tushadi.
+- [ ] Hisob paneli elementlari ikki chetga va markazga tekis joylashgan.
+- [ ] 3-darajada kubok belgisi quti o‘rtasida turibdi.
 
-### 42–45 daqiqa — Yakun
-Har kim ikki natijadan birini ko‘rsatib, ishlatgan CSS xususiyatini aytadi.
+### 4. Yakun va baholash (42–45 daqiqa)
+- Eng chiroyli klub kartalari va hisob panellarini ekranda ko‘rsatish va **"Flexbox chempioni"** yulduzchasini topshirish.

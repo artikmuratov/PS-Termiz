@@ -1,3 +1,201 @@
-<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dars 004 — Starter</title><style>body{margin:0;padding:20px;background:#eef5ff;color:#26364f;font:16px Arial,sans-serif}main{max-width:820px;margin:auto}header{padding:22px;color:#fff;background:linear-gradient(120deg,#3568c8,#169c9a);border-radius:14px;text-align:center}section{margin-top:16px;padding:18px;background:#fff;border:1px solid #cbdcf5;border-radius:12px}h2{margin-top:0;color:#2857a7}.task{padding:14px;background:#f0f6ff;border-radius:10px}.work{margin-top:14px;padding:14px;background:#fff9e8;border:1px dashed #e8ca72;border-radius:10px}.item{padding:12px;background:#e7f1ff;border-radius:9px}.row,.column,.center,.wrap,.panel{padding:14px;background:#f2f7ff;border:1px solid #d8e4f5;border-radius:10px}.row a,.column article,.center div,.wrap span,.panel span,.panel b{padding:12px;background:#e7f1ff;border-radius:9px}button{padding:9px 14px;border:0;border-radius:7px;background:#3568c8;color:white}.todo{color:#52637a;font-size:14px}
-.menu { /* TODO: display:flex; flex-direction:row; gap:12px; */ }
-.books { /* TODO: display:flex; flex-direction:column; gap:10px; */ }</style></head><body><main><header><p>12 yosh uchun · Dars 004</p><h1>Display Flex: konteyner va elementlar</h1><p>Har bir bo‘limda HTML tayyor. CSS qoidalarini o‘zing yozib, natijani brauzerda ko‘r.</p></header><section><h2>1-topshiriq: Sinf menyusi</h2><p>Fan nomlarini gorizontal qatorga joylashtir, oralariga teng bo‘shliq ber.</p><div class="menu"><a href="#">Matematika</a><a href="#">Tabiat</a><a href="#">Kitoblar</a></div><div class="work"><b>O‘zing bajar:</b><div class="menu"><a href="#">Matematika</a><a href="#">Tabiat</a><a href="#">Kitoblar</a></div><p class="todo">Yuqoridagi <code>.menu</code> qoidasidagi TODO joyini to‘ldir.</p></div></section><section><h2>2-topshiriq: Kitob javoni</h2><p>Kitoblarni ustun qilib joylashtir va kartalar orasini och.</p><div class="books"><article><b>Sayyora siri</b><p>Kosmos haqida</p></article><article><b>Yashil sayyora</b><p>Tabiat haqida</p></article></div><div class="work"><b>O‘zing bajar:</b><div class="books"><article><b>Sayyora siri</b><p>Kosmos haqida</p></article><article><b>Yashil sayyora</b><p>Tabiat haqida</p></article></div><p class="todo">Yuqoridagi <code>.books</code> qoidasidagi TODO joyini to‘ldir.</p></div></section><section><h2>Qo‘shimcha sinov</h2><p>Menyudagi bo‘shliqni kattalashtir, kitob kartalarining rangini o‘zgartir.</p></section></main></body></html>
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misol va Sening Varianting — Mustahkamlash (4-dars)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      max-width: 840px;
+      margin: 36px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    h1 { color: #38bdf8; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    h2 { color: #a78bfa; margin-top: 0; margin-bottom: 10px; }
+    .example {
+      background: #020617;
+      border-left: 4px solid #34d399;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .todo {
+      background: rgba(56, 189, 248, 0.08);
+      border: 2px dashed #38bdf8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    code {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Tayyor misollar stillari */
+    .menu-namuna {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .menu-namuna a, .my-menu a {
+      padding: 8px 14px;
+      background: #1e293b;
+      color: #7dd3fc;
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .books-namuna {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .books-namuna article, .my-books article {
+      padding: 12px;
+      background: #1e293b;
+      border-left: 4px solid #34d399;
+      border-radius: 8px;
+    }
+
+    .profile-namuna {
+      display: flex;
+      flex-direction: row;
+      gap: 14px;
+      margin-top: 10px;
+      padding: 12px;
+      background: #1e293b;
+      border-radius: 10px;
+    }
+    .avatar {
+      padding: 14px 18px;
+      background: #38bdf8;
+      color: #020617;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+    .profile-info-namuna {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ==========================================================
+       SENING CSS KODING SHU YERDAN BOSHLANADI!
+       ========================================================== */
+
+    /* 1-DARAJA: .my-menu klassiga display: flex; flex-direction: row; gap: 14px; yoz */
+    .my-menu {
+      margin-top: 10px;
+    }
+
+    /* 2-DARAJA: .my-books klassiga display: flex; flex-direction: column; gap: 12px; yoz */
+    .my-books {
+      margin-top: 10px;
+    }
+
+    /* 3-DARAJA (YULDUZCHA): .my-profile ni row, .my-profile-info ni column qil */
+    .my-profile {
+      margin-top: 10px;
+      padding: 12px;
+      background: #1e293b;
+      border-radius: 10px;
+    }
+    .my-profile-info {
+      /* Bu yerga display: flex; flex-direction: column; gap: 4px; yoz */
+    }
+  </style>
+</head>
+<body>
+  <h1>Display Flex Ustasi (Misol → Sening varianting)</h1>
+  <p>Har bir bo'limda avval <strong>tayyor misolni</strong> ko'r, keyin yuqoridagi <code>&lt;style&gt;</code> ichida va pastdagi HTML qismida <strong>o'z variantingni</strong> yasa!</p>
+
+  <!-- 1-DARAJA (OSON) -->
+  <div class="card">
+    <h2>1-daraja (Oson): Sinf menyusi (<code>row</code>)</h2>
+
+    <div class="example">
+      <strong>Tayyor misol (Namuna):</strong>
+      <nav class="menu-namuna">
+        <a href="#">Matematika</a>
+        <a href="#">Tabiat</a>
+        <a href="#">Kitoblar</a>
+      </nav>
+    </div>
+
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> Yuqoridagi <code>.my-menu</code> qoidasiga <code>display: flex; flex-direction: row; gap: 14px;</code> yoz va pastga 4 ta sevimli faningni qo'sh:
+      <nav class="my-menu">
+        <!-- SENING VARIANTING 1: Pastga <a href="#">...</a> teglari bilan 4 ta fan yoz -->
+        <a href="#">Informatika</a>
+        <a href="#">Ingliz tili</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 2-DARAJA (O'RTA) -->
+  <div class="card">
+    <h2>2-daraja (O'rta): Kitob javoni (<code>column</code>)</h2>
+
+    <div class="example">
+      <strong>Tayyor misol (Namuna):</strong>
+      <div class="books-namuna">
+        <article><b>Sayyora siri</b> — Kosmos haqida</article>
+        <article><b>Yashil sayyora</b> — Tabiat haqida</article>
+      </div>
+    </div>
+
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> <code>.my-books</code> qoidasiga <code>display: flex; flex-direction: column; gap: 12px;</code> yoz va 3 ta sevimli kitob yoki o'yin kartasini qo'sh:
+      <div class="my-books">
+        <!-- SENING VARIANTING 2: Pastga <article>...</article> kartalarini qo'sh -->
+        <article><b>1-kitob nomi</b> — Qisqa izoh</article>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-DARAJA (YULDUZCHA) -->
+  <div class="card">
+    <h2>3-daraja (Yulduzcha): Ichma-ich Flexbox — Profil kartasi</h2>
+
+    <div class="example">
+      <strong>Tayyor misol (Namuna):</strong>
+      <div class="profile-namuna">
+        <div class="avatar">A</div>
+        <div class="profile-info-namuna">
+          <b>Ali Valiyev</b>
+          <span>Sevimli mashg'uloti: Shaxmat va kod yozish</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> <code>.my-profile</code> ni qator (<code>row</code>), <code>.my-profile-info</code> ni esa ustun (<code>column</code>) qilib, o'zingning mini-profil kartangni yasa:
+      <div class="my-profile">
+        <!-- SENING VARIANTING 3: Avatar va info qismini o'zingga moslab o'zgartir -->
+        <div class="avatar">S</div>
+        <div class="my-profile-info">
+          <b>Sening isming</b>
+          <span>Sevimli mashg'uloting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

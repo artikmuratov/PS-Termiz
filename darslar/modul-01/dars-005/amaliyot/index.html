@@ -1,21 +1,98 @@
-<!doctype html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dars 005 — Flexbox: qator va ustun amaliyoti</title><style>
-body { margin:0; padding:20px; background:#eef5ff; color:#26364f; font:16px Arial,sans-serif; }
-main { max-width:820px; margin:auto; }
-header { padding:22px; color:white; background:linear-gradient(120deg,#3568c8,#169c9a); border-radius:14px; text-align:center; }
-section { margin-top:16px; padding:18px; background:#fff; border:1px solid #cbdcf5; border-radius:12px; }
-h2 { margin-top:0; color:#2857a7; }
-.menu,.week-strip { display:flex; flex-direction:row; gap:12px; }
-.books,.route { display:flex; flex-direction:column; gap:10px; }
-.welcome { display:flex; justify-content:center; align-items:center; min-height:140px; }
-.tags { display:flex; flex-wrap:wrap; gap:8px; }
-.members { display:flex; flex-wrap:wrap; justify-content:space-around; gap:12px; }
-.scoreboard { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-.menu a,.week-strip span,.books article,.route article,.welcome,.tags span,.members article,.scoreboard span,.scoreboard b { padding:12px; color:#21416c; background:#e7f1ff; border-radius:9px; }
-a { text-decoration:none; }
-</style></head>
-<body><main><header><h1>Flexbox: qator va ustun amaliyoti</h1><p>display:flex, flex-direction va gap yordamida ikki xil maket yaratish.</p></header>
-<section><h2>1. Haftalik mashg‘ulotlar tasmasi</h2><p>Dushanba, Chorshanba va Juma mashg‘ulotlarini bir qatorga joyla.</p><div class='week-strip'><span>Dushanba: rasm</span><span>Chorshanba: futbol</span><span>Juma: kitob</span></div></section>
-<section><h2>2. Sayohat marshruti</h2><p>Uch bekatni ustun qilib ter; har biriga nom va qisqa izoh yoz.</p><div class='route'><article><b>1. Bog‘</b><p>Daraxtlarni tomosha qilamiz.</p></article><article><b>2. Muzey</b><p>Qiziqarli narsalarni ko‘ramiz.</p></article></div></section>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dars 005 — Qator va ustun maketlari (Namuna)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 860px; margin: 0 auto; }
+    header {
+      padding: 24px;
+      background: linear-gradient(120deg, #0284c7, #6366f1);
+      border-radius: 16px;
+      text-align: center;
+    }
+    header p { margin: 6px 0 0; color: #e0f2fe; }
+    section {
+      margin-top: 20px;
+      padding: 20px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+    }
+    h2 { margin-top: 0; color: #38bdf8; }
+
+    /* 1-NAMUNA: Haftalik mashg'ulotlar tasmasi (row) */
+    .week-strip {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+    }
+    .week-strip div {
+      flex: 1;
+      padding: 12px;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .week-strip b { display: block; color: #38bdf8; }
+    .week-strip span { font-size: 14px; color: #cbd5e1; }
+
+    /* 2-NAMUNA: Sayohat marshruti (column) */
+    .route {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .route article {
+      padding: 14px 16px;
+      background: #0f172a;
+      border-left: 4px solid #34d399;
+      border-radius: 10px;
+    }
+    .route b { color: #34d399; }
+    .route p { margin: 4px 0 0; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Qator va ustun maketlari (5-dars namunasi)</h1>
+      <p><code>row</code>, <code>column</code> va <code>gap</code> yordamida amaliy maketlar</p>
+    </header>
+
+    <section>
+      <h2>1. Haftalik mashg‘ulotlar tasmasi (<code>row</code>)</h2>
+      <p>5 kun bir qatorda yonma-yon joylashgan:</p>
+      <div class="week-strip">
+        <div><b>Dushanba</b><span>Shaxmat</span></div>
+        <div><b>Seshanba</b><span>Rasm</span></div>
+        <div><b>Chorshanba</b><span>Futbol</span></div>
+        <div><b>Payshanba</b><span>Dasturlash</span></div>
+        <div><b>Juma</b><span>Kitobxonlik</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Sayohat marshruti (<code>column</code>)</h2>
+      <p>4 ta bekat ketma-ket ustun shaklida terilgan:</p>
+      <div class="route">
+        <article><b>1-bekat: Termiz</b><p>Sayohatni qadimiy shahardan boshlaymiz.</p></article>
+        <article><b>2-bekat: Samarqand</b><p>Registon maydonini tomosha qilamiz.</p></article>
+        <article><b>3-bekat: Buxoro</b><p>Minorai Kalon va eski ko‘chalarni aylanamiz.</p></article>
+        <article><b>4-bekat: Toshkent</b><p>Metro va zamonaviy bog‘larni ko‘ramiz.</p></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

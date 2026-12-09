@@ -1,3 +1,202 @@
-<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dars 005 — Starter</title><style>body{margin:0;padding:20px;background:#eef5ff;color:#26364f;font:16px Arial,sans-serif}main{max-width:820px;margin:auto}header{padding:22px;color:#fff;background:linear-gradient(120deg,#3568c8,#169c9a);border-radius:14px;text-align:center}section{margin-top:16px;padding:18px;background:#fff;border:1px solid #cbdcf5;border-radius:12px}h2{margin-top:0;color:#2857a7}.task{padding:14px;background:#f0f6ff;border-radius:10px}.work{margin-top:14px;padding:14px;background:#fff9e8;border:1px dashed #e8ca72;border-radius:10px}.item{padding:12px;background:#e7f1ff;border-radius:9px}.row,.column,.center,.wrap,.panel{padding:14px;background:#f2f7ff;border:1px solid #d8e4f5;border-radius:10px}.row a,.column article,.center div,.wrap span,.panel span,.panel b{padding:12px;background:#e7f1ff;border-radius:9px}button{padding:9px 14px;border:0;border-radius:7px;background:#3568c8;color:white}.todo{color:#52637a;font-size:14px}
-.week { /* TODO: display:flex; flex-direction:row; gap:12px; */ }
-.route { /* TODO: display:flex; flex-direction:column; gap:10px; */ }</style></head><body><main><header><p>12 yosh uchun · Dars 005</p><h1>Qator, ustun va gap mashqlari</h1><p>Ikkala maket uchun kerakli elementlar bor. Flexbox qoidalarini o‘zing qo‘sh.</p></header><section><h2>1-topshiriq: Haftalik mashg‘ulotlar tasmasi</h2><p>Beshta kun kartasini gorizontal qatorga joylashtir.</p><div class="week"><span>Dushanba · Rasm</span><span>Seshanba · Futbol</span><span>Chorshanba · Kitob</span><span>Payshanba · Shaxmat</span><span>Juma · Robot</span></div><div class="work"><b>O‘zing bajar:</b><div class="week"><span>Dushanba · Rasm</span><span>Seshanba · Futbol</span><span>Chorshanba · Kitob</span><span>Payshanba · Shaxmat</span><span>Juma · Robot</span></div><p class="todo">Yuqoridagi <code>.week</code> qoidasidagi TODO joyini to‘ldir.</p></div></section><section><h2>2-topshiriq: Sayohat marshruti</h2><p>To‘rtta bekatni ustun qilib ter va ular orasida masofa qoldir.</p><div class="route"><article><b>1. Bog‘</b><p>Daraxtlarni ko‘ramiz</p></article><article><b>2. Muzey</b><p>Yangi narsalarni bilamiz</p></article><article><b>3. Kutubxona</b><p>Kitob tanlaymiz</p></article><article><b>4. Maydon</b><p>O‘yin bilan yakunlaymiz</p></article></div><div class="work"><b>O‘zing bajar:</b><div class="route"><article><b>1. Bog‘</b><p>Daraxtlarni ko‘ramiz</p></article><article><b>2. Muzey</b><p>Yangi narsalarni bilamiz</p></article><article><b>3. Kutubxona</b><p>Kitob tanlaymiz</p></article><article><b>4. Maydon</b><p>O‘yin bilan yakunlaymiz</p></article></div><p class="todo">Yuqoridagi <code>.route</code> qoidasidagi TODO joyini to‘ldir.</p></div></section><section><h2>Qo‘shimcha sinov</h2><p>Ikki maketdagi gap qiymatini alohida o‘zgartirib, qulay ko‘rinishini tanla.</p></section></main></body></html>
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misol va Sening Varianting — Mustahkamlash (5-dars)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      max-width: 860px;
+      margin: 36px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    h1 { color: #38bdf8; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    h2 { color: #a78bfa; margin-top: 0; margin-bottom: 10px; }
+    .example {
+      background: #020617;
+      border-left: 4px solid #34d399;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .todo {
+      background: rgba(56, 189, 248, 0.08);
+      border: 2px dashed #38bdf8;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    code {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Tayyor misollar */
+    .week-namuna {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .week-namuna div, .my-week div {
+      padding: 10px 12px;
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+    }
+
+    .route-namuna {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .route-namuna article, .my-route article {
+      padding: 10px 14px;
+      background: #1e293b;
+      border-left: 4px solid #34d399;
+      border-radius: 8px;
+    }
+
+    .schedule-namuna {
+      display: flex;
+      flex-direction: row;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .day-namuna, .my-day-list {
+      padding: 12px;
+      background: #1e293b;
+      border-radius: 10px;
+      flex: 1;
+    }
+    .day-namuna {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .day-namuna span, .my-day-list span {
+      padding: 6px 10px;
+      background: #0f172a;
+      border-radius: 6px;
+      display: block;
+    }
+
+    /* ==========================================================
+       SENING CSS KODING SHU YERDAN BOSHLANADI!
+       ========================================================== */
+
+    /* 1-DARAJA: .my-week ga display: flex; flex-direction: row; gap: 12px; yoz */
+    .my-week {
+      margin-top: 10px;
+    }
+
+    /* 2-DARAJA: .my-route ga display: flex; flex-direction: column; gap: 12px; yoz */
+    .my-route {
+      margin-top: 10px;
+    }
+
+    /* 3-DARAJA: .my-schedule ni row, .my-day-list ni column qil */
+    .my-schedule {
+      margin-top: 10px;
+    }
+    .my-day-list {
+      /* display: flex; flex-direction: column; gap: 8px; yoz */
+    }
+  </style>
+</head>
+<body>
+  <h1>Qator va Ustun Mashqlari (Misol → Sening varianting)</h1>
+  <p>Bugun yangi nazariya yo‘q — faqat amaliyot! Har bir darajada CSS va HTML qismini to‘ldir.</p>
+
+  <!-- 1-DARAJA -->
+  <div class="card">
+    <h2>1-daraja (Oson): Haftalik mashg‘ulotlar tasmasi (<code>row</code>)</h2>
+    <div class="example">
+      <strong>Tayyor misol:</strong>
+      <div class="week-namuna">
+        <div><b>Dush</b> · Shaxmat</div>
+        <div><b>Sesh</b> · Rasm</div>
+        <div><b>Chor</b> · Futbol</div>
+      </div>
+    </div>
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> <code>.my-week</code> ga <code>display: flex; flex-direction: row; gap: 12px;</code> yoz va 5 kunni qo‘sh:
+      <div class="my-week">
+        <!-- SENING VARIANTING 1: 5 kunni qo'sh -->
+        <div><b>Dushanba</b> · Kod yozish</div>
+        <div><b>Seshanba</b> · Sport</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-DARAJA -->
+  <div class="card">
+    <h2>2-daraja (O‘rta): Sayohat marshruti (<code>column</code>)</h2>
+    <div class="example">
+      <strong>Tayyor misol:</strong>
+      <div class="route-namuna">
+        <article><b>1-bekat:</b> Termiz — Boshlanish nuqtasi</article>
+        <article><b>2-bekat:</b> Samarqand — Registon maydoni</article>
+      </div>
+    </div>
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> <code>.my-route</code> ga <code>display: flex; flex-direction: column; gap: 12px;</code> yoz va 4 ta sayohat bekatini yasa:
+      <div class="my-route">
+        <!-- SENING VARIANTING 2: 4 ta <article> bekat yoz -->
+        <article><b>1-bekat:</b> Mening shahrim</article>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-DARAJA -->
+  <div class="card">
+    <h2>3-daraja (Yulduzcha): Ikki kunlik dars jadvali (<code>row</code> + <code>column</code>)</h2>
+    <div class="example">
+      <strong>Tayyor misol:</strong>
+      <div class="schedule-namuna">
+        <div class="day-namuna">
+          <b>Dushanba</b>
+          <span>1. Matematika</span>
+          <span>2. Informatika</span>
+        </div>
+        <div class="day-namuna">
+          <b>Seshanba</b>
+          <span>1. Ingliz tili</span>
+          <span>2. Sport</span>
+        </div>
+      </div>
+    </div>
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> <code>.my-schedule</code> ni <code>row</code>, <code>.my-day-list</code> ni <code>column</code> qilib, ikki kunlik jadvalingni tuz:
+      <div class="my-schedule">
+        <!-- SENING VARIANTING 3: Kunlar va fanlarni o'zingga mosla -->
+        <div class="my-day-list">
+          <b>Chorshanba</b>
+          <span>1. ...</span>
+          <span>2. ...</span>
+        </div>
+        <div class="my-day-list">
+          <b>Payshanba</b>
+          <span>1. ...</span>
+          <span>2. ...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,3 +1,155 @@
-<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dars 007 — Starter</title><style>body{margin:0;padding:20px;background:#eef5ff;color:#26364f;font:16px Arial,sans-serif}main{max-width:820px;margin:auto}header{padding:22px;color:#fff;background:linear-gradient(120deg,#3568c8,#169c9a);border-radius:14px;text-align:center}section{margin-top:16px;padding:18px;background:#fff;border:1px solid #cbdcf5;border-radius:12px}h2{margin-top:0;color:#2857a7}.task{padding:14px;background:#f0f6ff;border-radius:10px}.work{margin-top:14px;padding:14px;background:#fff9e8;border:1px dashed #e8ca72;border-radius:10px}.item{padding:12px;background:#e7f1ff;border-radius:9px}.row,.column,.center,.wrap,.panel{padding:14px;background:#f2f7ff;border:1px solid #d8e4f5;border-radius:10px}.row a,.column article,.center div,.wrap span,.panel span,.panel b{padding:12px;background:#e7f1ff;border-radius:9px}button{padding:9px 14px;border:0;border-radius:7px;background:#3568c8;color:white}.todo{color:#52637a;font-size:14px}
-.members { /* TODO: display:flex; flex-wrap:wrap; justify-content:space-around; gap:12px; */ }
-.score { /* TODO: display:flex; justify-content:space-between; align-items:center; gap:12px; */ }</style></head><body><main><header><p>12 yosh uchun · Dars 007</p><h1>Flexbox maketlari: kartalar va hisob paneli</h1><p>Kartalarni yangi qatorga o‘tkaz, keyin hisob panelidagi qismlarni tekisla.</p></header><section><h2>1-topshiriq: Klub a’zolari kartalari</h2><p>Olti kartani qatorlarga sig‘dir; joy yetmasa keyingi qatorga o‘tsin.</p><div class="members"><article>Ali · Shaxmat</article><article>Malika · Rasm</article><article>Aziz · Robot</article><article>Madina · Kitob</article><article>Jasur · Futbol</article><article>Saida · Kosmos</article></div><div class="work"><b>O‘zing bajar:</b><div class="members"><article>Ali · Shaxmat</article><article>Malika · Rasm</article><article>Aziz · Robot</article><article>Madina · Kitob</article><article>Jasur · Futbol</article><article>Saida · Kosmos</article></div><p class="todo">Yuqoridagi <code>.members</code> qoidasidagi TODO joyini to‘ldir.</p></div></section><section><h2>2-topshiriq: O‘yin hisob paneli</h2><p>Jamoa nomi, hisob va vaqtni bitta panelga joylashtir.</p><div class="score"><span>Ko‘klar</span><b>2 : 1</b><span>08:30</span></div><div class="work"><b>O‘zing bajar:</b><div class="score"><span>Ko‘klar</span><b>2 : 1</b><span>08:30</span></div><p class="todo">Yuqoridagi <code>.score</code> qoidasidagi TODO joyini to‘ldir.</p></div></section><section><h2>Qo‘shimcha sinov</h2><p>Hisob paneliga yana bitta element qo‘sh va ko‘rinishini tekshir.</p></section></main></body></html>
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misol va Sening Varianting — Mustahkamlash (7-dars)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a; color: #f8fafc; max-width: 860px;
+      margin: 36px auto; padding: 0 20px; line-height: 1.6;
+    }
+    h1 { color: #38bdf8; }
+    .card {
+      background: #1e293b; border: 1px solid #334155;
+      border-radius: 14px; padding: 20px; margin-top: 22px;
+    }
+    h2 { color: #a78bfa; margin-top: 0; margin-bottom: 10px; }
+    .example {
+      background: #020617; border-left: 4px solid #34d399;
+      padding: 14px 16px; border-radius: 8px; margin: 12px 0;
+    }
+    .todo {
+      background: rgba(56, 189, 248, 0.08); border: 2px dashed #38bdf8;
+      padding: 14px 16px; border-radius: 8px; margin-top: 12px;
+    }
+    code {
+      background: rgba(56, 189, 248, 0.15); color: #7dd3fc;
+      padding: 2px 6px; border-radius: 6px;
+    }
+
+    /* Tayyor misollar */
+    .members-namuna {
+      display: flex; flex-wrap: wrap; justify-content: space-around; gap: 10px; margin-top: 8px;
+    }
+    .members-namuna article, .my-members article {
+      min-width: 160px; padding: 10px 14px; background: #1e293b;
+      border: 1px solid #38bdf8; border-radius: 10px; text-align: center;
+    }
+    .score-namuna {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 16px; background: #1e293b; border: 1px solid #34d399; border-radius: 10px; margin-top: 8px;
+    }
+    .winner-namuna {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 16px; background: #1e293b; border-radius: 10px; margin-top: 8px;
+    }
+    .winner-badge-namuna, .my-winner-badge {
+      width: 44px; height: 44px; background: #fbbf24; color: #020617;
+      border-radius: 10px; font-weight: 700; font-size: 20px;
+    }
+    .winner-badge-namuna { display: flex; justify-content: center; align-items: center; }
+
+    /* ==========================================================
+       SENING CSS KODING SHU YERDAN BOSHLANADI!
+       ========================================================== */
+
+    /* 1-DARAJA: .my-members ga display: flex; flex-wrap: wrap; justify-content: space-around; gap: 12px; yoz */
+    .my-members {
+      margin-top: 10px;
+    }
+
+    /* 2-DARAJA: .my-score ga display: flex; justify-content: space-between; align-items: center; gap: 12px; yoz */
+    .my-score {
+      padding: 12px 16px;
+      background: #1e293b;
+      border: 1px solid #34d399;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    /* 3-DARAJA (YULDUZCHA): .my-winner ni space-between + align-items: center, .my-winner-badge ni center + center qil */
+    .my-winner {
+      padding: 12px 16px;
+      background: #1e293b;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .my-winner-badge {
+      /* display: flex; justify-content: center; align-items: center; yoz */
+    }
+  </style>
+</head>
+<body>
+  <h1>Kartalar va Hisob Paneli (Misol → Sening varianting)</h1>
+  <p>Bugun yangi nazariya yo‘q — 6-darsda o‘rgangan <code>flex-wrap</code>, <code>justify-content</code> va <code>align-items</code> ni amalda mustahkamlaymiz!</p>
+
+  <!-- 1-DARAJA -->
+  <div class="card">
+    <h2>1-daraja (Oson): Klub a’zolari kartalari (<code>flex-wrap: wrap</code>)</h2>
+    <div class="example">
+      <strong>Tayyor misol:</strong>
+      <div class="members-namuna">
+        <article><b>Ali</b> · Shaxmat</article>
+        <article><b>Malika</b> · Rasm</article>
+        <article><b>Aziz</b> · Robot</article>
+        <article><b>Madina</b> · Kitob</article>
+      </div>
+    </div>
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> <code>.my-members</code> ga <code>display: flex; flex-wrap: wrap; justify-content: space-around; gap: 12px;</code> yoz va 6 ta do‘stingni qo‘sh:
+      <div class="my-members">
+        <!-- SENING VARIANTING 1: 6 ta <article> karta yoz -->
+        <article><b>Jasur</b> · Futbol</article>
+        <article><b>Saida</b> · Kosmos</article>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-DARAJA -->
+  <div class="card">
+    <h2>2-daraja (O‘rta): O‘yin hisob paneli (<code>space-between</code> + <code>align-items</code>)</h2>
+    <div class="example">
+      <strong>Tayyor misol:</strong>
+      <div class="score-namuna">
+        <span>Ko‘klar</span>
+        <b>2 : 1</b>
+        <span>08:30</span>
+      </div>
+    </div>
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> <code>.my-score</code> ga <code>display: flex; justify-content: space-between; align-items: center; gap: 12px;</code> yoz va o‘z o‘yin hisobingni yarat:
+      <div class="my-score">
+        <!-- SENING VARIANTING 2: Jamoa, hisob va vaqtni o'zgartir -->
+        <span>Qizillar</span>
+        <b>4 : 3</b>
+        <span>15:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-DARAJA -->
+  <div class="card">
+    <h2>3-daraja (Yulduzcha): O‘yin g‘olibi banneri</h2>
+    <div class="example">
+      <strong>Tayyor misol:</strong>
+      <div class="winner-namuna">
+        <div class="winner-badge-namuna">🏆</div>
+        <b>G‘olib: Ko‘klar jamoasi!</b>
+        <span>1-o‘rin</span>
+      </div>
+    </div>
+    <div class="todo">
+      <strong>Endi sening navbating!</strong> <code>.my-winner</code> va <code>.my-winner-badge</code> klasslariga Flexbox qoidalarini yozib, g‘olib bannerini yasang:
+      <div class="my-winner">
+        <!-- SENING VARIANTING 3 -->
+        <div class="my-winner-badge">🥇</div>
+        <b>G‘olib: Mening jamoam!</b>
+        <span>Tabriklaymiz!</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

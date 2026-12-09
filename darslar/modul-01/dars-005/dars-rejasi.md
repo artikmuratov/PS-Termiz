@@ -1,36 +1,44 @@
-# Dars №005: Qator, ustun va gap mashqlari
+# Dars №005: Amaliy mustahkamlash — Qator va ustun maketlari (`row`, `column`, `gap`)
 
-- **Modul:** 01-modul — HTML asoslari va Flexboxga kirish
+- **Modul:** 01-modul — HTML asoslari va Flexboxga kirish (1–22-darslar)
+- **Turi:** To‘liq amaliy mustahkamlash darsi (yangi nazariya yo‘q)
 - **Davomiyligi:** 45 daqiqa
-- **Turi:** To‘liq amaliy mustahkamlash
-- **Maqsad:** row, column va gap yordamida ikki xil maketni mustaqil tuzish.
-- **Vositalar:** VS Code, brauzer, `slayd.html`, `amaliyot/starter.html`
+- **Maqsad:** 4-darsda o‘tilgan `display: flex`, `flex-direction` (`row` / `column`) va `gap` xususiyatlarini mustaqil kod yozish va maket tuzish orqali mustahkamlash.
+- **Kerakli vositalar:** VS Code, Live Server, brauzer (Chrome), [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html), [amaliyot/starter.html](./amaliyot/starter.html)
 
-## Dars rejasi
+---
 
-### 0–5 daqiqa — Qizdirish
-- Ota element va uning ichidagi elementlar qanday bog‘langan?
-- O‘tgan safargi Flexbox qoidasidan bittasini esla.
+## 45 daqiqalik amaliy dars rejasi
 
-### 5–15 daqiqa — Qisqa tushuntirish
-- **O‘xshatish:** Elementlarni sinfdagi partalardek turli yo‘nalishda terib ko‘ramiz.
-- Nazariya yo‘q: oldingi darsdagi namunani eslab, starter.html ustida ishlaymiz.
-- O‘qituvchi namunadagi qiymatni o‘zgartirib, natijani brauzerda ko‘rsatadi.
+### 1. Tezkor takrorlash va maqsad (0–5 daqiqa)
+4-darsdagi 3 ta asosiy qoidani eslash:
+1. `display: flex` har doim **ota konteynerga** yoziladi.
+2. `flex-direction: row` — elementlarni **qator** (gorizontal), `column` — **ustun** (vertikal) qilib teradi.
+3. `gap` — elementlar orasidagi bo‘shliqni bir xil saqlaydi.
 
-### 15–35 daqiqa — Ikki xil amaliy topshiriq
-- **Men yozaman (5 daqiqa):** tayyor namunadagi maketni ko‘rsataman.
-- **Biz yozamiz (7 daqiqa):** bitta qiymatni birga o‘zgartirib, natijani taxmin qilamiz.
-- **Sen yozasan (13 daqiqa):**
-1. **Haftalik mashg‘ulotlar tasmasi:** 5 kunni bitta gorizontal qatorga joylashtir, kun nomi va mashg‘ulot qo‘sh.
-2. **Sayohat marshruti:** 4 bekatni vertikal ro‘yxat qilib tuz, har bir bekatga qisqa izoh yoz.
+O‘qituvchi [amaliyot/index.html](./amaliyot/index.html) namunasini ko‘rsatib, bugungi **"Misol → Sening varianting"** 3 darajali mashqini tushuntiradi.
 
-### 35–42 daqiqa — Juftlikda ko‘rish
-Topshiriqlarni bir-biringizga ko‘rsating va quyidagilarni tekshiring:
-- [ ] Birinchi maket qator ko‘rinishida.
-- [ ] Ikkinchi maket ustun ko‘rinishida.
-- [ ] Ikkala topshiriqda oraliq bir xil va o‘qilishi qulay.
+### 2. Mustaqil amaliyot: 3 darajali mashqlar (5–35 daqiqa — 30 daqiqa)
+*(O‘quvchilar [amaliyot/starter.html](./amaliyot/starter.html) faylida yakka yoki juftlikda ishlaydi; o‘qituvchi zal bo‘ylab yurib yordam beradi.)*
 
-### 42–45 daqiqa — Yakun
-- Bugun ishlatgan bitta CSS qoidasini ayt.
-- **Uyga vazifa:** `uyga-vazifa.md` dagi qisqa o‘zgartirishni bajaring.
-- **Keyingi dars:** 6-darsda shu mavzu bo‘yicha amaliy mustahkamlash.
+- **1-daraja (Oson — 10 daqiqa): Haftalik mashg‘ulotlar tasmasi (`row`)**
+  - *Tayyor misol:* 5 kun (*Dushanba*–*Juma*) yonma-yon turgan `.week-namuna` qatori.
+  - *Sening varianting:* `.my-week` klassiga `display: flex; flex-direction: row; gap: 12px;` yozib, 5 kunlik o‘z mashg‘ulotlar tasmasini (kun nomi + sevimli mashg‘ulot) tuzish.
+- **2-daraja (O‘rta — 12 daqiqa): Sayohat marshruti (`column`)**
+  - *Tayyor misol:* 3 ta bekat ustma-ust joylashgan `.route-namuna` ro‘yxati.
+  - *Sening varianting:* `.my-route` klassiga `display: flex; flex-direction: column; gap: 12px;` yozib, 4 bekatli orzu qilgan sayohat marshrutini (*1-bekat*, *2-bekat*, *3-bekat*, *4-bekat* va qisqa izoh) yaratish.
+- **3-daraja ("Yulduzcha" — 8 daqiqa, tez bitirganlar uchun): Ikki kunlik dars jadvali (`row` + `column`)**
+  - *Tayyor misol:* Tashqi konteyneri `row` (2 ta kun yonma-yon), ichki konteyneri `column` (fanlar ustma-ust) bo‘lgan `.schedule-namuna` maketi.
+  - *Sening varianting:* `.my-schedule` ni `row`, uning ichidagi `.my-day-list` larni `column` qilib, ikki kunlik mini dars jadvalini tuzish!
+
+### 3. Juftlik tekshiruvi (35–42 daqiqa)
+O‘quvchilar yonidagi do‘stining `starter.html` natijasini brauzerda tekshiradi:
+- [ ] Haftalik mashg‘ulotlar tasmasi gorizontal qatorda (`row`) chiqadi.
+- [ ] Sayohat marshruti vertikal ustunda (`column`) terilgan.
+- [ ] Barcha kartalar orasida `gap` orqali bir xil masofa bor.
+- [ ] 3-darajada `row` va `column` birgalikda to‘g‘ri ishlatilgan.
+
+### 4. Yakun va baholash (42–45 daqiqa)
+- Topshiriqlarni to‘liq bajargan o‘quvchilarga **"Maket ustasi"** yulduzchasini berish.
+- 1–2 ta eng qiziqarli sayohat marshrutini ekranda ko‘rsatib maqtash.
+- **Keyingi darsda (6-dars):** `justify-content`, `align-items` va `flex-wrap` bilan elementlarni markazga tekislash va sig‘maganda keyingi qatorga tushirishni o‘rganamiz!
