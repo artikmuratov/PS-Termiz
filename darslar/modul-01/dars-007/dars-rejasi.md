@@ -1,9 +1,9 @@
-# Dars №007: Amaliy mustahkamlash — O‘raladigan kartalar va hisob paneli
+# Dars №007: 3-amaliy dars — O‘raladigan kartalar va hisob paneli
 
 - **Modul:** 01-modul — HTML asoslari va Flexboxga kirish (1–22-darslar)
-- **Turi:** To‘liq amaliy mustahkamlash darsi (yangi nazariya yo‘q)
+- **Turi:** To‘liq amaliy mustahkamlash darsi (yangi nazariya yo‘q — yakuniy Flexbox amaliyoti)
 - **Davomiyligi:** 45 daqiqa
-- **Maqsad:** 6-darsda o‘tilgan `justify-content`, `align-items`, `flex-wrap` va `gap` xususiyatlarini ikki xil real maket (*Klub a’zolari kartalari* va *O‘yin hisob paneli*) orqali mustahkamlash.
+- **Maqsad:** 4-darsda o‘tilgan `justify-content`, `align-items`, `flex-wrap` va `gap` xususiyatlarini ikki xil real maket (*Klub a’zolari kartalari* va *O‘yin hisob paneli*) orqali mustahkamlash.
 - **Kerakli vositalar:** VS Code, Live Server, brauzer (Chrome), [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html), [amaliyot/starter.html](./amaliyot/starter.html)
 
 ---

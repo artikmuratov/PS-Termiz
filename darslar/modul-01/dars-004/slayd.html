@@ -286,9 +286,9 @@
   <div class="deck">
     <!-- 1-SLAYD -->
     <section class="slide active">
-      <span class="badge">📦 1-modul · 4-dars (Ma’ruza)</span>
-      <h1>Display Flex asoslari:<br />qator, ustun va <code>gap</code></h1>
-      <p>Bugun elementlarni ekranda qanday qilib <strong>yonma-yon</strong> yoki <strong>ustma-ust</strong> chiroyli terishni o‘rganamiz.</p>
+      <span class="badge">📦 1-modul · 4-dars (Umumiy ma’ruza)</span>
+      <h1>Display Flex asoslari:<br />yo‘nalish, tekislash va o‘rash</h1>
+      <p>Bugun Flexboxning barcha asosiy qoidalarini o‘rganamiz; keyingi <strong>5, 6 va 7-darslarda</strong> esa ularni amalda mustahkamlaymiz!</p>
       <div class="tip">🎯 <strong>Bugungi mini-loyiha:</strong> Sinf menyusi (<code>row</code>) va Kitob javoni (<code>column</code>).</div>
     </section>
 
@@ -306,14 +306,14 @@
 
     <!-- 3-SLAYD -->
     <section class="slide">
-      <span class="badge">🧠 Hayotiy o‘xshatish</span>
-      <h2>Flex-konteyner — Stol, elementlar — Buyumlar</h2>
+      <span class="badge">🧠 Hayotiy o‘xshatish · 6 ta asosiy qoida</span>
+      <h2>Flex-konteyner — Stol, Asosiy o‘q — Rels</h2>
       <div class="grid-2">
         <div class="box">
-          <h3>1. <code>display: flex</code> va <code>row</code></h3>
-          <p>Ota elementga <code>display: flex</code> desak, u stolga aylanadi va buyumlar qator (<code>row</code>) bo‘lib teriladi.</p>
+          <h3>1. Yo‘nalish va masofa</h3>
+          <p><code>display: flex</code> stolni yoqadi, <code>flex-direction</code> qator/ustun tanlaydi, <code>gap</code> oraliq ochadi.</p>
           <div class="mini-visual">
-            <span>Matematika</span><span>Tabiat</span><span>Kitoblar</span>
+            <span>row</span><span>column</span><span>gap</span>
           </div>
           <pre><span class="tok-tag">.menu</span> <span class="tok-punc">{</span>
   <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
@@ -322,15 +322,16 @@
 <span class="tok-punc">}</span></pre>
         </div>
         <div class="box">
-          <h3>2. <code>column</code> va <code>gap</code></h3>
-          <p><code>column</code> buyumlarni ustun qilib teradi, <code>gap</code> esa orasiga bir xil bo‘shliq qo‘yadi.</p>
+          <h3>2. Tekislash va o‘rash</h3>
+          <p><code>justify-content</code> (rels) va <code>align-items</code> (tik) tekislaydi; <code>flex-wrap</code> yangi qatorga tushiradi.</p>
           <div class="mini-visual col">
-            <span>Sayyora siri</span><span>Yashil sayyora</span>
+            <span>justify-content · align-items · flex-wrap</span>
           </div>
-          <pre><span class="tok-tag">.books</span> <span class="tok-punc">{</span>
+          <pre><span class="tok-tag">.panel</span> <span class="tok-punc">{</span>
   <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
-  <span class="tok-attr">flex-direction</span><span class="tok-punc">:</span> <span class="tok-str">column</span><span class="tok-punc">;</span>
-  <span class="tok-attr">gap</span><span class="tok-punc">:</span> <span class="tok-str">10px</span><span class="tok-punc">;</span>
+  <span class="tok-attr">justify-content</span><span class="tok-punc">:</span> <span class="tok-str">center</span><span class="tok-punc">;</span>
+  <span class="tok-attr">align-items</span><span class="tok-punc">:</span> <span class="tok-str">center</span><span class="tok-punc">;</span>
+  <span class="tok-attr">flex-wrap</span><span class="tok-punc">:</span> <span class="tok-str">wrap</span><span class="tok-punc">;</span>
 <span class="tok-punc">}</span></pre>
         </div>
       </div>
@@ -411,11 +412,11 @@
       <span class="badge">🏁 Yakun · 3 ta asosiy xulosa</span>
       <h2>Bugun nimalarni o‘rgandik?</h2>
       <ul class="cards-list">
-        <li><strong>1.</strong> <code>display: flex</code> ota elementni flex-konteynerga aylantiradi.</li>
-        <li><strong>2.</strong> <code>flex-direction</code> yo‘nalishni tanlaydi: <code>row</code> (qator) yoki <code>column</code> (ustun).</li>
-        <li><strong>3.</strong> <code>gap</code> elementlar orasidagi bo‘shliqni bir xil saqlaydi.</li>
+        <li><strong>1.</strong> <code>display: flex</code>, <code>flex-direction</code> va <code>gap</code> elementlarni qator/ustunga teradi.</li>
+        <li><strong>2.</strong> <code>justify-content</code> va <code>align-items</code> elementlarni markazga yoki chetlarga tekislaydi.</li>
+        <li><strong>3.</strong> <code>flex-wrap: wrap</code> joy yetmaganda keyingi qatorga o‘tkazadi.</li>
       </ul>
-      <div class="tip">🚀 <strong>Keyingi dars (5-dars):</strong> To‘liq amaliy mustahkamlash! <em>Haftalik mashg‘ulotlar tasmasi</em> va <em>Sayohat marshruti</em> maketlarini tuzamiz.</div>
+      <div class="tip">🚀 <strong>Keyingi 3 ta dars (5, 6, 7-darslar):</strong> Yangi ma’ruza yo‘q! 3 kun davomida faqat <strong>amaliy darslarda</strong> Flexbox maketlarini yasaymiz.</div>
     </section>
   </div>
 

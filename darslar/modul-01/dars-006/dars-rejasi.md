@@ -1,43 +1,39 @@
-# Dars №006: Ma’ruza — Flexbox tekislash va o‘rash (`justify-content`, `align-items`, `flex-wrap`)
+# Dars №006: 2-amaliy dars — Tekislash va o‘rash mashqlari (`justify-content`, `align-items`, `flex-wrap`)
 
 - **Modul:** 01-modul — HTML asoslari va Flexboxga kirish (1–22-darslar)
+- **Turi:** To‘liq amaliy mustahkamlash darsi (yangi nazariya yo‘q — 4-dars ma’ruzasi davomi)
 - **Davomiyligi:** 45 daqiqa
-- **Turi:** Ma’ruza + qisqa amaliyot
-- **Maqsad:** Asosiy va ko‘ndalang o‘qni farqlash; `justify-content`, `align-items` va `flex-wrap` yordamida elementlarni markazlash hamda yangi qatorga o‘tkazish.
+- **Maqsad:** 4-darsda o‘tilgan `justify-content`, `align-items` va `flex-wrap` xususiyatlarini mustaqil amaliy mashqlar orqali mustahkamlash.
 - **Kerakli vositalar:** VS Code, Live Server, brauzer (Chrome), [slayd.html](./slayd.html), [amaliyot/index.html](./amaliyot/index.html), [amaliyot/starter.html](./amaliyot/starter.html)
 
 ---
 
-## 45 daqiqalik dars rejasi
+## 45 daqiqalik amaliy dars rejasi
 
-### 1. Qizdirish (0–5 daqiqa)
-O‘tgan 4–5-darslar bo‘yicha 3 ta tezkor savol:
-1. `flex-direction: row` va `column` qanday farq qiladi? (`row` — qator, `column` — ustun)
-2. Elementlar orasidagi bo‘shliqni qaysi xususiyat beradi? (`gap`)
-3. `display: flex` qaysi elementga yoziladi? (Ota konteynerga)
+### 1. Tezkor takrorlash va maqsad (0–5 daqiqa)
+4-darsdagi tekislash va o‘rash qoidalarini eslash:
+1. `justify-content` elementlarni **asosiy o‘q** bo‘ylab joylaydi (`center`, `space-between`).
+2. `align-items` elementlarni **ko‘ndalang o‘q** bo‘ylab tekislaydi (`center`).
+3. `flex-wrap: wrap` sig‘magan elementlarni keyingi qatorga tushiradi.
 
-### 2. Nazariya (5–15 daqiqa — maksimum 10 daqiqa)
-- **Hayotiy o‘xshatish:**
-  - **Asosiy o‘q** — bu **poyezd relsi** (elementlar tizilgan yo‘nalish). `justify-content` elementlarni shu rels bo‘ylab siljitadi (`center`, `space-between`, `space-around`).
-  - **Ko‘ndalang o‘q** — relsga **tik chiziq**. `align-items` elementlarni shu chiziq bo‘ylab tekislaydi (`center`, `flex-start`, `flex-end`).
-  - **`flex-wrap: wrap`** — xuddi daftarga yozayotganda qator to‘lsa, keyingi qatorga tushganingizdek, ekran toraysa elementlarni keyingi qatorga o‘tkazadi.
-- **Jonli namoyish:** Slaydning 4- va 5-sahifalaridagi **Live Demo** orqali **Markazdagi salomlashuv kartasi** va **Mavzu yorliqlari** kodining jonli natijasini ko‘rsating.
+O‘qituvchi [amaliyot/index.html](./amaliyot/index.html) namunasini ko‘rsatib, bugungi **"Misol → Sening varianting"** 3 darajali mashqini tushuntiradi.
 
-### 3. Amaliyot (15–37 daqiqa — 22 daqiqa)
-- **"Men yozaman" (5 daqiqa):** O‘qituvchi [amaliyot/index.html](./amaliyot/index.html) faylida `justify-content: center; align-items: center;` qanday qilib matnni quti o‘rtasiga qo‘yishini va `flex-wrap: wrap` qanday qilib yorliqlarni keyingi qatorga tushirishini ko‘rsatadi.
-- **"Biz yozamiz" (7 daqiqa):** `justify-content: center` ni `space-between` ga almashtirib, o‘zgarishni birgalikda kuzatamiz.
-- **"Sen yozasan" (10 daqiqa):** O‘quvchilar [amaliyot/starter.html](./amaliyot/starter.html) faylida 1-daraja (**Markazdagi salomlashuv kartasi**) va 2-daraja (**Mavzu yorliqlari**) topshiriqlarini bajaradi.
+### 2. Mustaqil amaliyot: 3 darajali mashqlar (5–35 daqiqa — 30 daqiqa)
+*(O‘quvchilar [amaliyot/starter.html](./amaliyot/starter.html) faylida yakka yoki juftlikda ishlaydi; o‘qituvchi zal bo‘ylab yurib yordam beradi.)*
 
-### 4. Juftlik tekshiruvi (37–42 daqiqa)
-O‘quvchilar yonidagi do‘stining sahifasini brauzerda ochib, tekshiradi:
-- [ ] Salomlashuv kartasidagi matn va tugma qutining qoq o‘rtasida turibdi.
-- [ ] Mavzu yorliqlari tor joyda keyingi qatorga chiroyli tushyapti (`flex-wrap: wrap`).
-- [ ] O‘quvchi asosiy o‘q (`justify-content`) va ko‘ndalang o‘q (`align-items`) farqini aytib bera oladi.
+- **1-daraja (Oson — 10 daqiqa): Markazdagi salomlashuv kartasi**
+  - *Sening varianting:* `.my-welcome` konteyneriga `display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px;` yozib, salomlashuv matni va tugmasini qutining qoq o‘rtasiga joylash.
+- **2-daraja (O‘rta — 12 daqiqa): Mavzu yorliqlari (`flex-wrap`)**
+  - *Sening varianting:* `.my-tags` konteyneriga `display: flex; flex-wrap: wrap; gap: 10px;` yozib, kamida 8 ta sevimli mavzu yorlig‘ini qo‘shish va oynani toraytirib tekshirish.
+- **3-daraja ("Yulduzcha" — 8 daqiqa, tez bitirganlar uchun): Yuqori menyu paneli (`space-between`)**
+  - *Sening varianting:* `.my-navbar` ga `display: flex; justify-content: space-between; align-items: center;` yozib, chapda klub nomi, o‘ngda esa tugma joylashtirish.
 
-### 5. Yakun (42–45 daqiqa)
-- **3 ta asosiy fikr:**
-  1. `justify-content` elementlarni **asosiy o‘q** bo‘ylab joylaydi (`center`, `space-between`).
-  2. `align-items` elementlarni **ko‘ndalang o‘q** bo‘ylab tekislaydi (`center`).
-  3. `flex-wrap: wrap` elementlar sig‘maganda keyingi qatorga o‘tkazadi.
-- **Ixtiyoriy uyga vazifa:** [uyga-vazifa.md](./uyga-vazifa.md) bo‘yicha markaziy banner va sevimli o‘yin yorliqlarini yasash.
-- **Keyingi darsda (7-dars):** To‘liq 45 daqiqalik **amaliy mustahkamlash** darsida *Klub a’zolari kartalari* (`flex-wrap`) va *O‘yin hisob paneli* (`space-between`, `align-items: center`) ni yasaymiz!
+### 3. Juftlik tekshiruvi (35–42 daqiqa)
+O‘quvchilar yonidagi do‘stining `starter.html` natijasini brauzerda tekshiradi:
+- [ ] Salomlashuv kartasidagi matn va tugma qoq o‘rtada turibdi.
+- [ ] Mavzu yorliqlari tor joyda keyingi qatorga tushyapti (`flex-wrap: wrap`).
+- [ ] Yuqori menyu paneli ikki chetga tekis yoyilgan.
+
+### 4. Yakun va baholash (42–45 daqiqa)
+- Barcha darajalarni bajargan o‘quvchilarga **"Tekislash ustasi"** yulduzchasini berish.
+- **Keyingi darsda (7-dars — 3-amaliy dars):** Flexbox bo‘yicha yakuniy amaliy mashg‘ulot — *Klub a’zolari kartalari* va *O‘yin hisob paneli* ni yasaymiz!

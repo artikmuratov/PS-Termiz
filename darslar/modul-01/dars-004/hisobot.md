@@ -1,8 +1,8 @@
 # Kunlik hisobot — Dars №004
 
-- **Mavzu:** Display Flex asoslari (`display: flex`, `flex-direction`, `gap`)
-- **Turi:** Ma’ruza + amaliy mashg‘ulot
-- **Holat:** 10-dars standarti asosida qayta ko‘rib chiqildi va yangilandi.
+- **Mavzu:** Umumiy ma’ruza — Display Flex asoslari (yo‘nalish, tekislash va o‘rash)
+- **Turi:** Yagona umumiy ma’ruza + qisqa amaliyot (keyingi 5, 6, 7-darslar to‘liq amaliy)
+- **Holat:** 10-dars standarti asosida yagona umumiy ma’ruza sifatida yangilandi.
 
 ## Materiallar
 - [Dars rejasi](./dars-rejasi.md)

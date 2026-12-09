@@ -1,8 +1,8 @@
 # Kunlik hisobot — Dars №006
 
-- **Mavzu:** Flexbox tekislash va o‘rash (`justify-content`, `align-items`, `flex-wrap`)
-- **Turi:** Ma’ruza + amaliy mashg‘ulot
-- **Holat:** 10-dars standarti asosida qayta ko‘rib chiqildi va yangilandi.
+- **Mavzu:** 2-amaliy dars: Tekislash va o‘rash mashqlari (`justify-content`, `align-items`, `flex-wrap`)
+- **Turi:** To‘liq amaliy mustahkamlash darsi (yangi nazariya yo‘q)
+- **Holat:** 4-dars yagona ma’ruzasidan keyingi 2-amaliy dars sifatida yangilandi.
 
 ## Materiallar
 - [Dars rejasi](./dars-rejasi.md)

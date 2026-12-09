@@ -41,4 +41,4 @@ O‘quvchilar yonidagi do‘stining `starter.html` natijasini brauzerda tekshira
 ### 4. Yakun va baholash (42–45 daqiqa)
 - Topshiriqlarni to‘liq bajargan o‘quvchilarga **"Maket ustasi"** yulduzchasini berish.
 - 1–2 ta eng qiziqarli sayohat marshrutini ekranda ko‘rsatib maqtash.
-- **Keyingi darsda (6-dars):** `justify-content`, `align-items` va `flex-wrap` bilan elementlarni markazga tekislash va sig‘maganda keyingi qatorga tushirishni o‘rganamiz!
+- **Keyingi darsda (6-dars — 2-amaliy dars):** Yangi nazariya bo‘lmaydi — `justify-content`, `align-items` va `flex-wrap` bo‘yicha amaliy mashg‘ulot (*Markazdagi salomlashuv kartasi* va *Mavzu yorliqlari*) bajaramiz!
