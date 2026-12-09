@@ -448,75 +448,11 @@
     }
     .sim-item:nth-child(2n) { background: linear-gradient(135deg, #0891b2, #2563eb); }
     .sim-item:nth-child(3n) { background: linear-gradient(135deg, #059669, #0d9488); }
-    .sim-editor-wrap {
-      position: relative;
-      background: var(--code-bg);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-    }
-    .sim-editor-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 12px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      font-size: 12px;
-      color: var(--muted);
-      font-family: 'Cascadia Code', 'Consolas', monospace;
-    }
-    .sim-textarea {
-      width: 100%;
-      min-height: 158px;
-      background: transparent;
-      color: #67e8f9;
-      border: none;
-      outline: none;
-      resize: vertical;
-      padding: 10px 14px;
-      font-family: 'Cascadia Code', 'Consolas', monospace;
+    .sim-code {
+      margin: 0;
       font-size: 13.5px;
-      line-height: 1.45;
-      tab-size: 2;
-    }
-    .sim-ac {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: calc(100% + 6px);
-      background: #0f172a;
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      z-index: 30;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-    }
-    .sim-ac[hidden] { display: none; }
-    .sim-ac-title {
-      width: 100%;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 0 4px 2px;
-    }
-    .sim-ac-item {
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #1e293b;
-      color: #e2e8f0;
-      font-family: 'Cascadia Code', 'Consolas', monospace;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-    .sim-ac-item:hover,
-    .sim-ac-item.selected {
-      background: rgba(34, 211, 238, 0.22);
-      border-color: var(--accent);
-      color: #67e8f9;
+      line-height: 1.42;
+      padding: 12px 14px;
     }
 
     .controls {
@@ -830,14 +766,7 @@
             </div>
             <div class="sim-stage" id="simStage"></div>
           </div>
-          <div class="sim-editor-wrap">
-            <div class="sim-editor-head">
-              <span>style.css · Kodni tahrirlang</span>
-              <span style="color:#34d399;">Auto-tavsiya: Tab / Enter / bosish</span>
-            </div>
-            <div class="sim-ac" id="simAutocomplete" hidden></div>
-            <textarea id="simCssInput" class="sim-textarea" spellcheck="false" autocomplete="off"></textarea>
-          </div>
+          <pre class="sim-code"><code id="simCssCode"></code></pre>
         </div>
       </div>
     </section>
@@ -1194,22 +1123,10 @@
       gap: true
     };
 
-    const simPropMeta = {
-      'display': { key: 'display', values: ['flex', 'block'] },
-      'flex-direction': { key: 'flexDirection', values: ['row', 'column', 'row-reverse', 'column-reverse'] },
-      'justify-content': { key: 'justifyContent', values: ['flex-start', 'center', 'flex-end', 'space-between', 'space-around'] },
-      'align-items': { key: 'alignItems', values: ['flex-start', 'center', 'flex-end', 'stretch'] },
-      'flex-wrap': { key: 'flexWrap', values: ['nowrap', 'wrap'] },
-      'gap': { key: 'gap', values: ['0px', '8px', '12px', '16px', '20px', '24px', '32px'] }
-    };
-    let acMatches = [];
-    let acIndex = 0;
-    let acContext = null;
-
-    function renderSim(syncEditor = true) {
+    function renderSim() {
       const stage = document.getElementById('simStage');
-      const editor = document.getElementById('simCssInput');
-      if (!stage || !editor) return;
+      const codeEl = document.getElementById('simCssCode');
+      if (!stage || !codeEl) return;
 
       const isFlex = simEnabled.display && simState.display === 'flex';
       stage.style.display = simEnabled.display ? simState.display : 'block';
@@ -1224,187 +1141,21 @@
         .map((label, i) => `<div class="sim-item" style="${!isFlex ? 'margin-bottom:6px;' : ''}${i === 1 ? 'padding:14px 16px;' : ''}">${label}</div>`)
         .join('');
 
-      if (syncEditor) {
-        const cssLines = [];
-        if (simEnabled.display) cssLines.push(`  display: ${simState.display};`);
-        if (simEnabled.flexDirection) cssLines.push(`  flex-direction: ${simState.flexDirection};`);
-        if (simEnabled.justifyContent) cssLines.push(`  justify-content: ${simState.justifyContent};`);
-        if (simEnabled.alignItems) cssLines.push(`  align-items: ${simState.alignItems};`);
-        if (simEnabled.flexWrap) cssLines.push(`  flex-wrap: ${simState.flexWrap};`);
-        if (simEnabled.gap) cssLines.push(`  gap: ${simState.gap}px;`);
-        editor.value = ['.konteyner {', ...cssLines, '}'].join('\n');
-      }
+      const cssLines = [];
+      if (simEnabled.display) cssLines.push(`  <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">${simState.display}</span><span class="tok-punc">;</span>`);
+      if (simEnabled.flexDirection) cssLines.push(`  <span class="tok-attr">flex-direction</span><span class="tok-punc">:</span> <span class="tok-str">${simState.flexDirection}</span><span class="tok-punc">;</span>`);
+      if (simEnabled.justifyContent) cssLines.push(`  <span class="tok-attr">justify-content</span><span class="tok-punc">:</span> <span class="tok-str">${simState.justifyContent}</span><span class="tok-punc">;</span>`);
+      if (simEnabled.alignItems) cssLines.push(`  <span class="tok-attr">align-items</span><span class="tok-punc">:</span> <span class="tok-str">${simState.alignItems}</span><span class="tok-punc">;</span>`);
+      if (simEnabled.flexWrap) cssLines.push(`  <span class="tok-attr">flex-wrap</span><span class="tok-punc">:</span> <span class="tok-str">${simState.flexWrap}</span><span class="tok-punc">;</span>`);
+      if (simEnabled.gap) cssLines.push(`  <span class="tok-attr">gap</span><span class="tok-punc">:</span> <span class="tok-str">${simState.gap}px</span><span class="tok-punc">;</span>`);
+      if (cssLines.length === 0) cssLines.push(`  <span class="tok-comment">/* Barcha xususiyatlar o'chirilgan */</span>`);
+
+      codeEl.innerHTML = [
+        `<span class="tok-tag">.konteyner</span> <span class="tok-punc">{</span>`,
+        ...cssLines,
+        `<span class="tok-punc">}</span>`
+      ].join('\n');
     }
-
-    function syncControlsFromState() {
-      Object.keys(simEnabled).forEach(prop => {
-        const chk = document.getElementById(`chk-${prop}`);
-        if (chk) chk.checked = simEnabled[prop];
-        const row = document.getElementById(`simRow-${prop}`);
-        if (row) row.classList.toggle('off', !simEnabled[prop]);
-      });
-      document.querySelectorAll('.sim-btns').forEach(group => {
-        const prop = group.dataset.prop;
-        group.querySelectorAll('.sim-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.textContent.trim() === simState[prop]);
-        });
-      });
-      const gapRange = document.getElementById('simGapRange');
-      const gapVal = document.getElementById('simGapVal');
-      if (gapRange && gapVal) {
-        gapRange.value = Math.min(32, Math.max(0, simState.gap));
-        gapVal.textContent = `${simState.gap}px`;
-      }
-    }
-
-    function parseSimCssEditor() {
-      const editor = document.getElementById('simCssInput');
-      if (!editor) return;
-      const text = editor.value;
-      const bodyMatch = text.match(/\{([\s\S]*)\}/);
-      const body = bodyMatch ? bodyMatch[1] : text;
-
-      Object.keys(simEnabled).forEach(k => { simEnabled[k] = false; });
-
-      const decls = body.split(';');
-      decls.forEach(raw => {
-        const clean = raw.replace(/\/\*[\s\S]*?\*\//g, '').trim();
-        const colonIdx = clean.indexOf(':');
-        if (colonIdx === -1) return;
-        const prop = clean.slice(0, colonIdx).trim().toLowerCase();
-        const val = clean.slice(colonIdx + 1).trim().toLowerCase();
-        if (!val) return;
-        const meta = simPropMeta[prop];
-        if (!meta) return;
-        if (prop === 'gap') {
-          const num = Number.parseInt(val, 10);
-          if (!Number.isNaN(num)) {
-            simState.gap = Math.max(0, num);
-            simEnabled.gap = true;
-          }
-        } else if (meta.values.includes(val)) {
-          simState[meta.key] = val;
-          simEnabled[meta.key] = true;
-        }
-      });
-
-      syncControlsFromState();
-      renderSim(false);
-    }
-
-    function hideAutocomplete() {
-      const box = document.getElementById('simAutocomplete');
-      if (box) box.hidden = true;
-      acMatches = [];
-      acContext = null;
-    }
-
-    function updateSimAutocomplete() {
-      const editor = document.getElementById('simCssInput');
-      const box = document.getElementById('simAutocomplete');
-      if (!editor || !box) return;
-
-      const pos = editor.selectionStart;
-      const before = editor.value.slice(0, pos);
-      const lineStart = before.lastIndexOf('\n') + 1;
-      const line = before.slice(lineStart);
-
-      if (line.includes(';') || line.includes('{') || line.includes('}')) {
-        hideAutocomplete();
-        return;
-      }
-
-      const colonIdx = line.indexOf(':');
-      if (colonIdx !== -1) {
-        const propName = line.slice(0, colonIdx).trim().toLowerCase();
-        const typedVal = line.slice(colonIdx + 1).trimStart().toLowerCase();
-        const meta = simPropMeta[propName];
-        if (!meta) {
-          hideAutocomplete();
-          return;
-        }
-        acMatches = meta.values.filter(v => v.startsWith(typedVal));
-        if (acMatches.length === 0) acMatches = meta.values;
-        acContext = {
-          type: 'value',
-          replaceStart: lineStart + line.indexOf(':') + 1,
-          replaceEnd: pos
-        };
-      } else {
-        const typedProp = line.trim().toLowerCase();
-        const allProps = Object.keys(simPropMeta);
-        acMatches = typedProp ? allProps.filter(p => p.startsWith(typedProp)) : allProps;
-        if (acMatches.length === 0) {
-          hideAutocomplete();
-          return;
-        }
-        const leadingWs = line.match(/^\s*/)[0].length;
-        acContext = {
-          type: 'prop',
-          replaceStart: lineStart + leadingWs,
-          replaceEnd: pos
-        };
-      }
-
-      acIndex = 0;
-      renderAutocompleteBox();
-    }
-
-    function renderAutocompleteBox() {
-      const box = document.getElementById('simAutocomplete');
-      if (!box || acMatches.length === 0) return;
-      const title = acContext.type === 'value' ? 'Mumkin bo‘lgan qiymatlar:' : 'CSS xususiyatlari:';
-      box.innerHTML = `<div class="sim-ac-title">${title}</div>` +
-        acMatches.map((item, i) => `<button type="button" class="sim-ac-item${i === acIndex ? ' selected' : ''}" onmousedown="event.preventDefault(); applySimSuggestion(${i})">${item}</button>`).join('');
-      box.hidden = false;
-    }
-
-    function applySimSuggestion(index) {
-      const editor = document.getElementById('simCssInput');
-      if (!editor || !acContext || !acMatches[index]) return;
-      const chosen = acMatches[index];
-      const before = editor.value.slice(0, acContext.replaceStart);
-      const after = editor.value.slice(acContext.replaceEnd);
-      const insertion = acContext.type === 'value' ? ` ${chosen};` : `${chosen}: `;
-      editor.value = before + insertion + after;
-      const nextPos = before.length + insertion.length;
-      editor.setSelectionRange(nextPos, nextPos);
-      editor.focus();
-      parseSimCssEditor();
-      if (acContext.type === 'prop') updateSimAutocomplete();
-      else hideAutocomplete();
-    }
-
-    (function initSimEditor() {
-      const editor = document.getElementById('simCssInput');
-      if (!editor) return;
-      editor.addEventListener('input', () => {
-        parseSimCssEditor();
-        updateSimAutocomplete();
-      });
-      editor.addEventListener('click', updateSimAutocomplete);
-      editor.addEventListener('blur', () => setTimeout(hideAutocomplete, 120));
-      editor.addEventListener('keydown', (e) => {
-        const box = document.getElementById('simAutocomplete');
-        const open = box && !box.hidden && acMatches.length > 0;
-        if (!open) return;
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-          e.preventDefault();
-          acIndex = (acIndex + 1) % acMatches.length;
-          renderAutocompleteBox();
-        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-          e.preventDefault();
-          acIndex = (acIndex - 1 + acMatches.length) % acMatches.length;
-          renderAutocompleteBox();
-        } else if (e.key === 'Tab' || e.key === 'Enter') {
-          e.preventDefault();
-          applySimSuggestion(acIndex);
-        } else if (e.key === 'Escape') {
-          e.preventDefault();
-          hideAutocomplete();
-        }
-      });
-    })();
 
     function toggleSimProp(prop, checked) {
       simEnabled[prop] = checked;
