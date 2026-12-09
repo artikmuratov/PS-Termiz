@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-dars: Display Flex asoslari</title>
+  <title>4-dars: Display Flex asoslari (Umumiy ma’ruza)</title>
   <style>
     :root {
       --bg: #080d1f;
@@ -46,7 +46,7 @@
     }
     .progress-fill {
       height: 100%;
-      width: 12.5%;
+      width: 9.09%;
       background: linear-gradient(90deg, var(--accent), var(--accent2));
       transition: width 0.35s ease;
     }
@@ -54,11 +54,11 @@
     .slide {
       position: absolute;
       inset: 0;
-      padding: 36px 64px;
+      padding: 32px 60px;
       display: none;
       flex-direction: column;
       justify-content: center;
-      gap: 20px;
+      gap: 18px;
       overflow-y: auto;
     }
     .slide.active {
@@ -84,15 +84,15 @@
       letter-spacing: 0.3px;
     }
     h1 {
-      font-size: 50px;
+      font-size: 48px;
       line-height: 1.15;
       background: linear-gradient(120deg, #ffffff 30%, #67e8f9 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    h2 { font-size: 34px; color: #f8fafc; font-weight: 700; }
+    h2 { font-size: 32px; color: #f8fafc; font-weight: 700; }
     h2 code { color: var(--accent); background: rgba(34,211,238,0.12); padding: 2px 10px; border-radius: 8px; }
-    p, li { font-size: 22px; line-height: 1.5; color: #cbd5e1; }
+    p, li { font-size: 20px; line-height: 1.5; color: #cbd5e1; }
     code {
       font-family: 'Cascadia Code', 'Consolas', monospace;
       background: rgba(34, 211, 238, 0.12);
@@ -105,7 +105,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       padding: 0;
     }
     .cards-list li {
@@ -114,30 +114,32 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 14px;
-      padding: 14px 20px;
+      padding: 13px 18px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.22);
     }
     .tip {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(34, 211, 238, 0.1));
       border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 16px 22px;
+      padding: 14px 20px;
       border-radius: 14px;
-      font-size: 21px;
+      font-size: 19px;
       color: #ecfeff;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .box {
       background: var(--surface);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 14px 30px rgba(0,0,0,0.28);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
-    .box h3 { font-size: 22px; color: var(--accent2); }
+    .box h3 { font-size: 20px; color: var(--accent2); }
+    .box p { font-size: 17px; }
     .mini-visual {
       display: flex;
       gap: 8px;
@@ -160,9 +162,9 @@
       background: var(--code-bg);
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 12px;
-      padding: 16px;
-      font-size: 16px;
-      line-height: 1.5;
+      padding: 14px;
+      font-size: 15px;
+      line-height: 1.48;
       overflow-x: auto;
       font-family: 'Cascadia Code', 'Consolas', monospace;
     }
@@ -181,7 +183,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      min-height: 360px;
+      min-height: 350px;
       box-shadow: 0 16px 34px rgba(0,0,0,0.3);
     }
     .panel-head {
@@ -200,7 +202,7 @@
     .win-dots i:nth-child(3) { background: #10b981; }
     .live-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--accent2); font-weight: 700; }
     .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 10px var(--accent2); }
-    .live-code { flex: 1; margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
+    .live-code { flex: 1; margin: 0; font-size: 15px; line-height: 1.48; white-space: pre-wrap; }
     .live-preview {
       flex: 1;
       background: #060b19;
@@ -248,6 +250,77 @@
       border-radius: 10px;
       font-size: 16px;
     }
+    .demo-tag {
+      padding: 8px 14px;
+      background: linear-gradient(135deg, #0e7490, #0f766e);
+      color: #ecfeff;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Interactive Playgrounds */
+    .playground-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pg-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: #cbd5e1;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pg-btn:hover { border-color: var(--accent); color: #fff; }
+    .pg-btn.active {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--accent);
+      color: #67e8f9;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.2);
+    }
+    .pg-stage {
+      background: #060b19;
+      border: 2px dashed rgba(34, 211, 238, 0.4);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      gap: 10px;
+      min-height: 150px;
+      transition: all 0.25s ease;
+    }
+    .pg-item {
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
+    .pg-wrap-stage {
+      width: 340px;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #060b19;
+      border: 2px dashed rgba(251, 191, 36, 0.5);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 10px;
+      overflow: hidden;
+    }
+
     .controls {
       display: flex;
       justify-content: space-between;
@@ -286,22 +359,27 @@
   <div class="deck">
     <!-- 1-SLAYD -->
     <section class="slide active">
-      <span class="badge">📦 1-modul · 4-dars (Umumiy ma’ruza)</span>
+      <span class="badge">📦 1-modul · 4-dars (Yagona umumiy ma’ruza)</span>
       <h1>Display Flex asoslari:<br />yo‘nalish, tekislash va o‘rash</h1>
-      <p>Bugun Flexboxning barcha asosiy qoidalarini o‘rganamiz; keyingi <strong>5, 6 va 7-darslarda</strong> esa ularni amalda mustahkamlaymiz!</p>
-      <div class="tip">🎯 <strong>Bugungi mini-loyiha:</strong> Sinf menyusi (<code>row</code>) va Kitob javoni (<code>column</code>).</div>
+      <p>Bugun Flexboxning <strong>barcha 6 ta asosiy xususiyatini</strong> bitta ma’ruzada o‘rganamiz. Keyingi <strong>5, 6 va 7-darslarda</strong> esa yangi ma’ruza bo‘lmaydi — faqat amaliy loyihalar qilamiz!</p>
+      <div class="grid-3">
+        <div class="box"><h3>1. Yo‘nalish</h3><p><code>display: flex</code>, <code>flex-direction</code>, <code>gap</code></p></div>
+        <div class="box"><h3>2. Tekislash</h3><p><code>justify-content</code>, <code>align-items</code></p></div>
+        <div class="box"><h3>3. O‘rash</h3><p><code>flex-wrap: wrap</code></p></div>
+      </div>
+      <div class="tip">🎯 <strong>Bugungi mini-loyiha:</strong> Sinf menyusi (<code>row</code>), Kitob javoni (<code>column</code>) va Markaziy banner (<code>center</code>).</div>
     </section>
 
     <!-- 2-SLAYD -->
     <section class="slide">
-      <span class="badge">⚡ Qizdirish · O‘tgan darsdan</span>
+      <span class="badge">⚡ Qizdirish · O‘tgan 3-darsdan</span>
       <h2>3 ta tezkor savol</h2>
       <ul class="cards-list">
-        <li><strong>1.</strong> Sahifadagi eng katta sarlavha qaysi teg bilan yoziladi?</li>
+        <li><strong>1.</strong> Sahifadagi eng katta bosh sarlavha qaysi teg bilan yoziladi?</li>
         <li><strong>2.</strong> Oddiy matn abzasini chiqarish uchun qaysi teg ishlatiladi?</li>
-        <li><strong>3.</strong> Bir nechta <code>&lt;p&gt;</code> yozsak, ular brauzerda yonma-yon chiqadimi yoki ustma-ust?</li>
+        <li><strong>3.</strong> Bir nechta <code>&lt;p&gt;</code> yoki <code>&lt;div&gt;</code> yozsak, ular brauzerda yonma-yon chiqadimi yoki ustma-ust?</li>
       </ul>
-      <div class="tip">💡 <strong>Fikr:</strong> Oddiy holatda bloklar ustma-ust tushadi. Ularni yonma-yon qo‘yish uchun <strong>Flexbox</strong> kerak!</div>
+      <div class="tip">💡 <strong>Fikr:</strong> Oddiy holatda bloklar ustma-ust tushadi. Ularni yonma-yon qo‘yish, markazlash va chiroyli terish uchun <strong>Flexbox</strong> kerak!</div>
     </section>
 
     <!-- 3-SLAYD -->
@@ -310,10 +388,10 @@
       <h2>Flex-konteyner — Stol, Asosiy o‘q — Rels</h2>
       <div class="grid-2">
         <div class="box">
-          <h3>1. Yo‘nalish va masofa</h3>
+          <h3>1-guruh: Yo‘nalish va masofa</h3>
           <p><code>display: flex</code> stolni yoqadi, <code>flex-direction</code> qator/ustun tanlaydi, <code>gap</code> oraliq ochadi.</p>
           <div class="mini-visual">
-            <span>row</span><span>column</span><span>gap</span>
+            <span>row (qator)</span><span>column (ustun)</span><span>gap (masofa)</span>
           </div>
           <pre><span class="tok-tag">.menu</span> <span class="tok-punc">{</span>
   <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
@@ -322,8 +400,8 @@
 <span class="tok-punc">}</span></pre>
         </div>
         <div class="box">
-          <h3>2. Tekislash va o‘rash</h3>
-          <p><code>justify-content</code> (rels) va <code>align-items</code> (tik) tekislaydi; <code>flex-wrap</code> yangi qatorga tushiradi.</p>
+          <h3>2-guruh: Tekislash va o‘rash</h3>
+          <p><code>justify-content</code> (rels) va <code>align-items</code> (tik) tekislaydi; <code>flex-wrap</code> sig‘maganini yangi qatorga tushiradi.</p>
           <div class="mini-visual col">
             <span>justify-content · align-items · flex-wrap</span>
           </div>
@@ -335,6 +413,7 @@
 <span class="tok-punc">}</span></pre>
         </div>
       </div>
+      <div class="tip">📌 <strong>Oltin qoida:</strong> Bu 6 ta CSS xususiyatining barchasi ichki bolalarga emas, faqat <strong>ota konteynerga</strong> yoziladi!</div>
     </section>
 
     <!-- 4-SLAYD -->
@@ -385,38 +464,122 @@
 
     <!-- 6-SLAYD -->
     <section class="slide">
-      <span class="badge">🛠️ Amaliyot · 22 daqiqa</span>
-      <h2>Men yozaman — Biz yozamiz — Sen yozasan</h2>
-      <ul class="cards-list">
-        <li><strong>1. Men yozaman:</strong> <a class="action-link" href="amaliyot/index.html" target="_blank">amaliyot/index.html</a> namunasini ochib, menyu va javonni ko‘ramiz.</li>
-        <li><strong>2. Biz yozamiz:</strong> <code>row</code> ni <code>column</code> ga almashtirib, <code>gap</code> qiymatini o‘zgartiramiz.</li>
-        <li><strong>3. Sen yozasan:</strong> <a class="action-link" href="amaliyot/starter.html" target="_blank">amaliyot/starter.html</a> faylida 3 darajali topshiriqni bajaramiz!</li>
-      </ul>
-      <div class="tip">✨ Eslab qol: <code>display: flex</code> har doim <strong>ota konteynerga</strong> yoziladi!</div>
+      <span class="badge">🚂 4-xususiyat · Asosiy o‘q (rels)</span>
+      <h2><code>justify-content</code> — elementlarni rels bo‘ylab surish</h2>
+      <p>Poyezd vagonlarini rels bo‘ylab chapga, o‘rtaga, o‘ngga yoki ikki chetga tarqatish — tugmalarni bosib sinab ko‘ring:</p>
+      <div class="playground-btns" id="jcBtns">
+        <button class="pg-btn active" onclick="setJustify('flex-start', this)">flex-start</button>
+        <button class="pg-btn" onclick="setJustify('center', this)">center</button>
+        <button class="pg-btn" onclick="setJustify('flex-end', this)">flex-end</button>
+        <button class="pg-btn" onclick="setJustify('space-between', this)">space-between</button>
+        <button class="pg-btn" onclick="setJustify('space-around', this)">space-around</button>
+      </div>
+      <div class="pg-stage" id="jcStage" style="justify-content: flex-start; align-items: center;">
+        <div class="pg-item">🏠 Bosh sahifa</div>
+        <div class="pg-item">🎮 O‘yinlar</div>
+        <div class="pg-item">🏆 Natijalar</div>
+      </div>
+      <div class="demo-status" id="jcStatus"><code>justify-content: flex-start;</code> — barcha elementlar boshiga (chapga) yig‘iladi.</div>
     </section>
 
     <!-- 7-SLAYD -->
     <section class="slide">
-      <span class="badge">🤝 Juftlik tekshiruvi · 5 daqiqa</span>
-      <h2>Do‘stingning ishini tekshir!</h2>
-      <ul class="cards-list">
-        <li>✅ Menyudagi fanlar yonma-yon (<code>row</code>) turibdimi?</li>
-        <li>✅ Kitob kartalari ustma-ust (<code>column</code>) joylashganmi?</li>
-        <li>✅ Elementlar orasida bir xil <code>gap</code> bo‘shlig‘i bormi?</li>
-        <li>✅ Flexbox qoidasi ota elementga yozilganmi?</li>
-      </ul>
+      <span class="badge">📏 5-xususiyat · Ko‘ndalang o‘q (tik chiziq)</span>
+      <h2><code>align-items</code> va “Sehrli markazlash”</h2>
+      <p>Relsga tik (tepa–past) yo‘nalishda tekislash — tugmalarni bosib ko‘ring:</p>
+      <div class="playground-btns" id="aiBtns">
+        <button class="pg-btn active" onclick="setAlign('flex-start', this)">flex-start</button>
+        <button class="pg-btn" onclick="setAlign('center', this)">center</button>
+        <button class="pg-btn" onclick="setAlign('flex-end', this)">flex-end</button>
+        <button class="pg-btn" onclick="setAlign('stretch', this)">stretch</button>
+      </div>
+      <div class="pg-stage" id="aiStage" style="justify-content: center; align-items: flex-start; min-height: 170px;">
+        <div class="pg-item">⭐ Karta 1</div>
+        <div class="pg-item" style="font-size: 20px; padding: 18px 22px;">🚀 Karta 2</div>
+        <div class="pg-item">🎨 Karta 3</div>
+      </div>
+      <div class="tip">✨ <strong>Sehrli markazlash formulasi:</strong> <code>justify-content: center;</code> + <code>align-items: center;</code> = element konteynerning naq o‘rtasida!</div>
     </section>
 
     <!-- 8-SLAYD -->
     <section class="slide">
-      <span class="badge">🏁 Yakun · 3 ta asosiy xulosa</span>
+      <span class="badge">🎁 6-xususiyat · Yangi qatorga o‘rash</span>
+      <h2><code>flex-wrap</code> — sig‘magan elementni pastga tushirish</h2>
+      <p>Stol tor bo‘lsa, <code>nowrap</code> elementlarni qisib qo‘yadi; <code>wrap</code> esa joy yetmaganini keyingi qatorga chiroyli tushiradi:</p>
+      <div class="playground-btns" id="fwBtns">
+        <button class="pg-btn active" onclick="setWrap('nowrap', this)">flex-wrap: nowrap (odatiy)</button>
+        <button class="pg-btn" onclick="setWrap('wrap', this)">flex-wrap: wrap (o‘rash)</button>
+      </div>
+      <div class="pg-wrap-stage" id="fwStage" style="flex-wrap: nowrap;">
+        <span class="demo-tag">HTML</span>
+        <span class="demo-tag">CSS</span>
+        <span class="demo-tag">Flexbox</span>
+        <span class="demo-tag">Dizayn</span>
+        <span class="demo-tag">O‘yin</span>
+      </div>
+      <div class="demo-status" id="fwStatus"><code>flex-wrap: nowrap;</code> — joy yetmasa ham hamma teglar bir qatorda siqilib qoladi.</div>
+    </section>
+
+    <!-- 9-SLAYD -->
+    <section class="slide live-slide">
+      <span class="badge">💻 Live Demo 3 · Markazlash va o‘rash</span>
+      <h2>Markaziy banner (<code>justify-content</code> + <code>align-items</code> + <code>flex-wrap</code>)</h2>
+      <div class="live-layout">
+        <div class="live-panel">
+          <div class="panel-head">
+            <span><span class="win-dots"><i></i><i></i><i></i></span>banner.html</span>
+            <div>
+              <button class="replay-btn" onclick="startDemo3()">↻ Qayta ko‘rsat</button>
+              <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+            </div>
+          </div>
+          <pre class="live-code"><code id="animatedCode3"></code></pre>
+        </div>
+        <div class="live-panel">
+          <div class="panel-head"><span>🌐 Brauzerdagi natija</span></div>
+          <div class="live-preview" id="animatedPreview3" style="min-height: 220px;"></div>
+          <div class="demo-status" id="demoStatus3">Kod yozilishini kutyapti...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-SLAYD -->
+    <section class="slide">
+      <span class="badge">🛠️ Amaliyot va Juftlik tekshiruvi</span>
+      <h2>Men yozaman — Biz yozamiz — Sen yozasan</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>💻 Bugungi amaliy qadamlar</h3>
+          <ul class="cards-list">
+            <li><strong>1. Men yozaman:</strong> <a class="action-link" href="amaliyot/index.html" target="_blank">amaliyot/index.html</a> da menyu va javonni ko‘ramiz.</li>
+            <li><strong>2. Biz yozamiz:</strong> <code>row</code> → <code>column</code>, <code>center</code> → <code>space-between</code> qilib sinaymiz.</li>
+            <li><strong>3. Sen yozasan:</strong> <a class="action-link" href="amaliyot/starter.html" target="_blank">amaliyot/starter.html</a> da 1 va 2-darajani bajaramiz!</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>🤝 Do‘stingning ishini tekshir!</h3>
+          <ul class="cards-list">
+            <li>✅ Menyu elementlari yonma-yon (<code>row</code>) va <code>gap</code> bormi?</li>
+            <li>✅ Kitob kartalari ustma-ust (<code>column</code>) joylashganmi?</li>
+            <li>✅ Flexbox qoidalari <strong>ota konteynerga</strong> yozilganmi?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11-SLAYD -->
+    <section class="slide">
+      <span class="badge">🏁 Yakun · 6 ta xususiyat shpargalkasi</span>
       <h2>Bugun nimalarni o‘rgandik?</h2>
-      <ul class="cards-list">
-        <li><strong>1.</strong> <code>display: flex</code>, <code>flex-direction</code> va <code>gap</code> elementlarni qator/ustunga teradi.</li>
-        <li><strong>2.</strong> <code>justify-content</code> va <code>align-items</code> elementlarni markazga yoki chetlarga tekislaydi.</li>
-        <li><strong>3.</strong> <code>flex-wrap: wrap</code> joy yetmaganda keyingi qatorga o‘tkazadi.</li>
-      </ul>
-      <div class="tip">🚀 <strong>Keyingi 3 ta dars (5, 6, 7-darslar):</strong> Yangi ma’ruza yo‘q! 3 kun davomida faqat <strong>amaliy darslarda</strong> Flexbox maketlarini yasaymiz.</div>
+      <div class="grid-3">
+        <div class="box"><h3>1. <code>display: flex</code></h3><p>Ota konteynerni “stol”ga aylantiradi.</p></div>
+        <div class="box"><h3>2. <code>flex-direction</code></h3><p><code>row</code> (qator) yoki <code>column</code> (ustun).</p></div>
+        <div class="box"><h3>3. <code>gap</code></h3><p>Elementlar orasiga bir xil bo‘shliq qo‘yadi.</p></div>
+        <div class="box"><h3>4. <code>justify-content</code></h3><p>Asosiy o‘q (rels) bo‘ylab tekislaydi.</p></div>
+        <div class="box"><h3>5. <code>align-items</code></h3><p>Ko‘ndalang o‘q (tik) bo‘ylab tekislaydi.</p></div>
+        <div class="box"><h3>6. <code>flex-wrap</code></h3><p><code>wrap</code> sig‘maganini yangi qatorga tushiradi.</p></div>
+      </div>
+      <div class="tip">🚀 <strong>Keyingi 3 ta dars (5, 6, 7-darslar):</strong> Yangi ma’ruza yo‘q! 3 kun davomida faqat <strong>amaliy darslarda</strong> qator/ustun maketlari, markazlash, yorliqlar va o‘yin hisob panelini yasaymiz.</div>
     </section>
   </div>
 
@@ -424,7 +587,7 @@
     <button class="nav-btn" onclick="prev()">← Oldingi</button>
     <div style="display:flex;align-items:center;">
       <div class="dots" id="dots"></div>
-      <span class="counter" id="counter">1 / 8</span>
+      <span class="counter" id="counter">1 / 11</span>
     </div>
     <button class="nav-btn" onclick="next()">Keyingi →</button>
   </div>
@@ -440,7 +603,7 @@
     });
     const dots = Array.from(dotsBox.querySelectorAll('.dot'));
 
-    let idx = 0, demo1Timer = null, demo2Timer = null;
+    let idx = 0, demo1Timer = null, demo2Timer = null, demo3Timer = null;
 
     const demo1Lines = [
       '<!-- 1. Sinf menyusi (HTML) -->',
@@ -471,6 +634,24 @@
       '    display: flex;',
       '    flex-direction: column;',
       '    gap: 12px;',
+      '  }',
+      '</style>'
+    ];
+
+    const demo3Lines = [
+      '<!-- 1. Teglar paneli (HTML) -->',
+      '<div class="panel">',
+      '  <span>HTML</span><span>CSS</span>',
+      '  <span>Flexbox</span><span>O\'yin</span>',
+      '</div>',
+      '<!-- 2. Tekislash va o\'rash qoidalari -->',
+      '<style>',
+      '  .panel {',
+      '    display: flex;',
+      '    justify-content: center;',
+      '    align-items: center;',
+      '    flex-wrap: wrap;',
+      '    gap: 10px;',
       '  }',
       '</style>'
     ];
@@ -613,6 +794,87 @@
       typeNext();
     }
 
+    function startDemo3() {
+      const codeBox = document.getElementById('animatedCode3');
+      const preview = document.getElementById('animatedPreview3');
+      const status = document.getElementById('demoStatus3');
+      if (!codeBox || !preview || !status) return;
+      clearTimeout(demo3Timer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p style="color:#94a3b8;">Kod yozilishini kutyapti...</p>';
+      status.textContent = 'Teglar panelini yozamiz...';
+      let lineIndex = 0, charIndex = 0, typedCode = '';
+      const boxWrapStyle = 'width:260px;height:150px;margin:0 auto;border:2px dashed rgba(34,211,238,0.4);border-radius:12px;padding:10px;overflow:hidden;';
+      const tagsHtml = '<span class="demo-tag">HTML</span><span class="demo-tag">CSS</span><span class="demo-tag">Flexbox</span><span class="demo-tag">O\'yin</span>';
+      function updatePreview(line) {
+        if (line === 4) {
+          preview.innerHTML = `<div style="${boxWrapStyle}">${tagsHtml}</div>`;
+          status.textContent = 'HTML tayyor: oddiy teglar chap chetda siqilib turibdi.';
+        } else if (line === 8) {
+          preview.innerHTML = `<div style="${boxWrapStyle}display:flex;">${tagsHtml}</div>`;
+          status.textContent = '1-qadam (display: flex): bir qatorga tizildi, lekin sig‘mayapti.';
+        } else if (line === 9) {
+          preview.innerHTML = `<div style="${boxWrapStyle}display:flex;justify-content:center;">${tagsHtml}</div>`;
+          status.textContent = '2-qadam (justify-content: center): gorizontal markazga keldi!';
+        } else if (line === 10) {
+          preview.innerHTML = `<div style="${boxWrapStyle}display:flex;justify-content:center;align-items:center;">${tagsHtml}</div>`;
+          status.textContent = '3-qadam (align-items: center): tik bo‘yicha ham naq o‘rtada!';
+        } else if (line === 11) {
+          preview.innerHTML = `<div style="${boxWrapStyle}display:flex;justify-content:center;align-items:center;align-content:center;flex-wrap:wrap;">${tagsHtml}</div>`;
+          status.textContent = '4-qadam (flex-wrap: wrap): sig‘magan teglar keyingi qatorga tushdi!';
+        } else if (line === 12) {
+          preview.innerHTML = `<div style="${boxWrapStyle}display:flex;justify-content:center;align-items:center;align-content:center;flex-wrap:wrap;gap:10px;">${tagsHtml}</div>`;
+          status.textContent = '5-qadam (gap: 10px): oraliqlar ochildi — mukammal panel tayyor!';
+        }
+      }
+      function typeNext() {
+        if (lineIndex >= demo3Lines.length) return;
+        const line = demo3Lines[lineIndex];
+        if (charIndex < line.length) {
+          typedCode += line[charIndex++];
+          codeBox.innerHTML = highlightHtml(typedCode);
+          demo3Timer = setTimeout(typeNext, 22);
+          return;
+        }
+        updatePreview(lineIndex);
+        const pause = (lineIndex >= 8 && lineIndex <= 12) ? 780 : 180;
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
+        lineIndex++; charIndex = 0;
+        demo3Timer = setTimeout(typeNext, pause);
+      }
+      typeNext();
+    }
+
+    function setJustify(val, btn) {
+      document.getElementById('jcStage').style.justifyContent = val;
+      document.querySelectorAll('#jcBtns .pg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const notes = {
+        'flex-start': 'barcha elementlar boshiga (chapga) yig‘iladi.',
+        'center': 'barcha elementlar asosiy o‘qning naq o‘rtasiga keladi.',
+        'flex-end': 'barcha elementlar oxiriga (o‘ngga) suriladi.',
+        'space-between': 'birinchi va oxirgisi chetga taqaladi, orasidagi bo‘shliq teng bo‘linadi.',
+        'space-around': 'har bir elementning ikki yoniga teng bo‘shliq beriladi.'
+      };
+      document.getElementById('jcStatus').innerHTML = `<code>justify-content: ${val};</code> — ${notes[val]}`;
+    }
+
+    function setAlign(val, btn) {
+      document.getElementById('aiStage').style.alignItems = val;
+      document.querySelectorAll('#aiBtns .pg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function setWrap(val, btn) {
+      document.getElementById('fwStage').style.flexWrap = val;
+      document.querySelectorAll('#fwBtns .pg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('fwStatus').innerHTML = val === 'wrap'
+        ? '<code>flex-wrap: wrap;</code> — sig‘magan teglar avtomatik keyingi qatorga tushdi!'
+        : '<code>flex-wrap: nowrap;</code> — joy yetmasa ham hamma teglar bir qatorda siqilib qoladi.';
+    }
+
     function getSlideFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const raw = Number.parseInt(params.get('sahifa') ?? params.get('slide') ?? '1', 10);
@@ -620,7 +882,7 @@
     }
 
     function show(n, syncHistory = true) {
-      clearTimeout(demo1Timer); clearTimeout(demo2Timer);
+      clearTimeout(demo1Timer); clearTimeout(demo2Timer); clearTimeout(demo3Timer);
       slides[idx].classList.remove('active');
       dots[idx].classList.remove('active');
       idx = (n + slides.length) % slides.length;
@@ -639,6 +901,7 @@
       }
       if (idx === 3) startDemo1();
       if (idx === 4) startDemo2();
+      if (idx === 8) startDemo3();
     }
 
     const next = () => show(idx + 1);
