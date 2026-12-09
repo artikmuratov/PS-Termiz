@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misol va Sening Varianting — 8-dars</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a; color: #f8fafc; max-width: 840px;
+      margin: 36px auto; padding: 0 20px; line-height: 1.6;
+    }
+    h1 { color: #38bdf8; }
+    .card {
+      background: #1e293b; border: 1px solid #334155;
+      border-radius: 14px; padding: 20px; margin-top: 22px;
+    }
+    h2 { color: #a78bfa; margin-top: 0; margin-bottom: 10px; }
+    .example {
+      background: #020617; border-left: 4px solid #34d399;
+      padding: 14px 16px; border-radius: 8px; margin: 12px 0;
+    }
+    .todo {
+      background: rgba(56, 189, 248, 0.08); border: 2px dashed #38bdf8;
+      padding: 14px 16px; border-radius: 8px; margin-top: 12px;
+    }
+    code {
+      background: rgba(56, 189, 248, 0.15); color: #7dd3fc;
+      padding: 2px 6px; border-radius: 6px;
+    }
+
+    /* Tayyor misollar */
+    .namuna-btn {
+      padding: 10px 18px; background: #0284c7; color: #fff;
+      border: none; border-radius: 10px; font-weight: 700; cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .namuna-btn:hover { background: #10b981; transform: scale(1.07); }
+
+    .namuna-card {
+      padding: 14px; background: #1e293b; border: 1px solid #34d399;
+      border-radius: 10px; opacity: 0.55; transition: all 0.3s ease;
+      margin-top: 8px;
+    }
+    .namuna-card:hover { opacity: 1; }
+
+    /* ==========================================================
+       SENING CSS KODING SHU YERDAN BOSHLANADI!
+       ========================================================== */
+
+    /* 1-DARAJA: .my-btn ga transition: 0.3s; va .my-btn:hover da rang o'zgarishini yoz */
+    .my-btn {
+      padding: 10px 18px;
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      /* Shu yerga transition yoz: */
+    }
+    .my-btn:hover {
+      /* Shu yerga hover rangini yoz: */
+    }
+
+    /* 2-DARAJA: .my-card ga opacity: 0.5; va transition: 0.3s; ber; :hover da opacity: 1; qil */
+    .my-card {
+      padding: 14px;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+    .my-card:hover {
+      /* Shu yerga opacity: 1; yoz */
+    }
+
+    /* 3-DARAJA (YULDUZCHA): .my-gallery ni flex qilib, ichidagi .item larga hover effekti ber */
+    .my-gallery {
+      margin-top: 10px;
+    }
+    .my-gallery .item {
+      padding: 12px 16px;
+      background: #0f172a;
+      border-radius: 10px;
+      border: 1px solid #a78bfa;
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS Effektlar: <code>:hover</code>, <code>opacity</code> va <code>transition</code></h1>
+  <p>Avval tayyor misolni sichqoncha bilan sinab ko‘r, keyin o‘z kodingni yoz!</p>
+
+  <!-- 1-DARAJA -->
+  <div class="card">
+    <h2>1-daraja (Oson): Sehrli tugma</h2>
+    <div class="example">
+      <strong>Tayyor misol:</strong><br /><br />
+      <button class="namuna-btn">✨ Ustimga kel!</button>
+    </div>
+    <div class="todo">
+      <strong>Sening varianting:</strong> <code>.my-btn</code> ga <code>transition: 0.3s;</code>, <code>.my-btn:hover</code> ga esa yangi <code>background</code> yoz:<br /><br />
+      <button class="my-btn">🎯 Mening tugmam</button>
+    </div>
+  </div>
+
+  <!-- 2-DARAJA -->
+  <div class="card">
+    <h2>2-daraja (O‘rta): Shaffof sirli karta</h2>
+    <div class="example">
+      <strong>Tayyor misol:</strong>
+      <div class="namuna-card">👻 Sichqoncha kelsa, aniq ko‘rinaman!</div>
+    </div>
+    <div class="todo">
+      <strong>Sening varianting:</strong> <code>.my-card</code> ga <code>opacity: 0.5;</code>, <code>:hover</code> ga esa <code>opacity: 1;</code> yoz:
+      <div class="my-card">🌟 Mening sirli kartam</div>
+    </div>
+  </div>
+
+  <!-- 3-DARAJA -->
+  <div class="card">
+    <h2>3-daraja (Yulduzcha): Flexbox + Hover galereyasi</h2>
+    <div class="todo">
+      <strong>Sening varianting:</strong> <code>.my-gallery</code> ga <code>display: flex; gap: 12px;</code>, <code>.item:hover</code> ga esa <code>transform: translateY(-6px);</code> va rang qo‘sh:
+      <div class="my-gallery">
+        <div class="item">🚀 Kosmos</div>
+        <div class="item">🎮 O‘yin</div>
+        <div class="item">🎨 Dizayn</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

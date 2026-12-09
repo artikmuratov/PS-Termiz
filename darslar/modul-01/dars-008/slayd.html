@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8-dars: :hover, opacity va transition asoslari</title>
+  <style>
+    :root {
+      --bg: #080d1f;
+      --surface: rgba(20, 29, 56, 0.78);
+      --surface-solid: #141d38;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent2: #10b981;
+      --warn: #fbbf24;
+      --code-bg: #050914;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.14), transparent 38%),
+        linear-gradient(160deg, #060a17 0%, #0b132b 55%, #071022 100%);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .progress-track { height: 4px; background: rgba(255,255,255,0.08); width: 100%; z-index: 10; }
+    .progress-fill { height: 100%; width: 12.5%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.35s ease; }
+    .deck { flex: 1; position: relative; z-index: 1; }
+    .slide {
+      position: absolute; inset: 0; padding: 34px 60px;
+      display: none; flex-direction: column; justify-content: center; gap: 18px; overflow-y: auto;
+    }
+    .slide.active { display: flex; animation: slideIn 0.32s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      padding: 7px 16px; border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--accent); font-weight: 700; font-size: 14px;
+    }
+    h1 {
+      font-size: 48px; line-height: 1.15;
+      background: linear-gradient(120deg, #ffffff 30%, #67e8f9 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    h2 { font-size: 32px; color: #f8fafc; font-weight: 700; }
+    h2 code { color: var(--accent); background: rgba(34,211,238,0.12); padding: 2px 10px; border-radius: 8px; }
+    p, li { font-size: 20px; line-height: 1.5; color: #cbd5e1; }
+    code {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      background: rgba(34, 211, 238, 0.12); color: #67e8f9;
+      padding: 2px 7px; border-radius: 6px; font-size: 0.92em;
+    }
+    .cards-list { list-style: none; display: flex; flex-direction: column; gap: 10px; padding: 0; }
+    .cards-list li {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 14px; padding: 13px 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+    }
+    .tip {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(34, 211, 238, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 14px 20px; border-radius: 14px; font-size: 19px; color: #ecfeff;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .box {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; box-shadow: 0 14px 30px rgba(0,0,0,0.28);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .box h3 { font-size: 20px; color: var(--accent2); }
+    .box p { font-size: 16.5px; }
+    pre {
+      background: var(--code-bg); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px; padding: 14px; font-size: 14.5px; line-height: 1.48;
+      overflow-x: auto; font-family: 'Cascadia Code', 'Consolas', monospace;
+    }
+    .tok-punc { color: #94a3b8; } .tok-tag { color: #fb7185; font-weight: 600; }
+    .tok-attr { color: #fbbf24; } .tok-str { color: #34d399; }
+    .tok-text { color: #e2e8f0; } .tok-comment { color: #6a9955; font-style: italic; }
+
+    /* Live Demo */
+    .live-layout { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: stretch; }
+    .live-panel {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px; min-height: 350px;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.3);
+    }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 15px; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .win-dots { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; }
+    .win-dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .win-dots i:nth-child(1) { background: #ef4444; }
+    .win-dots i:nth-child(2) { background: #f59e0b; }
+    .win-dots i:nth-child(3) { background: #10b981; }
+    .live-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--accent2); font-weight: 700; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 10px var(--accent2); }
+    .live-code { flex: 1; margin: 0; font-size: 15px; line-height: 1.48; white-space: pre-wrap; }
+    .live-preview {
+      flex: 1; background: #060b19; border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; gap: 12px;
+    }
+    .demo-status {
+      font-size: 15px; color: #fde68a; background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 10px; padding: 10px 14px;
+    }
+    .replay-btn {
+      padding: 5px 12px; font-size: 13px; border-radius: 8px;
+      background: rgba(34, 211, 238, 0.15); color: var(--accent);
+      border: 1px solid rgba(34, 211, 238, 0.35); cursor: pointer; margin-right: 8px;
+    }
+
+    /* Demo elements */
+    .demo-btn-plain {
+      padding: 12px 24px; background: #0284c7; color: #fff; border: none;
+      border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .demo-btn-hover {
+      padding: 12px 24px; background: #0284c7; color: #fff; border: none;
+      border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .demo-btn-hover:hover { background: #10b981; transform: scale(1.08); }
+    .demo-btn-smooth {
+      padding: 12px 24px; background: #0284c7; color: #fff; border: none;
+      border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer;
+      transition: all 0.35s ease;
+    }
+    .demo-btn-smooth:hover { background: #10b981; transform: scale(1.08); }
+
+    .demo-ghost {
+      padding: 18px 24px; background: #142244; border: 2px solid #38bdf8;
+      border-radius: 14px; font-size: 18px; font-weight: 700; color: #ecfeff; cursor: pointer;
+    }
+    .demo-ghost.op { opacity: 0.45; }
+    .demo-ghost.op-hover { opacity: 0.45; }
+    .demo-ghost.op-hover:hover { opacity: 1; border-color: #10b981; }
+    .demo-ghost.op-smooth { opacity: 0.45; transition: all 0.4s ease; }
+    .demo-ghost.op-smooth:hover { opacity: 1; border-color: #10b981; transform: translateY(-6px); }
+
+    /* Interactive Playground */
+    .pg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+    .pg-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .pg-stage {
+      flex: 1; min-height: 200px; background: #060b19; border: 2px dashed rgba(34, 211, 238, 0.4);
+      border-radius: 12px; display: flex; justify-content: center; align-items: center; gap: 16px; padding: 18px;
+    }
+    .pg-target {
+      padding: 18px 26px; background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff; border-radius: 14px; font-size: 18px; font-weight: 700; cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .pg-range { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .pg-label { display: flex; justify-content: space-between; font-size: 15px; color: #cbd5e1; font-weight: 600; }
+
+    .controls {
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 32px;
+      background: rgba(5, 9, 20, 0.9); backdrop-filter: blur(10px); border-top: 1px solid var(--border); z-index: 10;
+    }
+    .nav-btn {
+      background: var(--surface-solid); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 22px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .nav-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .dots { display: flex; gap: 8px; align-items: center; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(148, 163, 184, 0.3); cursor: pointer; transition: all 0.2s; }
+    .dot.active { width: 24px; border-radius: 999px; background: var(--accent); }
+    .counter { color: var(--muted); font-size: 14px; margin-left: 10px; }
+    a.action-link { color: var(--accent); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="deck">
+    <!-- 1-SLAYD -->
+    <section class="slide active">
+      <span class="badge">✨ 1-modul · 8-dars (Ma’ruza)</span>
+      <h1>Sehrli harakatlar:<br /><code>:hover</code>, <code>opacity</code> va <code>transition</code></h1>
+      <p>Bugun veb-sahifadagi tugma va kartalarni “tiriltiramiz”: sichqoncha borganda rang o‘zgaradi, shaffoflik ochiladi va barchasi silliq harakatlanadi!</p>
+      <div class="tip">🎯 <strong>Bugungi mini-loyiha:</strong> Sehrli tugma va shaffof sirli karta.</div>
+    </section>
+
+    <!-- 2-SLAYD -->
+    <section class="slide">
+      <span class="badge">⚡ Qizdirish · O‘tgan Flexbox darslaridan</span>
+      <h2>3 ta tezkor savol</h2>
+      <ul class="cards-list">
+        <li><strong>1.</strong> Elementlarni yonma-yon (<code>row</code>) yoki ustma-ust (<code>column</code>) joylash uchun ota konteynerga nima yozamiz?</li>
+        <li><strong>2.</strong> Elementlar orasida bir xil bo‘shliq ochadigan qoida qaysi?</li>
+        <li><strong>3.</strong> Elementni qutining naq o‘rtasiga keltirish uchun qaysi ikkita qoida kerak?</li>
+      </ul>
+      <div class="tip">💡 <strong>Fikr:</strong> Flexbox bilan elementlarni chiroyli joyladik. Endi ularga **jonli harakat** qo‘shamiz!</div>
+    </section>
+
+    <!-- 3-SLAYD -->
+    <section class="slide">
+      <span class="badge">🧠 Hayotiy o‘xshatish · 3 ta yangi qoida</span>
+      <h2>Sehrli sichqoncha, Parda va Silliq harakat</h2>
+      <div class="grid-3">
+        <div class="box">
+          <h3>1. <code>:hover</code></h3>
+          <p><strong>Sehrli sichqoncha:</strong> kursor ustiga borganda element rangini yoki hajmini o‘zgartiradi.</p>
+          <pre><span class="tok-tag">.tugma:hover</span> <span class="tok-punc">{</span>
+  <span class="tok-attr">background</span><span class="tok-punc">:</span> <span class="tok-str">#10b981</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span></pre>
+        </div>
+        <div class="box">
+          <h3>2. <code>opacity</code></h3>
+          <p><strong>Shaffoflik pardasi:</strong> <code>1</code> — to‘liq aniq, <code>0.5</code> — yarim shaffof, <code>0</code> — ko‘rinmas.</p>
+          <pre><span class="tok-tag">.karta</span> <span class="tok-punc">{</span>
+  <span class="tok-attr">opacity</span><span class="tok-punc">:</span> <span class="tok-str">0.5</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span></pre>
+        </div>
+        <div class="box">
+          <h3>3. <code>transition</code></h3>
+          <p><strong>Silliq harakat:</strong> o‘zgarish sakrab emas, <code>0.3s</code> ichida yumshoq o‘tadi!</p>
+          <pre><span class="tok-tag">.tugma</span> <span class="tok-punc">{</span>
+  <span class="tok-attr">transition</span><span class="tok-punc">:</span> <span class="tok-str">0.3s</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-SLAYD -->
+    <section class="slide live-slide">
+      <span class="badge">💻 Live Demo 1 · Sehrli tugma</span>
+      <h2><code>:hover</code> + <code>transition</code> qanday ishlaydi?</h2>
+      <div class="live-layout">
+        <div class="live-panel">
+          <div class="panel-head">
+            <span><span class="win-dots"><i></i><i></i><i></i></span>amaliyot/index.html</span>
+            <div>
+              <button class="replay-btn" onclick="startDemo1()">↻ Qayta ko‘rsat</button>
+              <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+            </div>
+          </div>
+          <pre class="live-code"><code id="animatedCode1"></code></pre>
+        </div>
+        <div class="live-panel">
+          <div class="panel-head"><span>🌐 Brauzerdagi natija (Sichqonchani olib boring!)</span></div>
+          <div class="live-preview" id="animatedPreview1"></div>
+          <div class="demo-status" id="demoStatus1">Kod yozilishini kutyapti...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-SLAYD -->
+    <section class="slide live-slide">
+      <span class="badge">💻 Live Demo 2 · Shaffof karta</span>
+      <h2><code>opacity</code> + <code>:hover</code> + <code>transition</code></h2>
+      <div class="live-layout">
+        <div class="live-panel">
+          <div class="panel-head">
+            <span><span class="win-dots"><i></i><i></i><i></i></span>amaliyot/index.html</span>
+            <div>
+              <button class="replay-btn" onclick="startDemo2()">↻ Qayta ko‘rsat</button>
+              <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+            </div>
+          </div>
+          <pre class="live-code"><code id="animatedCode2"></code></pre>
+        </div>
+        <div class="live-panel">
+          <div class="panel-head"><span>🌐 Brauzerdagi natija (Karta ustiga boring!)</span></div>
+          <div class="live-preview" id="animatedPreview2"></div>
+          <div class="demo-status" id="demoStatus2">Kod yozilishini kutyapti...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-SLAYD -->
+    <section class="slide">
+      <span class="badge">🎛️ Interaktiv Sinov · Sichqonchani olib boring</span>
+      <h2>Tezlik (<code>transition</code>) va Shaffoflik (<code>opacity</code>) sinovi</h2>
+      <div class="pg-grid">
+        <div class="pg-box">
+          <div class="pg-label"><span>Boshlang‘ich <code>opacity</code>:</span><strong id="pgOpVal">0.5</strong></div>
+          <input class="pg-range" type="range" min="0.1" max="1" step="0.1" value="0.5" oninput="updatePg(this.value, null)" />
+          <div class="pg-label"><span>Harakat vaqti (<code>transition</code>):</span><strong id="pgTrVal">0.4s</strong></div>
+          <input class="pg-range" type="range" min="0" max="1.5" step="0.1" value="0.4" oninput="updatePg(null, this.value)" />
+          <pre id="pgCode" style="margin:0;"></pre>
+        </div>
+        <div class="pg-box">
+          <div class="pg-stage">
+            <div class="pg-target" id="pgTarget"
+              onmouseenter="pgHover(true)" onmouseleave="pgHover(false)">
+              🖱️ Ustimga kel!
+            </div>
+          </div>
+          <div class="demo-status" id="pgStatus">Slayderlarni surib, tugma ustiga sichqonchani olib boring!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-SLAYD -->
+    <section class="slide">
+      <span class="badge">🛠️ Amaliyot · 22 daqiqa</span>
+      <h2>Men yozaman — Biz yozamiz — Sen yozasan</h2>
+      <ul class="cards-list">
+        <li><strong>1. Men yozaman:</strong> <a class="action-link" href="amaliyot/index.html" target="_blank">amaliyot/index.html</a> namunasini ochib, tugma va shaffof kartalarni sinaymiz.</li>
+        <li><strong>2. Biz yozamiz:</strong> <code>transition: 0.3s</code> ni <code>1.5s</code> ga, <code>opacity: 0.55</code> ni <code>0.2</code> ga almashtirib ko‘ramiz.</li>
+        <li><strong>3. Sen yozasan:</strong> <a class="action-link" href="amaliyot/starter.html" target="_blank">amaliyot/starter.html</a> faylida 3 darajali topshiriqni bajaramiz!</li>
+      </ul>
+      <div class="tip">✨ <strong>Muhim qoida:</strong> <code>transition: 0.3s;</code> har doim <strong>oddiy holatga</strong> (masalan, <code>.tugma</code> ga) yoziladi, shunda borish ham, qaytish ham silliq bo‘ladi!</div>
+    </section>
+
+    <!-- 8-SLAYD -->
+    <section class="slide">
+      <span class="badge">🏁 Yakun · 3 ta asosiy xulosa</span>
+      <h2>Bugun nimalarni o‘rgandik?</h2>
+      <ul class="cards-list">
+        <li><strong>1.</strong> <code>:hover</code> sichqoncha element ustiga borganda ishga tushadi.</li>
+        <li><strong>2.</strong> <code>opacity</code> elementning shaffofligini (<code>0</code> dan <code>1</code> gacha) boshqaradi.</li>
+        <li><strong>3.</strong> <code>transition: 0.3s;</code> rang va o‘lcham o‘zgarishini silliq qiladi.</li>
+      </ul>
+      <div class="tip">🚀 <strong>Keyingi dars (9-dars — To‘liq amaliy dars):</strong> Yangi nazariya bo‘lmaydi! 45 daqiqa davomida <em>Interaktiv o‘yin kartalari</em> va <em>Harakatli menyu</em> yasaymiz.</div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button class="nav-btn" onclick="prev()">← Oldingi</button>
+    <div style="display:flex;align-items:center;">
+      <div class="dots" id="dots"></div>
+      <span class="counter" id="counter">1 / 8</span>
+    </div>
+    <button class="nav-btn" onclick="next()">Keyingi →</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsBox = document.getElementById('dots');
+    slides.forEach((_, i) => {
+      const d = document.createElement('span');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => show(i);
+      dotsBox.appendChild(d);
+    });
+    const dots = Array.from(dotsBox.querySelectorAll('.dot'));
+
+    let idx = 0, demo1Timer = null, demo2Timer = null;
+
+    const demo1Lines = [
+      '<!-- 1. Oddiy tugma -->',
+      '<button class="tugma">🚀 Boshlash</button>',
+      '<style>',
+      '  .tugma {',
+      '    background: #0284c7;',
+      '    transition: 0.35s;',
+      '  }',
+      '  .tugma:hover {',
+      '    background: #10b981;',
+      '    transform: scale(1.08);',
+      '  }',
+      '</style>'
+    ];
+
+    const demo2Lines = [
+      '<!-- 1. Sirli karta -->',
+      '<div class="karta">👻 Sirli xabar</div>',
+      '<style>',
+      '  .karta {',
+      '    opacity: 0.45;',
+      '    transition: 0.4s;',
+      '  }',
+      '  .karta:hover {',
+      '    opacity: 1;',
+      '  }',
+      '</style>'
+    ];
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightHtml(code) {
+      let out = '', i = 0, inTag = false;
+      while (i < code.length) {
+        if (!inTag) {
+          if (code.startsWith('<!--', i)) {
+            const end = code.indexOf('-->', i + 4);
+            const endIdx = end === -1 ? code.length : end + 3;
+            out += `<span class="tok-comment">${escapeHtml(code.slice(i, endIdx))}</span>`;
+            i = endIdx;
+          } else if (code[i] === '<') {
+            inTag = true;
+            const isClose = code[i + 1] === '/';
+            out += `<span class="tok-punc">${isClose ? '&lt;/' : '&lt;'}</span>`;
+            i += isClose ? 2 : 1;
+            const nameStart = i;
+            while (i < code.length && /[a-zA-Z0-9-]/.test(code[i])) i += 1;
+            if (i > nameStart) out += `<span class="tok-tag">${escapeHtml(code.slice(nameStart, i))}</span>`;
+          } else {
+            const nextLt = code.indexOf('<', i);
+            const endIdx = nextLt === -1 ? code.length : nextLt;
+            out += `<span class="tok-text">${escapeHtml(code.slice(i, endIdx))}</span>`;
+            i = endIdx;
+          }
+        } else {
+          if (/\s/.test(code[i])) {
+            const wsStart = i; while (i < code.length && /\s/.test(code[i])) i += 1;
+            out += code.slice(wsStart, i);
+          } else if (code[i] === '>') {
+            out += '<span class="tok-punc">&gt;</span>'; inTag = false; i += 1;
+          } else if (code[i] === '=') {
+            out += '<span class="tok-punc">=</span>'; i += 1;
+          } else if (code[i] === '"' || code[i] === "'") {
+            const quote = code[i], strStart = i; i += 1;
+            while (i < code.length && code[i] !== quote) i += 1;
+            if (i < code.length && code[i] === quote) i += 1;
+            out += `<span class="tok-str">${escapeHtml(code.slice(strStart, i))}</span>`;
+          } else {
+            const attrStart = i;
+            while (i < code.length && !/[\s=>"'<]/.test(code[i])) i += 1;
+            out += i === attrStart ? escapeHtml(code[i++]) : `<span class="tok-attr">${escapeHtml(code.slice(attrStart, i))}</span>`;
+          }
+        }
+      }
+      return out;
+    }
+
+    function startDemo1() {
+      const codeBox = document.getElementById('animatedCode1');
+      const preview = document.getElementById('animatedPreview1');
+      const status = document.getElementById('demoStatus1');
+      if (!codeBox || !preview || !status) return;
+      clearTimeout(demo1Timer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p style="color:#94a3b8;">Kod yozilishini kutyapti...</p>';
+      status.textContent = 'Oddiy tugma yaratyapmiz...';
+      let lineIndex = 0, charIndex = 0, typedCode = '';
+      function updatePreview(line) {
+        if (line === 1) {
+          preview.innerHTML = '<button class="demo-btn-plain">🚀 Boshlash</button>';
+          status.textContent = '1-qadam: Oddiy tugma — ustiga borsak hech narsa o‘zgarmaydi.';
+        } else if (line === 8) {
+          preview.innerHTML = '<button class="demo-btn-hover">🚀 Boshlash</button>';
+          status.textContent = '2-qadam (:hover): ustiga borsak rang o‘zgaradi, lekin keskin sakraydi!';
+        } else if (line === 10) {
+          preview.innerHTML = '<button class="demo-btn-smooth">🚀 Boshlash</button>';
+          status.textContent = '3-qadam (transition: 0.35s): endi tugma yumshoq va silliq o‘zgaradi!';
+        }
+      }
+      function typeNext() {
+        if (lineIndex >= demo1Lines.length) return;
+        const line = demo1Lines[lineIndex];
+        if (charIndex < line.length) {
+          typedCode += line[charIndex++];
+          codeBox.innerHTML = highlightHtml(typedCode);
+          demo1Timer = setTimeout(typeNext, 22);
+          return;
+        }
+        updatePreview(lineIndex);
+        const pause = (lineIndex === 1 || lineIndex === 8 || lineIndex === 10) ? 780 : 170;
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
+        lineIndex++; charIndex = 0;
+        demo1Timer = setTimeout(typeNext, pause);
+      }
+      typeNext();
+    }
+
+    function startDemo2() {
+      const codeBox = document.getElementById('animatedCode2');
+      const preview = document.getElementById('animatedPreview2');
+      const status = document.getElementById('demoStatus2');
+      if (!codeBox || !preview || !status) return;
+      clearTimeout(demo2Timer);
+      codeBox.textContent = '';
+      preview.innerHTML = '<p style="color:#94a3b8;">Kod yozilishini kutyapti...</p>';
+      status.textContent = 'Sirli kartani qo‘shyapmiz...';
+      let lineIndex = 0, charIndex = 0, typedCode = '';
+      function updatePreview(line) {
+        if (line === 1) {
+          preview.innerHTML = '<div class="demo-ghost">👻 Sirli xabar</div>';
+          status.textContent = 'Oddiy karta: to‘liq ko‘rinib turibdi (opacity: 1).';
+        } else if (line === 4) {
+          preview.innerHTML = '<div class="demo-ghost op">👻 Sirli xabar</div>';
+          status.textContent = '1-qadam (opacity: 0.45): karta yarim shaffof bo‘ldi!';
+        } else if (line === 8) {
+          preview.innerHTML = '<div class="demo-ghost op-smooth">👻 Sirli xabar</div>';
+          status.textContent = '2-qadam (:hover + transition): ustiga borsangiz silliq ochiladi!';
+        }
+      }
+      function typeNext() {
+        if (lineIndex >= demo2Lines.length) return;
+        const line = demo2Lines[lineIndex];
+        if (charIndex < line.length) {
+          typedCode += line[charIndex++];
+          codeBox.innerHTML = highlightHtml(typedCode);
+          demo2Timer = setTimeout(typeNext, 22);
+          return;
+        }
+        updatePreview(lineIndex);
+        const pause = (lineIndex === 1 || lineIndex === 4 || lineIndex === 8) ? 780 : 170;
+        typedCode += '\n';
+        codeBox.innerHTML = highlightHtml(typedCode);
+        lineIndex++; charIndex = 0;
+        demo2Timer = setTimeout(typeNext, pause);
+      }
+      typeNext();
+    }
+
+    let pgOp = 0.5, pgTr = 0.4;
+    function updatePg(op, tr) {
+      if (op !== null) pgOp = Number(op);
+      if (tr !== null) pgTr = Number(tr);
+      document.getElementById('pgOpVal').textContent = pgOp;
+      document.getElementById('pgTrVal').textContent = `${pgTr}s`;
+      const target = document.getElementById('pgTarget');
+      target.style.opacity = pgOp;
+      target.style.transition = `all ${pgTr}s ease`;
+      document.getElementById('pgCode').innerHTML =
+        `<span class="tok-tag">.karta</span> <span class="tok-punc">{</span>\n` +
+        `  <span class="tok-attr">opacity</span><span class="tok-punc">:</span> <span class="tok-str">${pgOp}</span><span class="tok-punc">;</span>\n` +
+        `  <span class="tok-attr">transition</span><span class="tok-punc">:</span> <span class="tok-str">${pgTr}s</span><span class="tok-punc">;</span>\n` +
+        `<span class="tok-punc">}</span>`;
+    }
+    function pgHover(entering) {
+      const target = document.getElementById('pgTarget');
+      if (entering) {
+        target.style.opacity = '1';
+        target.style.transform = 'scale(1.1)';
+        target.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+      } else {
+        target.style.opacity = String(pgOp);
+        target.style.transform = 'scale(1)';
+        target.style.background = 'linear-gradient(135deg, #0284c7, #2563eb)';
+      }
+    }
+    updatePg(0.5, 0.4);
+
+    function getSlideFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = Number.parseInt(params.get('sahifa') ?? params.get('slide') ?? '1', 10);
+      return Number.isNaN(raw) || raw < 1 || raw > slides.length ? 0 : raw - 1;
+    }
+
+    function show(n, syncHistory = true) {
+      clearTimeout(demo1Timer); clearTimeout(demo2Timer);
+      slides[idx].classList.remove('active');
+      dots[idx].classList.remove('active');
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add('active');
+      dots[idx].classList.add('active');
+      document.getElementById('counter').textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById('progressFill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+      if (syncHistory) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('sahifa', String(idx + 1));
+          const current = new URLSearchParams(window.location.search).get('sahifa');
+          if (current === null) history.replaceState({ slide: idx }, '', url.toString());
+          else if (current !== String(idx + 1)) history.pushState({ slide: idx }, '', url.toString());
+        } catch {}
+      }
+      if (idx === 3) startDemo1();
+      if (idx === 4) startDemo2();
+    }
+
+    const next = () => show(idx + 1);
+    const prev = () => show(idx - 1);
+    window.addEventListener('popstate', () => show(getSlideFromUrl(), false));
+    document.addEventListener('keydown', (e) => {
+      if (e.target.closest('button, a, audio, video, input, textarea, select')) return;
+      if (e.key === ' ') e.preventDefault();
+      if (e.key === 'ArrowRight' || e.key === ' ') next();
+      if (e.key === 'ArrowLeft') prev();
+    });
+    show(getSlideFromUrl());
+  </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misol va Sening Varianting — 9-dars</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a; color: #f8fafc; max-width: 840px;
+      margin: 36px auto; padding: 0 20px; line-height: 1.6;
+    }
+    h1 { color: #38bdf8; }
+    .card {
+      background: #1e293b; border: 1px solid #334155;
+      border-radius: 14px; padding: 20px; margin-top: 22px;
+    }
+    h2 { color: #a78bfa; margin-top: 0; margin-bottom: 10px; }
+    .example {
+      background: #020617; border-left: 4px solid #34d399;
+      padding: 14px 16px; border-radius: 8px; margin: 12px 0;
+    }
+    .todo {
+      background: rgba(56, 189, 248, 0.08); border: 2px dashed #38bdf8;
+      padding: 14px 16px; border-radius: 8px; margin-top: 12px;
+    }
+    code {
+      background: rgba(56, 189, 248, 0.15); color: #7dd3fc;
+      padding: 2px 6px; border-radius: 6px;
+    }
+
+    /* Tayyor misollar */
+    .nav-namuna { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .nav-namuna a {
+      padding: 8px 14px; background: #1e293b; color: #7dd3fc;
+      border: 1px solid #38bdf8; border-radius: 8px; text-decoration: none;
+      font-weight: 700; transition: all 0.3s ease;
+    }
+    .nav-namuna a:hover { background: #38bdf8; color: #020617; transform: translateY(-4px); }
+
+    .games-namuna { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .games-namuna .g-card {
+      flex: 1; min-width: 160px; padding: 14px; background: #1e293b;
+      border: 1px solid #34d399; border-radius: 10px;
+      opacity: 0.55; transition: all 0.35s ease;
+    }
+    .games-namuna .g-card:hover { opacity: 1; transform: scale(1.04); }
+
+    /* ==========================================================
+       SENING CSS KODING SHU YERDAN BOSHLANADI!
+       ========================================================== */
+
+    /* 1-DARAJA: .my-nav ga flex va gap; .my-nav a ga transition: 0.3s; :hover da rang va ko'tarilish yoz */
+    .my-nav {
+      margin-top: 10px;
+    }
+    .my-nav a {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      /* Shu yerga transition yoz: */
+    }
+    .my-nav a:hover {
+      /* Shu yerga background, color va transform yoz: */
+    }
+
+    /* 2-DARAJA: .my-games ni flex qil; .my-game-card ga opacity: 0.55; transition: 0.35s; yoz */
+    .my-games {
+      margin-top: 10px;
+    }
+    .my-game-card {
+      padding: 14px;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      /* Shu yerga opacity va transition yoz: */
+    }
+    .my-game-card:hover {
+      /* Shu yerga opacity: 1; va transform yoz: */
+    }
+
+    /* 3-DARAJA (YULDUZCHA): .my-heroes uchun Flexbox + hover + opacity + transition yoz */
+    .my-heroes {
+      margin-top: 10px;
+    }
+    .hero-card {
+      padding: 12px 16px;
+      background: #0f172a;
+      border: 1px solid #a78bfa;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>9-dars Amaliyot: Harakatli menyu va o‘yin kartalari</h1>
+  <p>Har bir darajada avval tayyor misolni sichqoncha bilan sinab ko‘r, keyin o‘z variantingni yoz!</p>
+
+  <!-- 1-DARAJA -->
+  <div class="card">
+    <h2>1-daraja (Oson): Harakatli menyu</h2>
+    <div class="example">
+      <strong>Tayyor misol:</strong>
+      <nav class="nav-namuna">
+        <a href="#">🏠 Bosh sahifa</a>
+        <a href="#">🎮 O‘yinlar</a>
+        <a href="#">🏆 Natijalar</a>
+      </nav>
+    </div>
+    <div class="todo">
+      <strong>Sening varianting:</strong> <code>.my-nav</code> ga <code>display: flex; gap: 10px;</code>, <code>.my-nav a</code> ga esa <code>transition</code> va <code>:hover</code> yoz:
+      <nav class="my-nav">
+        <a href="#">🚀 Kosmos</a>
+        <a href="#">🎨 Dizayn</a>
+        <a href="#">📚 Kitoblar</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 2-DARAJA -->
+  <div class="card">
+    <h2>2-daraja (O‘rta): Sirli o‘yin kartalari</h2>
+    <div class="example">
+      <strong>Tayyor misol:</strong>
+      <div class="games-namuna">
+        <div class="g-card"><b>🚀 Kosmos</b><p>Yulduzlar poygasi</p></div>
+        <div class="g-card"><b>🧩 Mantiq</b><p>Kalitni top!</p></div>
+      </div>
+    </div>
+    <div class="todo">
+      <strong>Sening varianting:</strong> <code>.my-games</code> ni flex qil; <code>.my-game-card</code> ga <code>opacity: 0.55;</code> va <code>:hover</code> da <code>opacity: 1;</code> ber:
+      <div class="my-games">
+        <div class="my-game-card"><b>🐉 Ajdaho</b><p>Qal’ani himoya qil</p></div>
+        <div class="my-game-card"><b>⚽ Futbol</b><p>Chempionat o‘yini</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-DARAJA -->
+  <div class="card">
+    <h2>3-daraja (Yulduzcha): Qahramonlar galereyasi</h2>
+    <div class="todo">
+      <strong>Sening varianting:</strong> <code>.my-heroes</code> ga <code>display: flex; flex-wrap: wrap; gap: 12px;</code> va <code>.hero-card:hover</code> ga o‘zing yoqtirgan effektni yoz:
+      <div class="my-heroes">
+        <div class="hero-card">🦸 Temir odam</div>
+        <div class="hero-card">🕷️ O‘rgimchak odam</div>
+        <div class="hero-card">⚡ Chaqmoq</div>
+        <div class="hero-card">🛡️ Kapitan</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

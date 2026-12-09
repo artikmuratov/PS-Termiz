@@ -91,8 +91,8 @@ Har bir modulda: **maqsad**, **nazariya (N)** va **amaliyot (A)** mazmuni hamda 
 5. **1-amaliy dars:** qator va ustun maketlari. (A: haftalik mashg‘ulotlar tasmasi va sayohat marshruti)
 6. **2-amaliy dars:** tekislash va o‘rash mashqlari. (A: markaziy salomlashuv kartasi va mavzu yorliqlari)
 7. **3-amaliy dars:** o‘raladigan kartalar va hisob paneli. (A: klub a’zolari kartalari va o‘yin hisob paneli)
-8. Matnni belgilash: `strong`, `em`, `br`, `hr`. (A: qisqa maqola formatlash)
-9. Ro‘yxatlar: `ul`, `ol`, `li`. (A: sevimli o‘yinlar reytingi)
+8. **Ma’ruza — CSS effektlar:** `:hover`, `opacity` va `transition` asoslari. (A: sehrli tugma va shaffof sirli karta)
+9. **Amaliy dars — Interaktiv tugmalar va o‘yin kartalari:** `:hover`, `opacity` va `transition` mashqlari. (A: harakatli menyu va sirli o‘yin kartalari)
 10. Havolalar: `a`, `href`, `target`. (A: ikki sahifa orasida o‘tish)
 11. Rasmlar: `img`, `src`, `alt`, fayl yo‘llari. (A: rasmli sahifa)
 12. **Mini-loyiha:** "Men haqimda" sahifasi (sarlavha, rasm, ro‘yxat, havola).

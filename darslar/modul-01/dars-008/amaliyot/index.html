@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dars 008 — :hover, opacity va transition (Namuna)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 820px; margin: 0 auto; }
+    header {
+      padding: 24px;
+      background: linear-gradient(120deg, #0284c7, #10b981);
+      border-radius: 16px;
+      text-align: center;
+    }
+    header p { margin: 6px 0 0; color: #e0f2fe; }
+    section {
+      margin-top: 20px;
+      padding: 20px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+    }
+    h2 { margin-top: 0; color: #38bdf8; }
+
+    /* 1-NAMUNA: Sehrli tugmalar (:hover + transition) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .magic-btn {
+      padding: 12px 22px;
+      background: #0284c7;
+      color: #ffffff;
+      border: 2px solid #38bdf8;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease; /* Silliq o'tish */
+    }
+    .magic-btn:hover {
+      background: #10b981;
+      border-color: #6ee7b7;
+      transform: scale(1.06);   /* Biroz kattalashadi */
+    }
+
+    /* 2-NAMUNA: Shaffof kartalar (opacity + :hover + transition) */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .ghost-card {
+      flex: 1;
+      min-width: 190px;
+      padding: 16px;
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      opacity: 0.55;             /* Yarim shaffof holat */
+      transition: all 0.35s ease;
+    }
+    .ghost-card:hover {
+      opacity: 1;                /* To'liq aniq ko'rinadi */
+      transform: translateY(-6px);
+      border-color: #34d399;
+    }
+    .ghost-card b { color: #34d399; font-size: 18px; }
+    .ghost-card p { margin: 6px 0 0; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sehrli harakatlar: <code>:hover</code>, <code>opacity</code> va <code>transition</code></h1>
+      <p>8-dars namunasi — sichqonchani tugma va kartalar ustiga olib boring!</p>
+    </header>
+
+    <section>
+      <h2>1. Sehrli tugmalar (<code>:hover</code> + <code>transition</code>)</h2>
+      <p>Tugma ustiga borganda rangi va hajmi <code>0.3s</code> ichida silliq o‘zgaradi:</p>
+      <div class="btn-row">
+        <button class="magic-btn">🚀 Boshlash</button>
+        <button class="magic-btn">🎮 O‘yinlar</button>
+        <button class="magic-btn">🏆 Natijalar</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Shaffof kartalar (<code>opacity</code> + <code>:hover</code>)</h2>
+      <p>Kartalar odatda yarim shaffof (<code>opacity: 0.55</code>), ustiga borganda esa <code>opacity: 1</code> bo‘ladi:</p>
+      <div class="cards">
+        <article class="ghost-card">
+          <b>⚡ Tezlik</b>
+          <p><code>transition: 0.35s</code> harakatni yumshoq qiladi.</p>
+        </article>
+        <article class="ghost-card">
+          <b>👻 Shaffoflik</b>
+          <p><code>opacity</code> 0 dan 1 gacha qiymat oladi.</p>
+        </article>
+        <article class="ghost-card">
+          <b>🖱️ Sehrli kursor</b>
+          <p><code>:hover</code> faqat sichqoncha ustida bo‘lganda ishlaydi.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

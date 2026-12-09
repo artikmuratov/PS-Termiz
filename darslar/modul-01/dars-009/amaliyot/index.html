@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dars 009 — Interaktiv menyu va o‘yin kartalari (Namuna)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 860px; margin: 0 auto; }
+    header {
+      padding: 24px;
+      background: linear-gradient(120deg, #6366f1, #0ea5e9);
+      border-radius: 16px;
+      text-align: center;
+    }
+    header p { margin: 6px 0 0; color: #e0f2fe; }
+    section {
+      margin-top: 20px;
+      padding: 20px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+    }
+    h2 { margin-top: 0; color: #38bdf8; }
+
+    /* 1-NAMUNA: Harakatli menyu */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-bar a {
+      padding: 10px 18px;
+      background: #0f172a;
+      color: #7dd3fc;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+    .nav-bar a:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      transform: translateY(-4px);
+    }
+
+    /* 2-NAMUNA: Sirli o'yin kartalari */
+    .game-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .game-card {
+      flex: 1;
+      min-width: 200px;
+      padding: 18px;
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 14px;
+      opacity: 0.6;
+      transition: all 0.35s ease;
+      cursor: pointer;
+    }
+    .game-card:hover {
+      opacity: 1;
+      border-color: #34d399;
+      transform: translateY(-6px) scale(1.02);
+    }
+    .game-card b { font-size: 19px; color: #34d399; }
+    .game-card p { margin: 6px 0 0; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Interaktiv menyu va o‘yin kartalari</h1>
+      <p>9-dars amaliy namunasi — Flexbox + <code>:hover</code> + <code>opacity</code> + <code>transition</code></p>
+    </header>
+
+    <section>
+      <h2>1. Harakatli menyu</h2>
+      <nav class="nav-bar">
+        <a href="#">🏠 Bosh sahifa</a>
+        <a href="#">🎮 O‘yinlar</a>
+        <a href="#">🦸 Qahramonlar</a>
+        <a href="#">🏆 Rekordlar</a>
+      </nav>
+    </section>
+
+    <section>
+      <h2>2. Sirli o‘yin kartalari</h2>
+      <p>Sichqonchani kartalar ustiga olib boring — ular jonlanadi:</p>
+      <div class="game-grid">
+        <article class="game-card">
+          <b>🚀 Kosmos Poygasi</b>
+          <p>Yulduzlar orasida tezkor sarguzasht.</p>
+        </article>
+        <article class="game-card">
+          <b>🧩 Mantiq Qal’asi</b>
+          <p>Boshqotirmalarni yechib, kalitni top!</p>
+        </article>
+        <article class="game-card">
+          <b>🐉 Ajdaho Himoyasi</b>
+          <p>Qal’ani himoya qil va ball to‘pla.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
