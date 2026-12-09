@@ -448,9 +448,13 @@
       '  <a href="#">Tabiat</a>',
       '  <a href="#">Kitoblar</a>',
       '</nav>',
-      '<!-- 2. CSS bilan qatorga teramiz -->',
+      '<!-- 2. Har bir CSS qoidasini navbat bilan qo\'shamiz -->',
       '<style>',
-      '  .menu { display: flex; flex-direction: row; gap: 12px; }',
+      '  .menu {',
+      '    display: flex;',
+      '    flex-direction: row;',
+      '    gap: 14px;',
+      '  }',
       '</style>'
     ];
 
@@ -460,9 +464,13 @@
       '  <article>Sayyora siri</article>',
       '  <article>Yashil sayyora</article>',
       '</div>',
-      '<!-- 2. CSS bilan ustun va oraliq beramiz -->',
+      '<!-- 2. CSS qoidalarini ketma-ket qo\'shamiz -->',
       '<style>',
-      '  .books { display: flex; flex-direction: column; gap: 10px; }',
+      '  .books {',
+      '    display: flex;',
+      '    flex-direction: column;',
+      '    gap: 12px;',
+      '  }',
       '</style>'
     ];
 
@@ -528,11 +536,17 @@
       let lineIndex = 0, charIndex = 0, typedCode = '';
       function updatePreview(line) {
         if (line === 5) {
-          preview.innerHTML = '<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;"><a class="demo-link" href="#">Matematika</a><a class="demo-link" href="#">Tabiat</a><a class="demo-link" href="#">Kitoblar</a></div>';
-          status.textContent = 'Flexboxsiz ular ustma-ust turadi.';
-        } else if (line === 8) {
-          preview.innerHTML = '<div style="display:flex;flex-direction:row;gap:12px;"><a class="demo-link" href="#">Matematika</a><a class="demo-link" href="#">Tabiat</a><a class="demo-link" href="#">Kitoblar</a></div>';
-          status.textContent = 'Tayyor! display: flex va gap: 12px ularning orasini ochib qatorga terdi!';
+          preview.innerHTML = '<div style="display:flex;flex-direction:column;gap:0;align-items:flex-start;"><a class="demo-link" href="#">Matematika</a><a class="demo-link" href="#">Tabiat</a><a class="demo-link" href="#">Kitoblar</a></div>';
+          status.textContent = 'HTML tayyor: Flexboxsiz havolalar ustma-ust turadi.';
+        } else if (line === 9) {
+          preview.innerHTML = '<div style="display:flex;gap:0;"><a class="demo-link" href="#">Matematika</a><a class="demo-link" href="#">Tabiat</a><a class="demo-link" href="#">Kitoblar</a></div>';
+          status.textContent = '1-qadam (display: flex): elementlar darhol yonma-yon tizildi!';
+        } else if (line === 10) {
+          preview.innerHTML = '<div style="display:flex;flex-direction:row;gap:0;"><a class="demo-link" href="#">Matematika</a><a class="demo-link" href="#">Tabiat</a><a class="demo-link" href="#">Kitoblar</a></div>';
+          status.textContent = '2-qadam (flex-direction: row): yo‘nalish qator ekanini aniq belgiladik.';
+        } else if (line === 11) {
+          preview.innerHTML = '<div style="display:flex;flex-direction:row;gap:14px;"><a class="demo-link" href="#">Matematika</a><a class="demo-link" href="#">Tabiat</a><a class="demo-link" href="#">Kitoblar</a></div>';
+          status.textContent = '3-qadam (gap: 14px): tugmalar orasida bir xil bo‘shliq ochildi!';
         }
       }
       function typeNext() {
@@ -541,14 +555,15 @@
         if (charIndex < line.length) {
           typedCode += line[charIndex++];
           codeBox.innerHTML = highlightHtml(typedCode);
-          demo1Timer = setTimeout(typeNext, 20);
+          demo1Timer = setTimeout(typeNext, 22);
           return;
         }
         updatePreview(lineIndex);
+        const pause = (lineIndex >= 9 && lineIndex <= 11) ? 750 : 180;
         typedCode += '\n';
         codeBox.innerHTML = highlightHtml(typedCode);
         lineIndex++; charIndex = 0;
-        demo1Timer = setTimeout(typeNext, 180);
+        demo1Timer = setTimeout(typeNext, pause);
       }
       typeNext();
     }
@@ -566,10 +581,16 @@
       function updatePreview(line) {
         if (line === 4) {
           preview.innerHTML = '<div><div class="demo-book">Sayyora siri</div><div class="demo-book">Yashil sayyora</div></div>';
-          status.textContent = 'Hozircha kartalar orasida bo‘shliq yo‘q.';
-        } else if (line === 7) {
-          preview.innerHTML = '<div style="display:flex;flex-direction:column;gap:10px;"><div class="demo-book">Sayyora siri</div><div class="demo-book">Yashil sayyora</div></div>';
-          status.textContent = 'Tayyor! flex-direction: column va gap: 10px tartibli javon yasadi!';
+          status.textContent = 'HTML tayyor: kartalar orasida bo‘shliq yo‘q.';
+        } else if (line === 8) {
+          preview.innerHTML = '<div style="display:flex;gap:0;"><div class="demo-book">Sayyora siri</div><div class="demo-book">Yashil sayyora</div></div>';
+          status.textContent = '1-qadam (display: flex): kartalar darhol yonma-yon qatorga o‘tib qoldi!';
+        } else if (line === 9) {
+          preview.innerHTML = '<div style="display:flex;flex-direction:column;gap:0;"><div class="demo-book">Sayyora siri</div><div class="demo-book">Yashil sayyora</div></div>';
+          status.textContent = '2-qadam (flex-direction: column): kartalar qatordan ustunga aylandi!';
+        } else if (line === 10) {
+          preview.innerHTML = '<div style="display:flex;flex-direction:column;gap:12px;"><div class="demo-book">Sayyora siri</div><div class="demo-book">Yashil sayyora</div></div>';
+          status.textContent = '3-qadam (gap: 12px): kartalar orasida teng bo‘shliq ochildi!';
         }
       }
       function typeNext() {
@@ -578,14 +599,15 @@
         if (charIndex < line.length) {
           typedCode += line[charIndex++];
           codeBox.innerHTML = highlightHtml(typedCode);
-          demo2Timer = setTimeout(typeNext, 20);
+          demo2Timer = setTimeout(typeNext, 22);
           return;
         }
         updatePreview(lineIndex);
+        const pause = (lineIndex >= 8 && lineIndex <= 10) ? 750 : 180;
         typedCode += '\n';
         codeBox.innerHTML = highlightHtml(typedCode);
         lineIndex++; charIndex = 0;
-        demo2Timer = setTimeout(typeNext, 180);
+        demo2Timer = setTimeout(typeNext, pause);
       }
       typeNext();
     }

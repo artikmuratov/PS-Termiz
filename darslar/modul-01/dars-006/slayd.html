@@ -316,9 +316,13 @@
       '  <span>Sport</span><span>Sayohat</span>',
       '  <span>Kosmos</span><span>Shaxmat</span>',
       '</div>',
-      '<!-- Keyingi qatorga o\'rash -->',
+      '<!-- Har bir CSS qoidasini ketma-ket qo\'shamiz -->',
       '<style>',
-      '  .tags { display: flex; flex-wrap: wrap; gap: 8px; }',
+      '  .tags {',
+      '    display: flex;',
+      '    flex-wrap: wrap;',
+      '    gap: 10px;',
+      '  }',
       '</style>'
     ];
 
@@ -385,13 +389,16 @@
       function updatePreview(line) {
         if (line === 3) {
           preview.innerHTML = '<div style="height:180px;background:#1e163e;border:1px solid #c084fc;border-radius:12px;padding:12px;"><b>Xush kelibsiz!</b></div>';
-          status.textContent = 'Hozircha matn yuqori chap burchakda turibdi.';
+          status.textContent = 'HTML tayyor: matn yuqori chap burchakda turibdi.';
+        } else if (line === 7) {
+          preview.innerHTML = '<div style="height:180px;background:#1e163e;border:1px solid #c084fc;border-radius:12px;padding:12px;display:flex;"><b>Xush kelibsiz!</b></div>';
+          status.textContent = '1-qadam (display: flex): konteyner Flex rejimiga o‘tdi!';
         } else if (line === 8) {
           preview.innerHTML = '<div style="height:180px;background:#1e163e;border:1px solid #c084fc;border-radius:12px;padding:12px;display:flex;justify-content:center;"><b>Xush kelibsiz!</b></div>';
-          status.textContent = 'justify-content: center gorizontal markazga keltirdi!';
+          status.textContent = '2-qadam (justify-content: center): gorizontal markazga keldi!';
         } else if (line === 9) {
           preview.innerHTML = '<div style="height:180px;background:#1e163e;border:1px solid #c084fc;border-radius:12px;padding:12px;display:flex;justify-content:center;align-items:center;"><b>Xush kelibsiz!</b></div>';
-          status.textContent = 'Tayyor! align-items: center vertikal markazga ham qo‘ydi!';
+          status.textContent = '3-qadam (align-items: center): vertikal markazga ham tushib, qoq o‘rtada turdi!';
         }
       }
       function typeNext() {
@@ -400,14 +407,15 @@
         if (charIndex < line.length) {
           typedCode += line[charIndex++];
           codeBox.innerHTML = highlightHtml(typedCode);
-          demo1Timer = setTimeout(typeNext, 20);
+          demo1Timer = setTimeout(typeNext, 22);
           return;
         }
         updatePreview(lineIndex);
+        const pause = (lineIndex >= 7 && lineIndex <= 9) ? 750 : 180;
         typedCode += '\n';
         codeBox.innerHTML = highlightHtml(typedCode);
         lineIndex++; charIndex = 0;
-        demo1Timer = setTimeout(typeNext, 180);
+        demo1Timer = setTimeout(typeNext, pause);
       }
       typeNext();
     }
@@ -424,11 +432,17 @@
       let lineIndex = 0, charIndex = 0, typedCode = '';
       function updatePreview(line) {
         if (line === 5) {
-          preview.innerHTML = '<div style="max-width:260px;overflow:hidden;display:flex;gap:6px;"><span class="demo-tag">Rasm</span><span class="demo-tag">Kitob</span><span class="demo-tag">Sport</span><span class="demo-tag">Sayohat</span><span class="demo-tag">Kosmos</span></div>';
-          status.textContent = 'flex-wrap bo‘lmagani uchun yorliqlar sig‘may qoldi.';
-        } else if (line === 8) {
-          preview.innerHTML = '<div style="max-width:260px;display:flex;flex-wrap:wrap;gap:8px;"><span class="demo-tag">Rasm</span><span class="demo-tag">Kitob</span><span class="demo-tag">Sport</span><span class="demo-tag">Sayohat</span><span class="demo-tag">Kosmos</span><span class="demo-tag">Shaxmat</span></div>';
-          status.textContent = 'Tayyor! flex-wrap: wrap sig‘magan yorliqlarni keyingi qatorga tushirdi!';
+          preview.innerHTML = '<div style="max-width:260px;"><span class="demo-tag">Rasm</span><span class="demo-tag">Kitob</span><span class="demo-tag">Sport</span><span class="demo-tag">Sayohat</span><span class="demo-tag">Kosmos</span><span class="demo-tag">Shaxmat</span></div>';
+          status.textContent = 'HTML tayyor: yorliqlar oddiy qator ichida yopishib turibdi.';
+        } else if (line === 9) {
+          preview.innerHTML = '<div style="max-width:260px;overflow:hidden;display:flex;gap:0;"><span class="demo-tag">Rasm</span><span class="demo-tag">Kitob</span><span class="demo-tag">Sport</span><span class="demo-tag">Sayohat</span><span class="demo-tag">Kosmos</span><span class="demo-tag">Shaxmat</span></div>';
+          status.textContent = '1-qadam (display: flex): hammasi bitta qatorga tiqilib, chetdan chiqib ketdi!';
+        } else if (line === 10) {
+          preview.innerHTML = '<div style="max-width:260px;display:flex;flex-wrap:wrap;gap:0;"><span class="demo-tag">Rasm</span><span class="demo-tag">Kitob</span><span class="demo-tag">Sport</span><span class="demo-tag">Sayohat</span><span class="demo-tag">Kosmos</span><span class="demo-tag">Shaxmat</span></div>';
+          status.textContent = '2-qadam (flex-wrap: wrap): sig‘magan yorliqlar keyingi qatorga tushdi!';
+        } else if (line === 11) {
+          preview.innerHTML = '<div style="max-width:260px;display:flex;flex-wrap:wrap;gap:10px;"><span class="demo-tag">Rasm</span><span class="demo-tag">Kitob</span><span class="demo-tag">Sport</span><span class="demo-tag">Sayohat</span><span class="demo-tag">Kosmos</span><span class="demo-tag">Shaxmat</span></div>';
+          status.textContent = '3-qadam (gap: 10px): qator va ustunlar orasida teng bo‘shliq ochildi!';
         }
       }
       function typeNext() {
@@ -437,14 +451,15 @@
         if (charIndex < line.length) {
           typedCode += line[charIndex++];
           codeBox.innerHTML = highlightHtml(typedCode);
-          demo2Timer = setTimeout(typeNext, 20);
+          demo2Timer = setTimeout(typeNext, 22);
           return;
         }
         updatePreview(lineIndex);
+        const pause = (lineIndex >= 9 && lineIndex <= 11) ? 750 : 180;
         typedCode += '\n';
         codeBox.innerHTML = highlightHtml(typedCode);
         lineIndex++; charIndex = 0;
-        demo2Timer = setTimeout(typeNext, 180);
+        demo2Timer = setTimeout(typeNext, pause);
       }
       typeNext();
     }

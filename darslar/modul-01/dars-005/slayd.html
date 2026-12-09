@@ -301,9 +301,13 @@
       '  <div>Sesh · Rasm</div>',
       '  <div>Chor · Futbol</div>',
       '</div>',
-      '<!-- CSS: qator va oraliq -->',
+      '<!-- Har bir CSS qoidasini ketma-ket qo\'shamiz -->',
       '<style>',
-      '  .week { display: flex; flex-direction: row; gap: 10px; }',
+      '  .week {',
+      '    display: flex;',
+      '    flex-direction: row;',
+      '    gap: 12px;',
+      '  }',
       '</style>'
     ];
 
@@ -314,9 +318,13 @@
       '  <article>2. Samarqand</article>',
       '  <article>3. Buxoro</article>',
       '</div>',
-      '<!-- CSS: ustun va oraliq -->',
+      '<!-- Har bir CSS qoidasini ketma-ket qo\'shamiz -->',
       '<style>',
-      '  .route { display: flex; flex-direction: column; gap: 10px; }',
+      '  .route {',
+      '    display: flex;',
+      '    flex-direction: column;',
+      '    gap: 12px;',
+      '  }',
       '</style>'
     ];
 
@@ -383,10 +391,16 @@
       function updatePreview(line) {
         if (line === 5) {
           preview.innerHTML = '<div><div class="demo-day">Dush · Shaxmat</div><div class="demo-day">Sesh · Rasm</div><div class="demo-day">Chor · Futbol</div></div>';
-          status.textContent = 'Flexboxsiz ular ustma-ust turibdi.';
-        } else if (line === 8) {
-          preview.innerHTML = '<div style="display:flex;flex-direction:row;gap:10px;"><div class="demo-day">Dush · Shaxmat</div><div class="demo-day">Sesh · Rasm</div><div class="demo-day">Chor · Futbol</div></div>';
-          status.textContent = 'Tayyor! Kunlar bitta gorizontal tasmaga tizildi!';
+          status.textContent = 'HTML tayyor: Flexboxsiz kunlar ustma-ust turibdi.';
+        } else if (line === 9) {
+          preview.innerHTML = '<div style="display:flex;gap:0;"><div class="demo-day">Dush · Shaxmat</div><div class="demo-day">Sesh · Rasm</div><div class="demo-day">Chor · Futbol</div></div>';
+          status.textContent = '1-qadam (display: flex): kunlar yonma-yon qatorga tizildi!';
+        } else if (line === 10) {
+          preview.innerHTML = '<div style="display:flex;flex-direction:row;gap:0;"><div class="demo-day">Dush · Shaxmat</div><div class="demo-day">Sesh · Rasm</div><div class="demo-day">Chor · Futbol</div></div>';
+          status.textContent = '2-qadam (flex-direction: row): qator yo‘nalishi belgilandi!';
+        } else if (line === 11) {
+          preview.innerHTML = '<div style="display:flex;flex-direction:row;gap:12px;"><div class="demo-day">Dush · Shaxmat</div><div class="demo-day">Sesh · Rasm</div><div class="demo-day">Chor · Futbol</div></div>';
+          status.textContent = '3-qadam (gap: 12px): kunlar orasida teng bo‘shliq ochildi!';
         }
       }
       function typeNext() {
@@ -395,14 +409,15 @@
         if (charIndex < line.length) {
           typedCode += line[charIndex++];
           codeBox.innerHTML = highlightHtml(typedCode);
-          demo1Timer = setTimeout(typeNext, 20);
+          demo1Timer = setTimeout(typeNext, 22);
           return;
         }
         updatePreview(lineIndex);
+        const pause = (lineIndex >= 9 && lineIndex <= 11) ? 750 : 180;
         typedCode += '\n';
         codeBox.innerHTML = highlightHtml(typedCode);
         lineIndex++; charIndex = 0;
-        demo1Timer = setTimeout(typeNext, 180);
+        demo1Timer = setTimeout(typeNext, pause);
       }
       typeNext();
     }
@@ -420,10 +435,16 @@
       function updatePreview(line) {
         if (line === 5) {
           preview.innerHTML = '<div><div class="demo-stop">1. Termiz</div><div class="demo-stop">2. Samarqand</div><div class="demo-stop">3. Buxoro</div></div>';
-          status.textContent = 'Hozircha bekatlar orasida masofa yo‘q.';
-        } else if (line === 8) {
-          preview.innerHTML = '<div style="display:flex;flex-direction:column;gap:10px;"><div class="demo-stop">1. Termiz</div><div class="demo-stop">2. Samarqand</div><div class="demo-stop">3. Buxoro</div></div>';
-          status.textContent = 'Tayyor! Bekatlar orasida 10px bo‘shliq paydo bo‘ldi!';
+          status.textContent = 'HTML tayyor: bekatlar orasida masofa yo‘q.';
+        } else if (line === 9) {
+          preview.innerHTML = '<div style="display:flex;gap:0;"><div class="demo-stop">1. Termiz</div><div class="demo-stop">2. Samarqand</div><div class="demo-stop">3. Buxoro</div></div>';
+          status.textContent = '1-qadam (display: flex): bekatlar yonma-yon qatorga o‘tib qoldi!';
+        } else if (line === 10) {
+          preview.innerHTML = '<div style="display:flex;flex-direction:column;gap:0;"><div class="demo-stop">1. Termiz</div><div class="demo-stop">2. Samarqand</div><div class="demo-stop">3. Buxoro</div></div>';
+          status.textContent = '2-qadam (flex-direction: column): bekatlar ketma-ket ustunga tizildi!';
+        } else if (line === 11) {
+          preview.innerHTML = '<div style="display:flex;flex-direction:column;gap:12px;"><div class="demo-stop">1. Termiz</div><div class="demo-stop">2. Samarqand</div><div class="demo-stop">3. Buxoro</div></div>';
+          status.textContent = '3-qadam (gap: 12px): bekatlar orasida chiroyli masofa ochildi!';
         }
       }
       function typeNext() {
@@ -432,14 +453,15 @@
         if (charIndex < line.length) {
           typedCode += line[charIndex++];
           codeBox.innerHTML = highlightHtml(typedCode);
-          demo2Timer = setTimeout(typeNext, 20);
+          demo2Timer = setTimeout(typeNext, 22);
           return;
         }
         updatePreview(lineIndex);
+        const pause = (lineIndex >= 9 && lineIndex <= 11) ? 750 : 180;
         typedCode += '\n';
         codeBox.innerHTML = highlightHtml(typedCode);
         lineIndex++; charIndex = 0;
-        demo2Timer = setTimeout(typeNext, 180);
+        demo2Timer = setTimeout(typeNext, pause);
       }
       typeNext();
     }
