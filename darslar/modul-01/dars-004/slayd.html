@@ -6,146 +6,206 @@
   <title>4-dars: Display Flex asoslari</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #080d1f;
+      --surface: rgba(20, 29, 56, 0.78);
+      --surface-solid: #141d38;
+      --border: rgba(148, 163, 184, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent2: #a78bfa;
-      --ok: #34d399;
+      --accent: #22d3ee;
+      --accent2: #10b981;
       --warn: #fbbf24;
-      --code-bg: #020617;
+      --code-bg: #050914;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: var(--bg);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.14), transparent 38%),
+        linear-gradient(160deg, #060a17 0%, #0b132b 55%, #071022 100%);
       color: var(--text);
       height: 100vh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .deck { flex: 1; position: relative; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .progress-track {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      width: 100%;
+      z-index: 10;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.35s ease;
+    }
+    .deck { flex: 1; position: relative; z-index: 1; }
     .slide {
       position: absolute;
       inset: 0;
-      padding: 48px 64px;
+      padding: 36px 64px;
       display: none;
       flex-direction: column;
       justify-content: center;
-      gap: 22px;
+      gap: 20px;
+      overflow-y: auto;
     }
-    .slide.active { display: flex; }
+    .slide.active {
+      display: flex;
+      animation: slideIn 0.32s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       width: fit-content;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
       color: var(--accent);
-      font-weight: 600;
-      font-size: 15px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.3px;
     }
-    h1 { font-size: 48px; line-height: 1.15; }
-    h2 { font-size: 34px; color: var(--accent); }
-    p, li { font-size: 23px; line-height: 1.5; color: #e2e8f0; }
-    ul, ol { padding-left: 28px; display: flex; flex-direction: column; gap: 12px; }
-    pre {
-      background: var(--code-bg);
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 18px;
-      font-size: 18px;
-      line-height: 1.5;
-      overflow-x: auto;
-      color: #e2e8f0;
+    h1 {
+      font-size: 50px;
+      line-height: 1.15;
+      background: linear-gradient(120deg, #ffffff 30%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2 { font-size: 34px; color: #f8fafc; font-weight: 700; }
+    h2 code { color: var(--accent); background: rgba(34,211,238,0.12); padding: 2px 10px; border-radius: 8px; }
+    p, li { font-size: 22px; line-height: 1.5; color: #cbd5e1; }
+    code {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      background: rgba(34, 211, 238, 0.12);
+      color: #67e8f9;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+    .cards-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0;
+    }
+    .cards-list li {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
     }
     .tip {
-      background: var(--card);
-      border-left: 4px solid var(--accent2);
-      padding: 16px 20px;
-      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(34, 211, 238, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 16px 22px;
+      border-radius: 14px;
       font-size: 21px;
+      color: #ecfeff;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     .box {
-      background: var(--card);
-      border: 1px solid #334155;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .box h3 { font-size: 22px; color: var(--accent2); }
+    .mini-visual {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: rgba(5, 9, 20, 0.7);
+      border: 1px dashed rgba(34, 211, 238, 0.35);
+      border-radius: 10px;
+    }
+    .mini-visual.col { flex-direction: column; }
+    .mini-visual span {
+      padding: 6px 12px;
+      background: linear-gradient(135deg, #0891b2, #0d9488);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 6px;
+      text-align: center;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 12px;
-      padding: 20px;
-    }
-    .box h3 { font-size: 22px; color: var(--ok); margin-bottom: 10px; }
-    .box pre {
-      margin-top: 14px;
-      padding: 14px 16px;
+      padding: 16px;
       font-size: 16px;
-      line-height: 1.45;
+      line-height: 1.5;
+      overflow-x: auto;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
     }
-    .tok-punc { color: #94a3b8; }
-    .tok-tag { color: #fb7185; font-weight: 600; }
-    .tok-attr { color: #fbbf24; }
-    .tok-str { color: #34d399; }
-    .tok-text { color: #e2e8f0; }
-    .tok-comment { color: #6a9955; font-style: italic; }
+    .tok-punc { color: #94a3b8; } .tok-tag { color: #fb7185; font-weight: 600; }
+    .tok-attr { color: #fbbf24; } .tok-str { color: #34d399; }
+    .tok-text { color: #e2e8f0; } .tok-comment { color: #6a9955; font-style: italic; }
 
     /* Live Demo */
-    .live-layout {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 22px;
-      align-items: stretch;
-    }
+    .live-layout { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: stretch; }
     .live-panel {
-      background: var(--card);
-      border: 1px solid #334155;
-      border-radius: 14px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
       min-height: 360px;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.3);
     }
     .panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 16px;
+      font-size: 15px;
       color: var(--muted);
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
     }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      color: var(--ok);
-      font-weight: 600;
-    }
-    .live-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 10px var(--ok);
-    }
-    .live-code {
-      flex: 1;
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-    }
+    .win-dots { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; }
+    .win-dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .win-dots i:nth-child(1) { background: #ef4444; }
+    .win-dots i:nth-child(2) { background: #f59e0b; }
+    .win-dots i:nth-child(3) { background: #10b981; }
+    .live-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--accent2); font-weight: 700; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 10px var(--accent2); }
+    .live-code { flex: 1; margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
     .live-preview {
       flex: 1;
-      background: #0b1120;
-      border: 1px solid #334155;
-      border-radius: 10px;
+      background: #060b19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 18px;
       display: flex;
       flex-direction: column;
@@ -153,98 +213,108 @@
       gap: 12px;
     }
     .demo-status {
-      font-size: 16px;
-      color: var(--warn);
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      border-radius: 8px;
+      font-size: 15px;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 10px;
       padding: 10px 14px;
     }
     .replay-btn {
-      padding: 6px 12px;
-      font-size: 14px;
+      padding: 5px 12px;
+      font-size: 13px;
       border-radius: 8px;
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(34, 211, 238, 0.15);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(34, 211, 238, 0.35);
       cursor: pointer;
+      margin-right: 8px;
     }
     .demo-link {
       padding: 10px 14px;
-      background: #1e293b;
-      color: #7dd3fc;
-      border: 1px solid #38bdf8;
-      border-radius: 8px;
+      background: #142244;
+      color: #67e8f9;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
       text-decoration: none;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
       display: inline-block;
     }
     .demo-book {
       padding: 12px 14px;
-      background: #1e293b;
-      border-left: 4px solid #34d399;
-      border-radius: 8px;
-      font-size: 17px;
+      background: #142244;
+      border-left: 4px solid var(--accent2);
+      border-radius: 10px;
+      font-size: 16px;
     }
     .controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 32px;
-      background: #020617;
-      border-top: 1px solid #1e293b;
+      padding: 12px 32px;
+      background: rgba(5, 9, 20, 0.9);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      z-index: 10;
     }
-    button {
-      background: var(--card);
+    .nav-btn {
+      background: var(--surface-solid);
       color: var(--text);
-      border: 1px solid #334155;
-      padding: 10px 20px;
+      border: 1px solid var(--border);
+      padding: 10px 22px;
       border-radius: 10px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    button:hover { border-color: var(--accent); }
-    .counter { color: var(--muted); font-size: 16px; }
-    a.action-link {
-      color: var(--accent);
-      text-decoration: none;
+      font-size: 15px;
       font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
+    .nav-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .dots { display: flex; gap: 8px; align-items: center; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: rgba(148, 163, 184, 0.3); cursor: pointer; transition: all 0.2s;
+    }
+    .dot.active { width: 24px; border-radius: 999px; background: var(--accent); }
+    .counter { color: var(--muted); font-size: 14px; margin-left: 10px; }
+    a.action-link { color: var(--accent); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
   <div class="deck">
-    <!-- 1-SLAYD: KIRISH -->
+    <!-- 1-SLAYD -->
     <section class="slide active">
-      <span class="badge">1-modul · 4-dars (Ma’ruza)</span>
+      <span class="badge">📦 1-modul · 4-dars (Ma’ruza)</span>
       <h1>Display Flex asoslari:<br />qator, ustun va <code>gap</code></h1>
       <p>Bugun elementlarni ekranda qanday qilib <strong>yonma-yon</strong> yoki <strong>ustma-ust</strong> chiroyli terishni o‘rganamiz.</p>
-      <div class="tip">
-        🎯 <strong>Bugungi mini-loyiha:</strong> Sinf menyusi (<code>row</code>) va Kitob javoni (<code>column</code>).
-      </div>
+      <div class="tip">🎯 <strong>Bugungi mini-loyiha:</strong> Sinf menyusi (<code>row</code>) va Kitob javoni (<code>column</code>).</div>
     </section>
 
-    <!-- 2-SLAYD: QIZDIRISH -->
+    <!-- 2-SLAYD -->
     <section class="slide">
-      <span class="badge">Qizdirish · O‘tgan darsdan</span>
+      <span class="badge">⚡ Qizdirish · O‘tgan darsdan</span>
       <h2>3 ta tezkor savol</h2>
-      <ul>
-        <li>1. Sahifadagi eng katta sarlavha qaysi teg bilan yoziladi?</li>
-        <li>2. Oddiy matn abzasini yozish uchun qaysi teg ishlatiladi?</li>
-        <li>3. Bir nechta <code>&lt;p&gt;</code> yozsak, ular brauzerda yonma-yon chiqadimi yoki ustma-ust?</li>
+      <ul class="cards-list">
+        <li><strong>1.</strong> Sahifadagi eng katta sarlavha qaysi teg bilan yoziladi?</li>
+        <li><strong>2.</strong> Oddiy matn abzasini chiqarish uchun qaysi teg ishlatiladi?</li>
+        <li><strong>3.</strong> Bir nechta <code>&lt;p&gt;</code> yozsak, ular brauzerda yonma-yon chiqadimi yoki ustma-ust?</li>
       </ul>
       <div class="tip">💡 <strong>Fikr:</strong> Oddiy holatda bloklar ustma-ust tushadi. Ularni yonma-yon qo‘yish uchun <strong>Flexbox</strong> kerak!</div>
     </section>
 
-    <!-- 3-SLAYD: HAYOTIY O'XSHATISH + STARTER KOD -->
+    <!-- 3-SLAYD -->
     <section class="slide">
-      <span class="badge">Nazariya · Hayotiy o‘xshatish</span>
+      <span class="badge">🧠 Hayotiy o‘xshatish</span>
       <h2>Flex-konteyner — Stol, elementlar — Buyumlar</h2>
       <div class="grid-2">
         <div class="box">
           <h3>1. <code>display: flex</code> va <code>row</code></h3>
-          <p>Ota elementga <code>display: flex</code> desak, u stolga aylanadi va ichidagi buyumlar qator (<code>row</code>) bo‘lib teriladi.</p>
+          <p>Ota elementga <code>display: flex</code> desak, u stolga aylanadi va buyumlar qator (<code>row</code>) bo‘lib teriladi.</p>
+          <div class="mini-visual">
+            <span>Matematika</span><span>Tabiat</span><span>Kitoblar</span>
+          </div>
           <pre><span class="tok-tag">.menu</span> <span class="tok-punc">{</span>
   <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
   <span class="tok-attr">flex-direction</span><span class="tok-punc">:</span> <span class="tok-str">row</span><span class="tok-punc">;</span>
@@ -253,7 +323,10 @@
         </div>
         <div class="box">
           <h3>2. <code>column</code> va <code>gap</code></h3>
-          <p><code>column</code> buyumlarni ustun qilib teradi, <code>gap</code> esa ular orasida bir xil bo‘shliq qoldiradi.</p>
+          <p><code>column</code> buyumlarni ustun qilib teradi, <code>gap</code> esa orasiga bir xil bo‘shliq qo‘yadi.</p>
+          <div class="mini-visual col">
+            <span>Sayyora siri</span><span>Yashil sayyora</span>
+          </div>
           <pre><span class="tok-tag">.books</span> <span class="tok-punc">{</span>
   <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
   <span class="tok-attr">flex-direction</span><span class="tok-punc">:</span> <span class="tok-str">column</span><span class="tok-punc">;</span>
@@ -263,14 +336,14 @@
       </div>
     </section>
 
-    <!-- 4-SLAYD: LIVE DEMO 1 -->
+    <!-- 4-SLAYD -->
     <section class="slide live-slide">
-      <span class="badge">Live Demo 1 · Gorizontal menyu</span>
+      <span class="badge">💻 Live Demo 1 · Gorizontal menyu</span>
       <h2>Sinf menyusi (<code>flex-direction: row</code>)</h2>
       <div class="live-layout">
         <div class="live-panel">
           <div class="panel-head">
-            <span>HTML + CSS · amaliyot/index.html</span>
+            <span><span class="win-dots"><i></i><i></i><i></i></span>amaliyot/index.html</span>
             <div>
               <button class="replay-btn" onclick="startDemo1()">↻ Qayta ko‘rsat</button>
               <span class="live-pill"><span class="live-dot"></span> LIVE</span>
@@ -279,21 +352,21 @@
           <pre class="live-code"><code id="animatedCode1"></code></pre>
         </div>
         <div class="live-panel">
-          <div class="panel-head"><span>Brauzerdagi natija</span></div>
+          <div class="panel-head"><span>🌐 Brauzerdagi natija</span></div>
           <div class="live-preview" id="animatedPreview1"></div>
           <div class="demo-status" id="demoStatus1">Kod yozilishini kutyapti...</div>
         </div>
       </div>
     </section>
 
-    <!-- 5-SLAYD: LIVE DEMO 2 -->
+    <!-- 5-SLAYD -->
     <section class="slide live-slide">
-      <span class="badge">Live Demo 2 · Vertikal javon</span>
+      <span class="badge">💻 Live Demo 2 · Vertikal javon</span>
       <h2>Kitob javoni (<code>flex-direction: column</code>)</h2>
       <div class="live-layout">
         <div class="live-panel">
           <div class="panel-head">
-            <span>HTML + CSS · amaliyot/index.html</span>
+            <span><span class="win-dots"><i></i><i></i><i></i></span>amaliyot/index.html</span>
             <div>
               <button class="replay-btn" onclick="startDemo2()">↻ Qayta ko‘rsat</button>
               <span class="live-pill"><span class="live-dot"></span> LIVE</span>
@@ -302,30 +375,30 @@
           <pre class="live-code"><code id="animatedCode2"></code></pre>
         </div>
         <div class="live-panel">
-          <div class="panel-head"><span>Brauzerdagi natija</span></div>
+          <div class="panel-head"><span>🌐 Brauzerdagi natija</span></div>
           <div class="live-preview" id="animatedPreview2"></div>
           <div class="demo-status" id="demoStatus2">Kod yozilishini kutyapti...</div>
         </div>
       </div>
     </section>
 
-    <!-- 6-SLAYD: AMALIYOT -->
+    <!-- 6-SLAYD -->
     <section class="slide">
-      <span class="badge">Amaliyot · 22 daqiqa</span>
+      <span class="badge">🛠️ Amaliyot · 22 daqiqa</span>
       <h2>Men yozaman — Biz yozamiz — Sen yozasan</h2>
-      <ol>
-        <li><strong>Men yozaman:</strong> <a class="action-link" href="amaliyot/index.html" target="_blank">amaliyot/index.html</a> namunasini ochib, menyu va javonni ko‘ramiz.</li>
-        <li><strong>Biz yozamiz:</strong> <code>row</code> ni <code>column</code> ga almashtirib, <code>gap</code> qiymatini o‘zgartiramiz.</li>
-        <li><strong>Sen yozasan:</strong> <a class="action-link" href="amaliyot/starter.html" target="_blank">amaliyot/starter.html</a> faylida 3 darajali topshiriqni bajaramiz!</li>
-      </ol>
+      <ul class="cards-list">
+        <li><strong>1. Men yozaman:</strong> <a class="action-link" href="amaliyot/index.html" target="_blank">amaliyot/index.html</a> namunasini ochib, menyu va javonni ko‘ramiz.</li>
+        <li><strong>2. Biz yozamiz:</strong> <code>row</code> ni <code>column</code> ga almashtirib, <code>gap</code> qiymatini o‘zgartiramiz.</li>
+        <li><strong>3. Sen yozasan:</strong> <a class="action-link" href="amaliyot/starter.html" target="_blank">amaliyot/starter.html</a> faylida 3 darajali topshiriqni bajaramiz!</li>
+      </ul>
       <div class="tip">✨ Eslab qol: <code>display: flex</code> har doim <strong>ota konteynerga</strong> yoziladi!</div>
     </section>
 
-    <!-- 7-SLAYD: JUFTLIK TEKSHIRUVI -->
+    <!-- 7-SLAYD -->
     <section class="slide">
-      <span class="badge">Juftlik tekshiruvi · 5 daqiqa</span>
+      <span class="badge">🤝 Juftlik tekshiruvi · 5 daqiqa</span>
       <h2>Do‘stingning ishini tekshir!</h2>
-      <ul>
+      <ul class="cards-list">
         <li>✅ Menyudagi fanlar yonma-yon (<code>row</code>) turibdimi?</li>
         <li>✅ Kitob kartalari ustma-ust (<code>column</code>) joylashganmi?</li>
         <li>✅ Elementlar orasida bir xil <code>gap</code> bo‘shlig‘i bormi?</li>
@@ -333,30 +406,40 @@
       </ul>
     </section>
 
-    <!-- 8-SLAYD: YAKUN -->
+    <!-- 8-SLAYD -->
     <section class="slide">
-      <span class="badge">Yakun · 3 ta asosiy xulosa</span>
+      <span class="badge">🏁 Yakun · 3 ta asosiy xulosa</span>
       <h2>Bugun nimalarni o‘rgandik?</h2>
-      <ul>
-        <li>1. <code>display: flex</code> ota elementni flex-konteynerga aylantiradi.</li>
-        <li>2. <code>flex-direction</code> yo‘nalishni tanlaydi: <code>row</code> (qator) yoki <code>column</code> (ustun).</li>
-        <li>3. <code>gap</code> elementlar orasidagi bo‘shliqni bir xil saqlaydi.</li>
+      <ul class="cards-list">
+        <li><strong>1.</strong> <code>display: flex</code> ota elementni flex-konteynerga aylantiradi.</li>
+        <li><strong>2.</strong> <code>flex-direction</code> yo‘nalishni tanlaydi: <code>row</code> (qator) yoki <code>column</code> (ustun).</li>
+        <li><strong>3.</strong> <code>gap</code> elementlar orasidagi bo‘shliqni bir xil saqlaydi.</li>
       </ul>
       <div class="tip">🚀 <strong>Keyingi dars (5-dars):</strong> To‘liq amaliy mustahkamlash! <em>Haftalik mashg‘ulotlar tasmasi</em> va <em>Sayohat marshruti</em> maketlarini tuzamiz.</div>
     </section>
   </div>
 
   <div class="controls">
-    <button onclick="prev()">← Oldingi</button>
-    <span class="counter" id="counter">1 / 8</span>
-    <button onclick="next()">Keyingi →</button>
+    <button class="nav-btn" onclick="prev()">← Oldingi</button>
+    <div style="display:flex;align-items:center;">
+      <div class="dots" id="dots"></div>
+      <span class="counter" id="counter">1 / 8</span>
+    </div>
+    <button class="nav-btn" onclick="next()">Keyingi →</button>
   </div>
 
   <script>
     const slides = Array.from(document.querySelectorAll('.slide'));
-    let idx = 0;
-    let demo1Timer = null;
-    let demo2Timer = null;
+    const dotsBox = document.getElementById('dots');
+    slides.forEach((_, i) => {
+      const d = document.createElement('span');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => show(i);
+      dotsBox.appendChild(d);
+    });
+    const dots = Array.from(dotsBox.querySelectorAll('.dot'));
+
+    let idx = 0, demo1Timer = null, demo2Timer = null;
 
     const demo1Lines = [
       '<!-- 1. Sinf menyusi (HTML) -->',
@@ -365,7 +448,7 @@
       '  <a href="#">Tabiat</a>',
       '  <a href="#">Kitoblar</a>',
       '</nav>',
-      '<!-- 2. Endi CSS bilan qatorga teramiz -->',
+      '<!-- 2. CSS bilan qatorga teramiz -->',
       '<style>',
       '  .menu { display: flex; flex-direction: row; gap: 12px; }',
       '</style>'
@@ -388,9 +471,7 @@
     }
 
     function highlightHtml(code) {
-      let out = '';
-      let i = 0;
-      let inTag = false;
+      let out = '', i = 0, inTag = false;
       while (i < code.length) {
         if (!inTag) {
           if (code.startsWith('<!--', i)) {
@@ -405,9 +486,7 @@
             i += isClose ? 2 : 1;
             const nameStart = i;
             while (i < code.length && /[a-zA-Z0-9-]/.test(code[i])) i += 1;
-            if (i > nameStart) {
-              out += `<span class="tok-tag">${escapeHtml(code.slice(nameStart, i))}</span>`;
-            }
+            if (i > nameStart) out += `<span class="tok-tag">${escapeHtml(code.slice(nameStart, i))}</span>`;
           } else {
             const nextLt = code.indexOf('<', i);
             const endIdx = nextLt === -1 ? code.length : nextLt;
@@ -416,32 +495,21 @@
           }
         } else {
           if (/\s/.test(code[i])) {
-            const wsStart = i;
-            while (i < code.length && /\s/.test(code[i])) i += 1;
+            const wsStart = i; while (i < code.length && /\s/.test(code[i])) i += 1;
             out += code.slice(wsStart, i);
           } else if (code[i] === '>') {
-            out += '<span class="tok-punc">&gt;</span>';
-            inTag = false;
-            i += 1;
+            out += '<span class="tok-punc">&gt;</span>'; inTag = false; i += 1;
           } else if (code[i] === '=') {
-            out += '<span class="tok-punc">=</span>';
-            i += 1;
+            out += '<span class="tok-punc">=</span>'; i += 1;
           } else if (code[i] === '"' || code[i] === "'") {
-            const quote = code[i];
-            const strStart = i;
-            i += 1;
+            const quote = code[i], strStart = i; i += 1;
             while (i < code.length && code[i] !== quote) i += 1;
             if (i < code.length && code[i] === quote) i += 1;
             out += `<span class="tok-str">${escapeHtml(code.slice(strStart, i))}</span>`;
           } else {
             const attrStart = i;
             while (i < code.length && !/[\s=>"'<]/.test(code[i])) i += 1;
-            if (i === attrStart) {
-              out += escapeHtml(code[i]);
-              i += 1;
-            } else {
-              out += `<span class="tok-attr">${escapeHtml(code.slice(attrStart, i))}</span>`;
-            }
+            out += i === attrStart ? escapeHtml(code[i++]) : `<span class="tok-attr">${escapeHtml(code.slice(attrStart, i))}</span>`;
           }
         }
       }
@@ -453,45 +521,36 @@
       const preview = document.getElementById('animatedPreview1');
       const status = document.getElementById('demoStatus1');
       if (!codeBox || !preview || !status) return;
-
       clearTimeout(demo1Timer);
       codeBox.textContent = '';
       preview.innerHTML = '<p style="color:#94a3b8;">Kod yozilishini kutyapti...</p>';
       status.textContent = 'Avval oddiy havolalarni yozamiz...';
-
-      let lineIndex = 0;
-      let charIndex = 0;
-      let typedCode = '';
-
+      let lineIndex = 0, charIndex = 0, typedCode = '';
       function updatePreview(line) {
         if (line === 5) {
           preview.innerHTML = '<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;"><a class="demo-link" href="#">Matematika</a><a class="demo-link" href="#">Tabiat</a><a class="demo-link" href="#">Kitoblar</a></div>';
-          status.textContent = 'Flexboxsiz ular ustma-ust yoki yopishib turadi.';
+          status.textContent = 'Flexboxsiz ular ustma-ust turadi.';
         } else if (line === 8) {
           preview.innerHTML = '<div style="display:flex;flex-direction:row;gap:12px;"><a class="demo-link" href="#">Matematika</a><a class="demo-link" href="#">Tabiat</a><a class="demo-link" href="#">Kitoblar</a></div>';
           status.textContent = 'Tayyor! display: flex va gap: 12px ularning orasini ochib qatorga terdi!';
         }
       }
-
-      function typeNextCharacter() {
+      function typeNext() {
         if (lineIndex >= demo1Lines.length) return;
         const line = demo1Lines[lineIndex];
         if (charIndex < line.length) {
-          typedCode += line[charIndex];
+          typedCode += line[charIndex++];
           codeBox.innerHTML = highlightHtml(typedCode);
-          charIndex += 1;
-          demo1Timer = setTimeout(typeNextCharacter, 20);
+          demo1Timer = setTimeout(typeNext, 20);
           return;
         }
         updatePreview(lineIndex);
         typedCode += '\n';
         codeBox.innerHTML = highlightHtml(typedCode);
-        lineIndex += 1;
-        charIndex = 0;
-        demo1Timer = setTimeout(typeNextCharacter, 180);
+        lineIndex++; charIndex = 0;
+        demo1Timer = setTimeout(typeNext, 180);
       }
-
-      typeNextCharacter();
+      typeNext();
     }
 
     function startDemo2() {
@@ -499,16 +558,11 @@
       const preview = document.getElementById('animatedPreview2');
       const status = document.getElementById('demoStatus2');
       if (!codeBox || !preview || !status) return;
-
       clearTimeout(demo2Timer);
       codeBox.textContent = '';
       preview.innerHTML = '<p style="color:#94a3b8;">Kod yozilishini kutyapti...</p>';
       status.textContent = 'Kitob kartalarini qo‘shyapmiz...';
-
-      let lineIndex = 0;
-      let charIndex = 0;
-      let typedCode = '';
-
+      let lineIndex = 0, charIndex = 0, typedCode = '';
       function updatePreview(line) {
         if (line === 4) {
           preview.innerHTML = '<div><div class="demo-book">Sayyora siri</div><div class="demo-book">Yashil sayyora</div></div>';
@@ -518,52 +572,46 @@
           status.textContent = 'Tayyor! flex-direction: column va gap: 10px tartibli javon yasadi!';
         }
       }
-
-      function typeNextCharacter() {
+      function typeNext() {
         if (lineIndex >= demo2Lines.length) return;
         const line = demo2Lines[lineIndex];
         if (charIndex < line.length) {
-          typedCode += line[charIndex];
+          typedCode += line[charIndex++];
           codeBox.innerHTML = highlightHtml(typedCode);
-          charIndex += 1;
-          demo2Timer = setTimeout(typeNextCharacter, 20);
+          demo2Timer = setTimeout(typeNext, 20);
           return;
         }
         updatePreview(lineIndex);
         typedCode += '\n';
         codeBox.innerHTML = highlightHtml(typedCode);
-        lineIndex += 1;
-        charIndex = 0;
-        demo2Timer = setTimeout(typeNextCharacter, 180);
+        lineIndex++; charIndex = 0;
+        demo2Timer = setTimeout(typeNext, 180);
       }
-
-      typeNextCharacter();
+      typeNext();
     }
 
     function getSlideFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const raw = Number.parseInt(params.get('sahifa') ?? params.get('slide') ?? '1', 10);
-      if (Number.isNaN(raw) || raw < 1 || raw > slides.length) return 0;
-      return raw - 1;
+      return Number.isNaN(raw) || raw < 1 || raw > slides.length ? 0 : raw - 1;
     }
 
     function show(n, syncHistory = true) {
-      clearTimeout(demo1Timer);
-      clearTimeout(demo2Timer);
+      clearTimeout(demo1Timer); clearTimeout(demo2Timer);
       slides[idx].classList.remove('active');
+      dots[idx].classList.remove('active');
       idx = (n + slides.length) % slides.length;
       slides[idx].classList.add('active');
+      dots[idx].classList.add('active');
       document.getElementById('counter').textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById('progressFill').style.width = `${((idx + 1) / slides.length) * 100}%`;
       if (syncHistory) {
         try {
           const url = new URL(window.location.href);
           url.searchParams.set('sahifa', String(idx + 1));
           const current = new URLSearchParams(window.location.search).get('sahifa');
-          if (current === null) {
-            history.replaceState({ slide: idx }, '', url.toString());
-          } else if (current !== String(idx + 1)) {
-            history.pushState({ slide: idx }, '', url.toString());
-          }
+          if (current === null) history.replaceState({ slide: idx }, '', url.toString());
+          else if (current !== String(idx + 1)) history.pushState({ slide: idx }, '', url.toString());
         } catch {}
       }
       if (idx === 3) startDemo1();
