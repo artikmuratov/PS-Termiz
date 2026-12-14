@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7-dars: O‘raladigan kartalar va hisob paneli (Amaliy mustahkamlash)</title>
+  <title>5, 6, 7-chi amaliy darslar: Apple Watch Series 3 sayt kloni</title>
   <style>
     :root {
-      --bg: #071412;
-      --surface: rgba(16, 38, 34, 0.82);
-      --surface-solid: #102622;
-      --border: rgba(52, 211, 153, 0.22);
+      --bg: #080d1f;
+      --surface: rgba(24, 30, 62, 0.8);
+      --surface-solid: #181e3e;
+      --border: rgba(148, 163, 184, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #34d399;
-      --accent2: #fbbf24;
-      --warn: #fbbf24;
-      --code-bg: #040d0b;
+      --accent: #818cf8;
+      --accent2: #38bdf8;
+      --watch-red: #ea625c;
+      --code-bg: #050816;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 14% 20%, rgba(52, 211, 153, 0.16), transparent 38%),
-        radial-gradient(circle at 86% 80%, rgba(251, 191, 36, 0.13), transparent 38%),
-        linear-gradient(160deg, #050f0d 0%, #0b221d 55%, #061210 100%);
-      color: var(--text); height: 100vh; overflow: hidden; display: flex; flex-direction: column;
+        radial-gradient(circle at 14% 20%, rgba(129, 140, 248, 0.18), transparent 38%),
+        radial-gradient(circle at 86% 80%, rgba(234, 98, 92, 0.14), transparent 38%),
+        linear-gradient(160deg, #070a18 0%, #0e1330 55%, #070c1e 100%);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     body::before {
       content: ""; position: fixed; inset: 0;
@@ -32,7 +36,7 @@
       background-size: 28px 28px; pointer-events: none;
     }
     .progress-track { height: 4px; background: rgba(255,255,255,0.08); width: 100%; z-index: 10; }
-    .progress-fill { height: 100%; width: 12.5%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.35s ease; }
+    .progress-fill { height: 100%; width: 12.5%; background: linear-gradient(90deg, var(--accent), var(--watch-red)); transition: width 0.35s ease; }
     .deck { flex: 1; position: relative; z-index: 1; }
     .slide {
       position: absolute; inset: 0; padding: 36px 64px;
@@ -42,32 +46,32 @@
     @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .badge {
       display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 7px 16px;
-      border-radius: 999px; background: rgba(52, 211, 153, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.38); color: #6ee7b7; font-weight: 700; font-size: 14px;
+      border-radius: 999px; background: rgba(234, 98, 92, 0.16);
+      border: 1px solid rgba(234, 98, 92, 0.42); color: #fda4af; font-weight: 700; font-size: 14px;
     }
     h1 {
       font-size: 48px; line-height: 1.15;
-      background: linear-gradient(120deg, #ffffff 30%, #6ee7b7 100%);
+      background: linear-gradient(120deg, #ffffff 30%, #fda4af 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    h2 { font-size: 34px; color: #f8fafc; font-weight: 700; }
-    h2 code { color: var(--accent); background: rgba(52,211,153,0.14); padding: 2px 10px; border-radius: 8px; }
-    p, li { font-size: 22px; line-height: 1.5; color: #cbd5e1; }
+    h2 { font-size: 32px; color: #f8fafc; font-weight: 700; }
+    h2 code { color: var(--accent2); background: rgba(56,189,248,0.12); padding: 2px 10px; border-radius: 8px; }
+    p, li { font-size: 21px; line-height: 1.5; color: #cbd5e1; }
     code {
       font-family: 'Cascadia Code', 'Consolas', monospace;
-      background: rgba(52, 211, 153, 0.14); color: #6ee7b7;
+      background: rgba(129, 140, 248, 0.14); color: #a5b4fc;
       padding: 2px 7px; border-radius: 6px; font-size: 0.92em;
     }
     .cards-list { list-style: none; display: flex; flex-direction: column; gap: 12px; padding: 0; }
     .cards-list li {
       background: var(--surface); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border: 1px solid var(--border); border-left: 4px solid var(--watch-red);
       border-radius: 14px; padding: 14px 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.22);
     }
     .tip {
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.14), rgba(251, 191, 36, 0.12));
-      border: 1px solid rgba(52, 211, 153, 0.35); padding: 16px 22px;
-      border-radius: 14px; font-size: 21px; color: #ecfdf5;
+      background: linear-gradient(135deg, rgba(129, 140, 248, 0.14), rgba(234, 98, 92, 0.14));
+      border: 1px solid rgba(234, 98, 92, 0.35); padding: 16px 22px;
+      border-radius: 14px; font-size: 20px; color: #eef2ff;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     .box {
@@ -76,20 +80,12 @@
       display: flex; flex-direction: column; gap: 12px;
     }
     .box h3 { font-size: 22px; color: var(--accent2); }
-    .mini-wrap {
-      display: flex; flex-wrap: wrap; gap: 6px; max-width: 240px; padding: 8px;
-      background: rgba(4, 13, 11, 0.7); border: 1px dashed rgba(52, 211, 153, 0.4); border-radius: 10px;
-    }
-    .mini-score {
-      display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
-      background: rgba(4, 13, 11, 0.7); border: 1px dashed rgba(251, 191, 36, 0.4); border-radius: 10px; font-size: 14px;
-    }
-    .mini-chip { padding: 4px 10px; background: #059669; color: #fff; font-size: 13px; font-weight: 700; border-radius: 8px; }
     pre {
-      background: var(--code-bg); border: 1px solid rgba(52, 211, 153, 0.22);
-      border-radius: 12px; padding: 16px; font-size: 16px; line-height: 1.5;
+      background: var(--code-bg); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px; padding: 16px; font-size: 15px; line-height: 1.5;
       overflow-x: auto; font-family: 'Cascadia Code', 'Consolas', monospace;
     }
+    pre code { background: transparent; color: inherit; padding: 0; border-radius: 0; font-size: inherit; }
     .tok-punc { color: #94a3b8; } .tok-tag { color: #fb7185; font-weight: 600; }
     .tok-attr { color: #fbbf24; } .tok-str { color: #34d399; }
     .tok-text { color: #e2e8f0; } .tok-comment { color: #6a9955; font-style: italic; }
@@ -109,12 +105,12 @@
     .win-dots i:nth-child(1) { background: #ef4444; }
     .win-dots i:nth-child(2) { background: #f59e0b; }
     .win-dots i:nth-child(3) { background: #10b981; }
-    .live-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--accent); font-weight: 700; }
-    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    .live-code { flex: 1; margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
+    .live-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: #34d399; font-weight: 700; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
+    .live-code { flex: 1; margin: 0; font-size: 15px; line-height: 1.48; white-space: pre-wrap; }
     .live-preview {
-      flex: 1; background: #040d0b; border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px; display: flex; flex-direction: column; justify-content: center; gap: 12px;
+      flex: 1; background: #ffffff; color: #333333; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: center; gap: 12px;
     }
     .demo-status {
       font-size: 15px; color: #fde68a; background: rgba(251, 191, 36, 0.12);
@@ -122,16 +118,29 @@
     }
     .replay-btn {
       padding: 5px 12px; font-size: 13px; border-radius: 8px;
-      background: rgba(52, 211, 153, 0.16); color: #6ee7b7;
-      border: 1px solid rgba(52, 211, 153, 0.38); cursor: pointer; margin-right: 8px;
+      background: rgba(129, 140, 248, 0.16); color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.38); cursor: pointer; margin-right: 8px;
     }
-    .demo-member {
-      padding: 8px 12px; background: #102622; border: 1px solid var(--accent);
-      border-radius: 8px; font-size: 15px;
+
+    /* Demo ichidagi mini-Apple Watch bloklari */
+    .mini-apple-nav {
+      padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px;
     }
+    .mini-apple-nav .links { display: flex; gap: 12px; color: #64748b; }
+    .mini-apple-hero {
+      padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px;
+    }
+    .mini-apple-hero h4 { font-size: 18px; color: #333; margin-bottom: 6px; }
+    .mini-apple-hero p { font-size: 12px; color: #666; border-left: 2px solid #999; padding-left: 10px; margin-bottom: 8px; }
+    .mini-red-btn { display: inline-block; background: #ea625c; color: #fff; font-size: 11px; font-weight: 700; padding: 6px 12px; }
+    .mini-col { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; font-size: 12px; color: #333; }
+    .mini-runners {
+      background: linear-gradient(120deg, #1b2a19, #0f172a); color: #fff; padding: 18px; border-radius: 10px; min-height: 110px;
+    }
+
     .controls {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 32px; background: rgba(4, 13, 11, 0.9); backdrop-filter: blur(10px);
+      padding: 12px 32px; background: rgba(5, 8, 22, 0.9); backdrop-filter: blur(10px);
       border-top: 1px solid var(--border); z-index: 10;
     }
     .nav-btn {
@@ -141,7 +150,7 @@
     .nav-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     .dots { display: flex; gap: 8px; align-items: center; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(148, 163, 184, 0.3); cursor: pointer; transition: all 0.2s; }
-    .dot.active { width: 24px; border-radius: 999px; background: var(--accent); }
+    .dot.active { width: 24px; border-radius: 999px; background: var(--watch-red); }
     .counter { color: var(--muted); font-size: 14px; margin-left: 10px; }
     a.action-link { color: var(--accent2); text-decoration: none; font-weight: 700; }
   </style>
@@ -150,53 +159,58 @@
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
   <div class="deck">
+    <!-- 1-SLAYD -->
     <section class="slide active">
-      <span class="badge">🏆 1-modul · 7-dars (3-amaliy dars)</span>
-      <h1>O‘raladigan kartalar va<br />o‘yin hisob paneli</h1>
-      <p>Bugun Flexbox bo‘yicha <strong>3-yakuniy amaliy dars</strong> — o‘rgangan barcha qoidalarni real loyihalarda qo‘llaymiz!</p>
-      <div class="tip">🎯 <strong>Bugungi loyihalar:</strong> Klub a’zolari kartalari (<code>flex-wrap</code>) va O‘yin hisob paneli (<code>space-between</code>).</div>
+      <span class="badge">⌚ 1-modul · 5, 6, 7-chi amaliy darslar</span>
+      <h1>Apple Watch Series 3<br />sayt klonini yaratish</h1>
+      <p>4-darsda o‘rgangan <strong>Display Flex</strong> bilimlarimizni 3 ta ketma-ket amaliy darsda bitta haqiqiy veb-sayt klonida qo‘llaymiz!</p>
+      <div class="tip">🎯 <strong>Yakuniy natija:</strong> Header, "Freedom calls." Hero, 3 ustunli imkoniyatlar, Nike Sport Band va "Take control of your health." banneridan iborat to‘liq sayt.</div>
     </section>
 
+    <!-- 2-SLAYD -->
     <section class="slide">
-      <span class="badge">⚡ Tezkor takrorlash · 5 daqiqa</span>
-      <h2>Flexbox bo‘yicha 3 ta savol</h2>
+      <span class="badge">⚡ Tezkor takrorlash · 4-darsdan</span>
+      <h2>Ishga kirishishdan oldin 3 ta savol</h2>
       <ul class="cards-list">
-        <li><strong>1.</strong> Elementlar sig‘maganda keyingi qatorga tushishi uchun nima yozamiz?</li>
-        <li><strong>2.</strong> Elementlarni ikki chetga yoyish uchun <code>justify-content</code> ga qaysi qiymat beriladi?</li>
-        <li><strong>3.</strong> Ko‘ndalang o‘q bo‘ylab markazga tekislash qaysi xususiyat bilan qilinadi?</li>
+        <li><strong>1.</strong> Logo chapda, menyu o‘ngda turishi uchun ota konteynerga nima yozamiz? (<code>justify-content: space-between</code>)</li>
+        <li><strong>2.</strong> 3 ta imkoniyat ustuni yonma-yon va teng kenglikda turishi uchun qaysi xususiyatlar kerak? (<code>display: flex</code>, <code>gap</code>, <code>flex: 1</code>)</li>
+        <li><strong>3.</strong> Bannerdagi matnni o‘ng tomonga va vertikal markazga olish uchun nima yozamiz? (<code>justify-content: flex-end</code>, <code>align-items: center</code>)</li>
       </ul>
     </section>
 
+    <!-- 3-SLAYD -->
     <section class="slide">
-      <span class="badge">📐 Qisqa formula</span>
-      <h2>Kartalar va Hisob paneli shabloni</h2>
+      <span class="badge">🧩 Loyiha qismlari · Hayotiy o‘xshatish</span>
+      <h2>Saytning asosiy Flexbox formulalari</h2>
       <div class="grid-2">
         <div class="box">
-          <h3>O‘raladigan kartalar</h3>
-          <p>Kartalar qatorga sig‘masa pastga tushadi:</p>
-          <div class="mini-wrap"><span class="mini-chip">Ali</span><span class="mini-chip">Malika</span><span class="mini-chip">Aziz</span><span class="mini-chip">Madina</span></div>
-          <pre><span class="tok-tag">.members</span> <span class="tok-punc">{</span>
-  <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
-  <span class="tok-attr">flex-wrap</span><span class="tok-punc">:</span> <span class="tok-str">wrap</span><span class="tok-punc">;</span>
-  <span class="tok-attr">gap</span><span class="tok-punc">:</span> <span class="tok-str">12px</span><span class="tok-punc">;</span>
-<span class="tok-punc">}</span></pre>
-        </div>
-        <div class="box">
-          <h3>Hisob paneli</h3>
-          <p>Chap, o‘rta va o‘ng qismni tekis joylash:</p>
-          <div class="mini-score"><span>Ko‘klar</span><b style="color:#34d399;font-size:18px;">3 : 2</b><span>12:45</span></div>
-          <pre><span class="tok-tag">.score</span> <span class="tok-punc">{</span>
+          <h3>5-dars: Header va Promo qatori</h3>
+          <p>Logo va menyu — tarozining ikki pallasidek ikki chetga turadi (<code>space-between</code>):</p>
+          <pre><span class="tok-tag">.header-container</span> <span class="tok-punc">{</span>
   <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
   <span class="tok-attr">justify-content</span><span class="tok-punc">:</span> <span class="tok-str">space-between</span><span class="tok-punc">;</span>
   <span class="tok-attr">align-items</span><span class="tok-punc">:</span> <span class="tok-str">center</span><span class="tok-punc">;</span>
 <span class="tok-punc">}</span></pre>
         </div>
+        <div class="box">
+          <h3>6–7-dars: 3 ustun va O‘ng banner</h3>
+          <p>Ustunlar teng bo‘linadi (<code>flex: 1</code>), banner matni esa o‘ng chetga suriladi (<code>flex-end</code>):</p>
+          <pre><span class="tok-tag">.features-list</span> <span class="tok-punc">{</span>
+  <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
+  <span class="tok-attr">gap</span><span class="tok-punc">:</span> <span class="tok-str">72px</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span>
+<span class="tok-tag">.runners-container</span> <span class="tok-punc">{</span>
+  <span class="tok-attr">display</span><span class="tok-punc">:</span> <span class="tok-str">flex</span><span class="tok-punc">;</span>
+  <span class="tok-attr">justify-content</span><span class="tok-punc">:</span> <span class="tok-str">flex-end</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span></pre>
+        </div>
       </div>
     </section>
 
+    <!-- 4-SLAYD (LIVE DEMO 1) -->
     <section class="slide live-slide">
-      <span class="badge">💻 Live Demo 1 · 1-daraja namunasi</span>
-      <h2>Klub a’zolari kartalari (<code>flex-wrap: wrap</code>)</h2>
+      <span class="badge">💻 Live Demo 1 · 5-amaliy dars</span>
+      <h2>Header va "Freedom calls." Hero bo‘limi</h2>
       <div class="live-layout">
         <div class="live-panel">
           <div class="panel-head">
@@ -216,13 +230,14 @@
       </div>
     </section>
 
+    <!-- 5-SLAYD (LIVE DEMO 2) -->
     <section class="slide live-slide">
-      <span class="badge">💻 Live Demo 2 · 2-daraja namunasi</span>
-      <h2>O‘yin hisob paneli (<code>space-between</code>)</h2>
+      <span class="badge">💻 Live Demo 2 · 6 va 7-amaliy darslar</span>
+      <h2>3 ustunli imkoniyatlar va Health banneri</h2>
       <div class="live-layout">
         <div class="live-panel">
           <div class="panel-head">
-            <span><span class="win-dots"><i></i><i></i><i></i></span>amaliyot/index.html</span>
+            <span><span class="win-dots"><i></i><i></i><i></i></span>amaliyot/css/styles.css</span>
             <div>
               <button class="replay-btn" onclick="startDemo2()">↻ Qayta ko‘rsat</button>
               <span class="live-pill"><span class="live-dot"></span> LIVE</span>
@@ -238,35 +253,40 @@
       </div>
     </section>
 
+    <!-- 6-SLAYD (3 KUNLIK BOSQICHLAR) -->
     <section class="slide">
-      <span class="badge">🎯 Mustaqil amaliyot · 30 daqiqa</span>
-      <h2>3 darajali topshiriq (<code>starter.html</code>)</h2>
+      <span class="badge">🗓️ 3 kunlik loyiha xaritasi (<code>starter.html</code>)</span>
+      <h2>5, 6, 7-amaliy darslar taqsimoti</h2>
       <ul class="cards-list">
-        <li><strong>1-daraja (Oson):</strong> 6 ta klub a’zosi kartasini <code>flex-wrap: wrap</code> bilan joylash.</li>
-        <li><strong>2-daraja (O‘rta):</strong> O‘yin hisob panelini <code>space-between</code> va <code>align-items: center</code> bilan yasash.</li>
-        <li><strong>3-daraja (Yulduzcha):</strong> O‘yin g‘olibi bannerini tuzish.</li>
+        <li><strong>5-amaliy dars (1-bosqich):</strong> Header (<code>space-between</code>), menyu (<code>gap: 32px</code>) va Hero ("Freedom calls.") qismini yig‘ish.</li>
+        <li><strong>6-amaliy dars (2-bosqich):</strong> 3 ustunli imkoniyatlar qatori va Nike Sport Band promo (matn + rasm) qismini tekislash.</li>
+        <li><strong>7-amaliy dars (3-bosqich + Yulduzcha):</strong> "Take control of your health." bannerini o‘ngga joylash va shaxsiy rang aksentini tanlash.</li>
       </ul>
-      <div class="tip">📂 Fayllar: <a class="action-link" href="amaliyot/index.html" target="_blank">amaliyot/index.html</a> | <a class="action-link" href="amaliyot/starter.html" target="_blank">amaliyot/starter.html</a></div>
+      <div class="tip">📂 Loyihani ochish: <a class="action-link" href="amaliyot/index.html" target="_blank">Tayyor namuna (index.html)</a> | <a class="action-link" href="amaliyot/starter.html" target="_blank">O‘quvchi shabloni (starter.html)</a></div>
     </section>
 
+    <!-- 7-SLAYD -->
     <section class="slide">
-      <span class="badge">🤝 Juftlik tekshiruvi · 7 daqiqa</span>
-      <h2>Bir-biringizning ishingizni tekshiring</h2>
+      <span class="badge">🤝 Juftlik tekshiruvi</span>
+      <h2>Saytingizni asl rasm bilan solishtiring</h2>
       <ul class="cards-list">
-        <li>✅ Kartalar oynani toraytirganda keyingi qatorga o‘tyaptimi?</li>
-        <li>✅ Hisob panelidagi 3 qism bir qatorda tekis turibdimi?</li>
-        <li>✅ 3-darajada kubok belgisi markazlashganmi?</li>
+        <li>✅ Apple logotipi chapda, 4 ta menyu havolasi o‘ngda bir qatordami?</li>
+        <li>✅ "Freedom calls." chapda, soat rasmi o‘ng chekkaga taqalganmi?</li>
+        <li>✅ 3 ta imkoniyat ustuni yonma-yon va orasida bir xil masofa bormi?</li>
+        <li>✅ Nike Sport Band rasmi matn bilan vertikal markazlashganmi?</li>
+        <li>✅ Pastki bannerdagi oq matn va qizil tugma o‘ng tomonda joylashganmi?</li>
       </ul>
     </section>
 
+    <!-- 8-SLAYD -->
     <section class="slide">
-      <span class="badge">🎉 Yakun va baholash</span>
-      <h2>Flexbox moduli ajoyib yakunlandi!</h2>
+      <span class="badge">🏆 Yakun va baholash</span>
+      <h2>Tabriklaymiz — haqiqiy sayt kloni tayyor!</h2>
       <ul class="cards-list">
-        <li>✨ Siz endi <code>display: flex</code>, <code>flex-direction</code>, <code>gap</code>, <code>justify-content</code>, <code>align-items</code> va <code>flex-wrap</code> ni bilasiz!</li>
-        <li>⭐ 3-darajani bajarganlar <strong>"Flexbox chempioni"</strong> yulduzchasini oladi!</li>
+        <li>✨ Siz Flexbox yordamida noldan katta mahsulot sahifasini yig‘dingiz.</li>
+        <li>⭐ Barcha 3 bosqichni xatosiz tugatganlar <strong>"Apple Watch Ustasi"</strong> nishonini oladi!</li>
       </ul>
-      <div class="tip">🚀 <strong>Keyingi dars (8-dars):</strong> Matnni belgilash teglari (<code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>) bilan qisqa maqola formatlaymiz!</div>
+      <div class="tip">🚀 <strong>Keyingi dars (8-dars):</strong> Tugma va havolalarni jonlantirish — <code>:hover</code>, <code>opacity</code> va <code>transition</code> effektlarini o‘rganamiz!</div>
     </section>
   </div>
 
@@ -289,41 +309,43 @@
       dotsBox.appendChild(d);
     });
     const dots = Array.from(dotsBox.querySelectorAll('.dot'));
+
     let idx = 0, demo1Timer = null, demo2Timer = null;
 
     const demo1Lines = [
-      '<!-- Klub a\'zolari kartalari -->',
-      '<div class="members">',
-      '  <article>Ali · Shaxmat</article>',
-      '  <article>Malika · Rasm</article>',
-      '  <article>Aziz · Robot</article>',
-      '  <article>Madina · Kitob</article>',
+      '<!-- 5-dars: Header va Hero tuzilmasi -->',
+      '<header class="header-container">',
+      '  <span>⌚ Apple</span>',
+      '  <nav>About · Offers · Services</nav>',
+      '</header>',
+      '<div class="hero-content">',
+      '  <h1>Freedom calls.</h1>',
+      '  <p>Apple Watch Series 3...</p>',
+      '  <a class="btn">WATCH THE KEYNOTE</a>',
       '</div>',
-      '<!-- Har bir CSS qoidasini ketma-ket qo\'shamiz -->',
+      '<!-- Flexbox bilan ikki chetga yoyamiz -->',
       '<style>',
-      '  .members {',
+      '  .header-container {',
       '    display: flex;',
-      '    flex-wrap: wrap;',
-      '    justify-content: space-around;',
-      '    gap: 10px;',
+      '    justify-content: space-between;',
+      '    align-items: center;',
       '  }',
       '</style>'
     ];
 
     const demo2Lines = [
-      '<!-- O\'yin hisob paneli -->',
-      '<div class="score">',
-      '  <span>Ko\'klar</span>',
-      '  <b>3 : 2</b>',
-      '  <span>12:45</span>',
-      '</div>',
-      '<!-- Har bir CSS qoidasini ketma-ket qo\'shamiz -->',
+      '<!-- 6 va 7-dars: 3 ustun va O\'ng banner -->',
+      '<ul class="features-list">',
+      '  <li>Know your runs</li>',
+      '  <li>Run in good spirits</li>',
+      '  <li>Just do it. Sunday</li>',
+      '</ul>',
+      '<section class="runners-container">',
+      '  <div>Take control of your health.</div>',
+      '</section>',
       '<style>',
-      '  .score {',
-      '    display: flex;',
-      '    justify-content: space-between;',
-      '    align-items: center;',
-      '  }',
+      '  .features-list { display: flex; gap: 12px; }',
+      '  .runners-container { display: flex; justify-content: flex-end; }',
       '</style>'
     ];
 
@@ -384,38 +406,34 @@
       if (!codeBox || !preview || !status) return;
       clearTimeout(demo1Timer);
       codeBox.textContent = '';
-      preview.innerHTML = '<p style="color:#94a3b8;">Kod yozilishini kutyapti...</p>';
-      status.textContent = 'A’zolar kartalarini qo‘shyapmiz...';
+      preview.innerHTML = '<p style="color:#64748b;">HTML yozilishini kutyapti...</p>';
+      status.textContent = 'Header va Hero bloklarini qo‘shyapmiz...';
       let lineIndex = 0, charIndex = 0, typedCode = '';
+
       function updatePreview(line) {
-        if (line === 6) {
-          preview.innerHTML = '<div><div class="demo-member">Ali · Shaxmat</div><div class="demo-member">Malika · Rasm</div><div class="demo-member">Aziz · Robot</div><div class="demo-member">Madina · Kitob</div></div>';
-          status.textContent = 'HTML tayyor: kartalar ustma-ust turibdi.';
-        } else if (line === 10) {
-          preview.innerHTML = '<div style="max-width:290px;overflow:hidden;display:flex;gap:0;"><div class="demo-member">Ali · Shaxmat</div><div class="demo-member">Malika · Rasm</div><div class="demo-member">Aziz · Robot</div><div class="demo-member">Madina · Kitob</div></div>';
-          status.textContent = '1-qadam (display: flex): kartalar bitta qatorga tiqilib qoldi!';
-        } else if (line === 11) {
-          preview.innerHTML = '<div style="max-width:290px;display:flex;flex-wrap:wrap;gap:0;"><div class="demo-member">Ali · Shaxmat</div><div class="demo-member">Malika · Rasm</div><div class="demo-member">Aziz · Robot</div><div class="demo-member">Madina · Kitob</div></div>';
-          status.textContent = '2-qadam (flex-wrap: wrap): sig‘magan kartalar keyingi qatorga tushdi!';
-        } else if (line === 12) {
-          preview.innerHTML = '<div style="max-width:290px;display:flex;flex-wrap:wrap;justify-content:space-around;gap:0;"><div class="demo-member">Ali · Shaxmat</div><div class="demo-member">Malika · Rasm</div><div class="demo-member">Aziz · Robot</div><div class="demo-member">Madina · Kitob</div></div>';
-          status.textContent = '3-qadam (justify-content: space-around): kartalar qator bo‘ylab teng joylandi!';
-        } else if (line === 13) {
-          preview.innerHTML = '<div style="max-width:290px;display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px;"><div class="demo-member">Ali · Shaxmat</div><div class="demo-member">Malika · Rasm</div><div class="demo-member">Aziz · Robot</div><div class="demo-member">Madina · Kitob</div></div>';
-          status.textContent = '4-qadam (gap: 10px): kartalar orasiga chiroyli masofa qo‘yildi!';
+        if (line === 4) {
+          preview.innerHTML = '<div class="mini-apple-nav"><div>⌚ Apple</div><div class="links">About · Offers · Services</div></div>';
+          status.textContent = 'Header HTML tayyor: Flexboxsiz logo va menyu ustma-ust.';
+        } else if (line === 9) {
+          preview.innerHTML = '<div class="mini-apple-nav"><div>⌚ Apple</div><div class="links">About · Offers · Services</div></div><div class="mini-apple-hero"><h4>Freedom calls.</h4><p>Apple Watch Series 3...</p><span class="mini-red-btn">WATCH THE KEYNOTE</span></div>';
+          status.textContent = 'Hero sarlavha, iqtibos chizig‘i va qizil tugma qo‘shildi!';
+        } else if (line === 14) {
+          preview.innerHTML = '<div class="mini-apple-nav" style="display:flex;justify-content:space-between;align-items:center;"><strong>⌚ Apple</strong><div class="links">About · Offers · Services</div></div><div class="mini-apple-hero"><h4>Freedom calls.</h4><p>Apple Watch Series 3...</p><span class="mini-red-btn">WATCH THE KEYNOTE</span></div>';
+          status.textContent = 'justify-content: space-between — logo chapga, menyu o‘ngga joylashdi!';
         }
       }
+
       function typeNext() {
         if (lineIndex >= demo1Lines.length) return;
         const line = demo1Lines[lineIndex];
         if (charIndex < line.length) {
           typedCode += line[charIndex++];
           codeBox.innerHTML = highlightHtml(typedCode);
-          demo1Timer = setTimeout(typeNext, 22);
+          demo1Timer = setTimeout(typeNext, 20);
           return;
         }
         updatePreview(lineIndex);
-        const pause = (lineIndex >= 10 && lineIndex <= 13) ? 750 : 180;
+        const pause = (lineIndex === 4 || lineIndex === 9 || lineIndex === 14) ? 750 : 160;
         typedCode += '\n';
         codeBox.innerHTML = highlightHtml(typedCode);
         lineIndex++; charIndex = 0;
@@ -431,35 +449,34 @@
       if (!codeBox || !preview || !status) return;
       clearTimeout(demo2Timer);
       codeBox.textContent = '';
-      preview.innerHTML = '<p style="color:#94a3b8;">Kod yozilishini kutyapti...</p>';
-      status.textContent = 'Hisob panelini yozmoqdamiz...';
+      preview.innerHTML = '<p style="color:#64748b;">Kod yozilishini kutyapti...</p>';
+      status.textContent = '3 ustun va bannerni qo‘shyapmiz...';
       let lineIndex = 0, charIndex = 0, typedCode = '';
+
       function updatePreview(line) {
         if (line === 5) {
-          preview.innerHTML = '<div style="padding:12px;background:#102622;border:1px solid #34d399;border-radius:10px;"><span>Ko‘klar</span> <b style="font-size:24px;color:#34d399;">3 : 2</b> <span>12:45</span></div>';
-          status.textContent = 'HTML tayyor: uchala qism chap tomonda yopishib turibdi.';
-        } else if (line === 9) {
-          preview.innerHTML = '<div style="padding:12px 16px;background:#102622;border:1px solid #34d399;border-radius:10px;display:flex;"><span>Ko‘klar</span><b style="font-size:24px;color:#34d399;">3 : 2</b><span>12:45</span></div>';
-          status.textContent = '1-qadam (display: flex): elementlar flex-elementga aylandi.';
+          preview.innerHTML = '<div><div class="mini-col">Know your runs</div><div class="mini-col">Run in good spirits</div><div class="mini-col">Just do it. Sunday</div></div>';
+          status.textContent = 'HTML tayyor: 3 ta imkoniyat ustma-ust turibdi.';
         } else if (line === 10) {
-          preview.innerHTML = '<div style="padding:12px 16px;background:#102622;border:1px solid #34d399;border-radius:10px;display:flex;justify-content:space-between;"><span>Ko‘klar</span><b style="font-size:24px;color:#34d399;">3 : 2</b><span>12:45</span></div>';
-          status.textContent = '2-qadam (justify-content: space-between): ikki chetga va o‘rtasiga yoyildi!';
+          preview.innerHTML = '<div style="display:flex;gap:8px;"><div class="mini-col" style="flex:1;">Know your runs</div><div class="mini-col" style="flex:1;">Run in good spirits</div><div class="mini-col" style="flex:1;">Just do it. Sunday</div></div><div class="mini-runners"><div><strong>Take control of your health.</strong></div></div>';
+          status.textContent = '6-dars: 3 ustun gap bilan teng yonma-yon tizildi!';
         } else if (line === 11) {
-          preview.innerHTML = '<div style="padding:12px 16px;background:#102622;border:1px solid #34d399;border-radius:10px;display:flex;justify-content:space-between;align-items:center;"><span>Ko‘klar</span><b style="font-size:24px;color:#34d399;">3 : 2</b><span>12:45</span></div>';
-          status.textContent = '3-qadam (align-items: center): balandlik bo‘yicha barchasi tekislandi!';
+          preview.innerHTML = '<div style="display:flex;gap:8px;"><div class="mini-col" style="flex:1;">Know your runs</div><div class="mini-col" style="flex:1;">Run in good spirits</div><div class="mini-col" style="flex:1;">Just do it. Sunday</div></div><div class="mini-runners" style="display:flex;align-items:center;justify-content:flex-end;"><div style="max-width:190px;"><strong>Take control of your health.</strong><br><span class="mini-red-btn" style="margin-top:6px;">EXPLORE FEATURES</span></div></div>';
+          status.textContent = '7-dars: justify-content: flex-end matnni bannerning o‘ng tomoniga surdi!';
         }
       }
+
       function typeNext() {
         if (lineIndex >= demo2Lines.length) return;
         const line = demo2Lines[lineIndex];
         if (charIndex < line.length) {
           typedCode += line[charIndex++];
           codeBox.innerHTML = highlightHtml(typedCode);
-          demo2Timer = setTimeout(typeNext, 22);
+          demo2Timer = setTimeout(typeNext, 20);
           return;
         }
         updatePreview(lineIndex);
-        const pause = (lineIndex >= 9 && lineIndex <= 11) ? 750 : 180;
+        const pause = (lineIndex === 5 || lineIndex === 10 || lineIndex === 11) ? 750 : 160;
         typedCode += '\n';
         codeBox.innerHTML = highlightHtml(typedCode);
         lineIndex++; charIndex = 0;

@@ -496,32 +496,14 @@
         { label: "Uyga vazifa", href: "darslar/modul-01/dars-004/uyga-vazifa.md" },
         { label: "Hisobot", href: "darslar/modul-01/dars-004/hisobot.md" }
       ],
-      5: [
-        { label: "Slayd (HTML)", href: "darslar/modul-01/dars-005/slayd.html", primary: true },
-        { label: "Tayyor namuna", href: "darslar/modul-01/dars-005/amaliyot/index.html", primary: true },
-        { label: "Starter shablon", href: "darslar/modul-01/dars-005/amaliyot/starter.html" },
-        { label: "1-kun dars rejasi", href: "darslar/modul-01/dars-005/dars-rejasi.md" },
-        { label: "2-kun amaliy rejasi", href: "darslar/modul-01/dars-005/amaliy-dars-rejasi.md" },
-        { label: "Uyga vazifa", href: "darslar/modul-01/dars-005/uyga-vazifa.md" },
-        { label: "Hisobot", href: "darslar/modul-01/dars-005/hisobot.md" }
-      ],
-      6: [
-        { label: "Slayd (HTML)", href: "darslar/modul-01/dars-006/slayd.html", primary: true },
-        { label: "Tayyor namuna", href: "darslar/modul-01/dars-006/amaliyot/index.html", primary: true },
-        { label: "Starter shablon", href: "darslar/modul-01/dars-006/amaliyot/starter.html" },
-        { label: "1-kun dars rejasi", href: "darslar/modul-01/dars-006/dars-rejasi.md" },
-        { label: "2-kun amaliy rejasi", href: "darslar/modul-01/dars-006/amaliy-dars-rejasi.md" },
-        { label: "Uyga vazifa", href: "darslar/modul-01/dars-006/uyga-vazifa.md" },
-        { label: "Hisobot", href: "darslar/modul-01/dars-006/hisobot.md" }
-      ],
-      7: [
-        { label: "Slayd (HTML)", href: "darslar/modul-01/dars-007/slayd.html", primary: true },
-        { label: "Tayyor namuna", href: "darslar/modul-01/dars-007/amaliyot/index.html", primary: true },
-        { label: "Starter shablon", href: "darslar/modul-01/dars-007/amaliyot/starter.html" },
-        { label: "1-kun dars rejasi", href: "darslar/modul-01/dars-007/dars-rejasi.md" },
-        { label: "2-kun amaliy rejasi", href: "darslar/modul-01/dars-007/amaliy-dars-rejasi.md" },
-        { label: "Uyga vazifa", href: "darslar/modul-01/dars-007/uyga-vazifa.md" },
-        { label: "Hisobot", href: "darslar/modul-01/dars-007/hisobot.md" }
+      "5, 6, 7": [
+        { label: "Slayd (HTML)", href: "darslar/modul-01/dars-005-007/slayd.html", primary: true },
+        { label: "Tayyor namuna (Apple Watch)", href: "darslar/modul-01/dars-005-007/amaliyot/index.html", primary: true },
+        { label: "Starter shablon", href: "darslar/modul-01/dars-005-007/amaliyot/starter.html" },
+        { label: "Dars rejasi (5–7)", href: "darslar/modul-01/dars-005-007/dars-rejasi.md" },
+        { label: "Amaliy topshiriqlar rejasi", href: "darslar/modul-01/dars-005-007/amaliy-dars-rejasi.md" },
+        { label: "Uyga vazifa", href: "darslar/modul-01/dars-005-007/uyga-vazifa.md" },
+        { label: "Hisobot", href: "darslar/modul-01/dars-005-007/hisobot.md" }
       ],
       8: [
         { label: "Slayd (HTML)", href: "darslar/modul-01/dars-008/slayd.html", primary: true },
@@ -580,9 +562,7 @@
           [2, "Birinchi HTML sahifa: <!DOCTYPE>, html, head, body. (A: \"Salom, dunyo!\" sahifasi)"],
           [3, "Sarlavhalar va paragraflar: h1–h6, p. (A: o'zi haqida 3 abzas)"],
           [4, "Ma’ruza — Display Flex asoslari: flex konteyner, flex element, flex-direction va gap. (A: sinf menyusi va kitob javoni)"],
-          [5, "Amaliy mustahkamlash: qator va ustun maketlari. (A: haftalik mashg‘ulotlar tasmasi va sayohat marshruti)"],
-          [6, "Ma’ruza — Flexbox tekislash: asosiy/ko‘ndalang o‘q, justify-content, align-items, flex-wrap. (A: markaziy karta va mavzu yorliqlari)"],
-          [7, "Amaliy mustahkamlash: o‘raladigan kartalar va hisob paneli. (A: klub kartalari va o‘yin hisobi)"],
+          ["5, 6, 7", "5, 6, 7-chi amaliy darslar — Apple Watch Series 3 sayt kloni. (A: Header, Freedom calls Hero, 3 ustunli imkoniyatlar, Nike Sport Band va Health banneri)"],
           [8, "Ma’ruza — CSS effektlar: :hover, opacity va transition asoslari. (A: sehrli tugma va shaffof sirli karta)"],
           [9, "Amaliy dars — Interaktiv tugmalar va o‘yin kartalari: :hover, opacity, transition mashqlari. (A: harakatli menyu va sirli o‘yin kartalari)"],
           [12, "Mini-loyiha: \"Men haqimda\" sahifasi (sarlavha, rasm, ro'yxat, havola)."],
@@ -845,11 +825,13 @@
                 </div>`
               : "";
 
+            const safeId = String(num).replace(/[^a-zA-Z0-9]+/g, "-");
+            const numLabel = String(num).includes(",") ? `${num}-chi amaliy darslar.` : `${num}-dars.`;
             return `
-              <article class="lesson-item ${isReady ? "ready" : ""}" id="dars-${num}">
+              <article class="lesson-item ${isReady ? "ready" : ""}" id="dars-${safeId}">
                 <div class="lesson-top">
                   <div class="lesson-title">
-                    <span class="lesson-num">${num}-dars.</span>${escapeHtml(title)}
+                    <span class="lesson-num">${numLabel}</span>${escapeHtml(title)}
                   </div>
                   <span class="status-pill ${isReady ? "status-ready" : "status-pending"}">
                     ${isReady ? "Tayyor" : "Rejada"}

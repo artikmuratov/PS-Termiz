@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starter — 5, 6, 7-chi amaliy darslar: Apple Watch Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ======================================================================
+       ASOSIY RANG VA SHABLON O'ZGARUVCHILARI (7-darsda o'zgartirib ko'r!)
+       ====================================================================== */
+    :root {
+      --color-primary: #ea625c;
+      --color-primary-hover: #c9514c;
+      --color-heading: #333333;
+      --color-feature-text: #222222;
+      --color-muted: #777777;
+      --color-nav: #888888;
+      --color-border-quote: #999999;
+      --color-divider: #dddddd;
+      --color-white: #ffffff;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--color-muted);
+      background-color: var(--color-white);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Yo'riqnoma tasmasi (loyihani tugatgach xohlasang olib tashlashing mumkin) */
+    .lesson-guide {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 20px;
+      font-size: 13px;
+      border-bottom: 2px solid #38bdf8;
+    }
+    .lesson-guide strong { color: #38bdf8; }
+    .lesson-guide code {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Umumiy sarlavha, matn va tugma stillari (tayyor!) */
+    .site-header {
+      padding-top: 44px;
+      padding-bottom: 20px;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      color: var(--color-heading);
+      text-decoration: none;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--color-nav);
+      text-decoration: none;
+      padding-bottom: 5px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-link-help {
+      color: #666666;
+      border-bottom-color: #999999;
+    }
+
+    .section-heading {
+      margin: 0 0 34px;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--color-heading);
+    }
+
+    .section-heading-light {
+      color: var(--color-white);
+    }
+
+    .lead-text {
+      margin: 0 0 34px;
+      padding-left: 26px;
+      border-left: 2px solid var(--color-border-quote);
+    }
+
+    .lead-text-light {
+      border-left-color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 24px;
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .hero {
+      position: relative;
+      border-bottom: 1px solid var(--color-divider);
+      padding-top: 132px;
+      padding-bottom: 195px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 390px;
+    }
+
+    .hero-image-wrap {
+      position: absolute;
+      top: 28px;
+      right: 0;
+      pointer-events: none;
+    }
+
+    .hero-watch-img {
+      width: 360px;
+    }
+
+    .features {
+      padding-top: 46px;
+      padding-bottom: 42px;
+    }
+
+    .features-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .feature-title {
+      margin: 0 0 28px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-feature-text);
+    }
+
+    .feature-desc {
+      margin: 0 0 20px;
+      font-size: 13px;
+      line-height: 1.72;
+      color: #444444;
+    }
+
+    .feature-dots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .feature-dots span {
+      width: 4px;
+      height: 4px;
+      background-color: #cccccc;
+    }
+
+    .learn-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-primary);
+    }
+
+    .learn-more-link::before {
+      content: '';
+      width: 32px;
+      height: 2px;
+      background-color: var(--color-primary);
+    }
+
+    .promo {
+      padding-top: 38px;
+      padding-bottom: 44px;
+    }
+
+    .promo-content {
+      flex: 0 1 390px;
+    }
+
+    .promo-media {
+      flex: 0 0 400px;
+    }
+
+    .promo-img {
+      width: 400px;
+      height: 600px;
+      object-fit: cover;
+    }
+
+    .runners {
+      min-height: 727px;
+      display: flex;
+      align-items: center;
+      background-color: #151b14;
+      background-image: linear-gradient(to right, rgba(10, 14, 10, 0.15), rgba(10, 14, 10, 0.55)),
+        url('img/runners-bg.jpg');
+      background-position: center;
+      background-size: cover;
+    }
+
+    .runners-content {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    /* ======================================================================
+       SENING KODING SHU YERDAN BOSHLANADI! (5, 6, 7-amaliy darslar)
+       ====================================================================== */
+
+    /* 5-AMALIY DARS (1-BOSQICH): Header va Menyu
+       Vazifa:
+       1) .header-container ga:
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+       2) .nav-list ga:
+          display: flex;
+          align-items: center;
+          gap: 32px;
+    */
+    .header-container {
+      /* Bu yerga Flexbox qoidalarini yoz */
+    }
+
+    .nav-list {
+      /* Bu yerga Flexbox qoidalarini yoz */
+    }
+
+    /* 6-AMALIY DARS (2-BOSQICH): 3 ustunli imkoniyatlar va Nike Sport Band
+       Vazifa:
+       1) .features-list ga:
+          display: flex;
+          gap: 72px;
+       2) .feature-item ga:
+          flex: 1;
+       3) .promo-container ga:
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 60px;
+    */
+    .features-list {
+      /* Bu yerga 3 ta ustunni yonma-yon qo'yadigan kodni yoz */
+    }
+
+    .feature-item {
+      /* Har bir ustun teng kenglik olishi uchun flex: 1; yoz */
+    }
+
+    .promo-container {
+      /* Chapda matn, o'ngda rasm turishi uchun Flexbox yoz */
+    }
+
+    /* 7-AMALIY DARS (3-BOSQICH + YULDUZCHA): Yakuniy banner
+       Vazifa:
+       1) .runners-container ga:
+          display: flex;
+          justify-content: flex-end;
+       2) "Yulduzcha": Yuqoridagi :root ichidagi --color-primary rangini
+          o'zing yoqtirgan sport rangiga (masalan #f97316 yoki #10b981) o'zgartirib ko'r!
+    */
+    .runners-container {
+      /* Matn blokini o'ng tomonga suradigan Flexbox kodini yoz */
+    }
+
+    /* Mobil moslashuv (tayyor) */
+    @media (max-width: 768px) {
+      .header-container,
+      .features-list,
+      .promo-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      .nav-list {
+        flex-wrap: wrap;
+        gap: 16px 24px;
+      }
+      .hero-image-wrap {
+        position: static;
+        margin-top: 32px;
+      }
+      .promo-media {
+        flex: none;
+        width: 100%;
+      }
+      .promo-img {
+        width: 100%;
+        height: auto;
+      }
+      .runners-container {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lesson-guide">
+    <div class="container">
+      <strong>🛠️ 5, 6, 7-amaliy darslar (Starter):</strong>
+      <strong>5-dars:</strong> <code>.header-container</code> va <code>.nav-list</code> |
+      <strong>6-dars:</strong> <code>.features-list</code> va <code>.promo-container</code> |
+      <strong>7-dars:</strong> <code>.runners-container</code> + rang tanlovi.
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a class="logo-link" href="#" aria-label="Apple Home">
+        <svg viewBox="0 0 170 170" width="20" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.79-11.77-14.27-5.05-7.82-9.22-16.84-12.51-27.08-3.36-10.46-5.04-20.52-5.04-30.18 0-11.23 2.74-20.92 8.23-29.06 5.49-8.14 12.69-13.97 21.61-17.49 5.56-2.21 11.49-3.32 17.78-3.32 4.35 0 9.6 1.25 15.77 3.74 6.17 2.49 10.17 3.79 12.01 3.9 1.45 0 5.93-1.52 13.45-4.56 7.51-3.04 13.86-4.35 19.04-3.93 14.07 1.13 24.64 6.68 31.71 16.65-12.58 7.64-18.8 18.23-18.67 31.78.13 10.58 4.02 19.38 11.67 26.41 4.86 4.48 10.57 7.55 17.13 9.21-1.37 4.08-2.82 7.82-4.36 11.22zM119.22 31.01c0 8.33-3.04 16.1-9.12 23.31-7.33 8.58-16.21 13.52-25.88 12.74-.13-.99-.2-2.06-.2-3.2 0-7.99 3.45-16.53 9.57-23.51 3.04-3.49 6.91-6.39 11.61-8.7 4.7-2.31 9.15-3.59 13.34-3.83.46 1.13.68 2.21.68 3.19z" />
+        </svg>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#features">About</a></li>
+          <li><a class="nav-link" href="#offers">Offers</a></li>
+          <li><a class="nav-link" href="#services">Services</a></li>
+          <li><a class="nav-link nav-link-help" href="#help">How can we help you?</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="section-heading">Freedom calls.</h1>
+          <p class="lead-text">
+            Answer a call from your surfboard. Ask Siri to send a message.
+            Stream your favorite songs on your run. And do it all while
+            leaving your phone behind. Introducing Apple Watch Series 3
+            with cellular. Now you have the freedom to go with just your
+            watch.
+          </p>
+          <a class="btn" href="#features">Watch the keynote</a>
+        </div>
+      </div>
+      <div class="hero-image-wrap" aria-hidden="true">
+        <img class="hero-watch-img" src="img/intro-watch.png" alt="Apple Watch Series 3" />
+      </div>
+    </section>
+
+    <!-- 3 USTUNLI IMKONIYATLAR -->
+    <section class="features" id="features">
+      <div class="container">
+        <ul class="features-list">
+          <li class="feature-item">
+            <h3 class="feature-title">Know your runs. In and out.</h3>
+            <p class="feature-desc">
+              Train smarter with more in-run stats. Want to compare a run to your last five?
+              Just swipe left. Mark splits by selecting pause or using gestures, like tapping
+              the screen or double-clicking the side button. And get a full post-run report,
+              including elevation.
+            </p>
+            <div class="feature-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          </li>
+
+          <li class="feature-item">
+            <h3 class="feature-title">Run in good spirits.</h3>
+            <p class="feature-desc">
+              A little support can go a long way. You can receive encouraging emoji from friends.
+              And reminders triggered by your friends’ shared activity, the current weather,
+              or your own history give you every reason to run.
+            </p>
+            <div class="feature-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          </li>
+
+          <li class="feature-item">
+            <h3 class="feature-title">Just do it. Sunday.</h3>
+            <p class="feature-desc">
+              Run every Sunday and see how long you can keep your streak alive.
+              Fuel your run with exclusive Nike+ Run Club playlists on Apple Music
+            </p>
+            <a class="learn-more-link" href="#offers">Learn more</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NIKE SPORT BAND -->
+    <section class="promo" id="offers">
+      <div class="container promo-container">
+        <div class="promo-content">
+          <h2 class="section-heading">
+            Nike Sport Band.<br />
+            Light. Flexible.<br />
+            Breathable.
+          </h2>
+          <p class="lead-text">
+            Made from the same durable, lightweight fluoroelastomer as the original Apple Watch
+            Sport Band, the Nike Sport Band reduces weight and improves ventilation via row after
+            row of compression-molded perforations.
+          </p>
+          <a class="btn" href="#services">Buy now</a>
+        </div>
+
+        <div class="promo-media">
+          <img class="promo-img" src="img/nike-sport-band.jpg" alt="Nike Sport Band" />
+        </div>
+      </div>
+    </section>
+
+    <!-- HEALTH BANNER -->
+    <section class="runners" id="services">
+      <div class="container runners-container">
+        <div class="runners-content">
+          <h2 class="section-heading section-heading-light">
+            Take control of your<br />
+            health.
+          </h2>
+          <p class="lead-text lead-text-light">
+            With built-in GPS and altimeter, Apple Watch Nike+ has all the features to help you
+            take your run to the next level. You can even pair your watch wirelessly with
+            compatible gym equipment. And it’s swimproof, so you can take a post-run dip in
+            the pool.
+          </p>
+          <a class="btn" href="#features">Explore features</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
